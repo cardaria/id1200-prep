@@ -262,7 +262,7 @@
 
 #v(0.9cm)
 
-Concise lecture-aligned reference and worked examples for Operating Systems (Chapters 1–9). Pairs directly with subdecks `01`–`09` of the companion flashcards (`id1200-anki-deck.apkg` and browser app `index.html` at `cardaria.github.io/id1200-prep` — *344 cards*: 188 multiple-choice, 156 free-text).
+Concise lecture-aligned reference and worked examples for Operating Systems (Chapters 1–9). Pairs directly with subdecks `01`–`09` of the companion flashcards (`id1200-anki-deck.apkg` and browser app `index.html` at `cardaria.github.io/id1200-prep` — *366 cards*: 206 multiple-choice, 160 free-text).
 
 #v(0.85cm)
 
@@ -305,7 +305,7 @@ Closed book, no calculators. Format and thresholds below follow the 2026-01 and 
   table.header([Source], [Material Covered]),
   [Lecture Slides\ (15 PDFs + 7 C demos)], [Full HT25/HT26 deck across Modules 1–4: Logistics; OS Intro, Processes & IPC, Threads, CPU Scheduling; Main Memory, Virtual Memory, Paging; Synchronization, Deadlocks, Deadlock Handling; I/O Subsystem, Mass Storage, File Systems & Implementation, plus all C course demos.],
   [Past Finals (6 PDFs)], [Ordinary exams (`2023-01-14`, `2024-01-10`, `2025-01-09`, `2026-01-10`) and re-exams (`2025-04-25`, `2026-04-10`).],
-  [Mock & Midterm], [Official Mock Exam (questions and worked key), Course Midterm (#box[Modules 1–2]), and Midterm Practice Sheet.],
+  [Mock & Midterm], [Official Mock Exam (questions and worked key), Sample Exam Sets A & B, Course Midterm (#box[Modules 1–2]), and Midterm Practice Sheet.],
   [Canvas Quizzes (10)], [Graded exports of Quizzes 1–9 plus the Canvas Practice Quiz. *(Canvas samples randomly from a larger bank, so individual students see partially different questions.)*],
   [Textbook], [Silberschatz, Galvin & Gagne, *Operating System Concepts* (secondary reference only; all conventions follow the lecture slides).],
 )
@@ -326,7 +326,7 @@ Closed book, no calculators. Format and thresholds below follow the 2026-01 and 
 
 == Companion Flashcards
 
-*344 unique cards* shared identically by `id1200-anki-deck.apkg` (Anki) and `index.html` (`cardaria.github.io/id1200-prep`, live & offline browser): *188 multiple-choice* (111 Single Choice, 77 Select ALL) and *156 free-text* (53 Formula & Concept, 44 Calculation, 26 Reasoning, 19 Code Output, 14 Short Answer).
+*366 unique cards* shared identically by `id1200-anki-deck.apkg` (Anki) and `index.html` (`cardaria.github.io/id1200-prep`, live & offline browser): *206 multiple-choice* (128 Single Choice, 78 Select ALL) and *160 free-text* (54 Formula & Concept, 44 Calculation, 28 Reasoning, 20 Code Output, 14 Short Answer).
 
 #[
 #set table(inset: (x: 5.5pt, y: 4.0pt))
@@ -340,16 +340,16 @@ Closed book, no calculators. Format and thresholds below follow the 2026-01 and 
       columns: (2.35fr, 0.65fr, 0.65fr, 0.7fr),
       align: (left, right, right, right),
       table.header([Subdeck], [MCQ], [Free], [Total]),
-      [`01` OS Intro, Processes & IPC], [30], [15], [45],
-      [`02` Threads & Concurrency], [14], [8], [22],
-      [`03` CPU Scheduling], [19], [14], [33],
-      [`04` Main Memory & NUMA], [20], [6], [26],
-      [`05` Virtual Memory & Paging], [24], [33], [57],
-      [`06` Synchronization], [19], [21], [40],
+      [`01` OS Intro, Processes & IPC], [32], [16], [48],
+      [`02` Threads & Concurrency], [15], [8], [23],
+      [`03` CPU Scheduling], [23], [14], [37],
+      [`04` Main Memory & NUMA], [22], [6], [28],
+      [`05` Virtual Memory & Paging], [25], [35], [60],
+      [`06` Synchronization], [21], [21], [42],
       [`07` Deadlocks], [14], [17], [31],
-      [`08` I/O & Mass Storage], [22], [17], [39],
-      [`09` File Systems], [26], [25], [51],
-      [*Total*], [*188*], [*156*], [*344*],
+      [`08` I/O & Mass Storage], [23], [18], [41],
+      [`09` File Systems], [31], [25], [56],
+      [*Total*], [*206*], [*160*], [*366*],
     )
   ],
   [
@@ -359,14 +359,14 @@ Closed book, no calculators. Format and thresholds below follow the 2026-01 and 
       columns: (2.35fr, 0.65fr),
       align: (left, right),
       table.header([Origin], [Cards]),
-      [Past Exams & Mock (2023–2026)], [98],
+      [Past Exams, Samples & Mock], [120],
       [Canvas Quizzes (1–9 + Practice)], [76],
       [Course Midterm & Practice Sheet], [19],
-      [_Subtotal (Existing Sources)_], [_193_],
+      [_Subtotal (Existing Sources)_], [_215_],
       [New Lecture Practice Questions], [87],
       [New Concept & Formula Cards], [64],
       [_Subtotal (Newly Authored)_], [_151_],
-      [*Total*], [*344*],
+      [*Total*], [*366*],
     )
   ],
 )
@@ -396,7 +396,7 @@ Closed book, no calculators. Format and thresholds below follow the 2026-01 and 
       - Open online or download `index.html` for 100% offline desktop/mobile use.
       - Switch between *SRS Mode* (configurable SM-2, optional exam date & daily goal) and *Free Cram*, plus *Light / Dark* theme.
       - Filter by chapter, MCQ / Free-Text, or source; press `H` to hide mastered cards.
-      - Use *Export / Import* (JSON) to back up or move progress across devices.
+      - Use *Sync code* or *Export / Import* (JSON) to back up or transfer progress across devices.
     ],
     pad(left: 13pt)[
       #text(font: sans-font, size: 8.8pt, weight: "semibold", fill: ink)[Anki]

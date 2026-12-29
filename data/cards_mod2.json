@@ -1924,5 +1924,123 @@
     "short_answer": "<strong><code>8193</code></strong> (Page <code>15</code> → Frame <code>2</code>, offset <code>1</code> → <code>2 × 4,096 + 1 = 8,193</code>)",
     "explanation": "<ol><li><strong>Page number:</strong> <code>p = ⌊61,441 / 4,096⌋ = 15</code> (since <code>15 × 4,096 = 15 × 4,000 + 15 × 96 = 60,000 + 1,440 = 61,440</code>).</li><li><strong>Page offset:</strong> <code>d = 61,441 − 61,440 = 1</code>.</li><li><strong>Page table lookup:</strong> Page <code>15</code> maps to <strong>Frame <code>2</code></strong>.</li><li><strong>Physical address:</strong> <code>PA = Frame × Page Size + d = 2 × 4,096 + 1 = 8,192 + 1 = <strong>8,193</strong></code>.</li></ol>",
     "exam_trap": ""
+  },
+  {
+    "id": "m2_103",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Single Choice",
+    "source": "2024 Sample Exam (Set A)",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::linking-loading"
+    ],
+    "question": "<p>In the compilation command <code>gcc -o test test.o -lm</code>, the executable is linked to the shared math library (<code>libm.so</code>). When does this dynamic linking occur?</p>",
+    "options": {
+      "A": "Compile time",
+      "B": "Execution time",
+      "C": "Load time",
+      "D": "None of the above",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>Without the <code>-static</code> flag, <code>gcc</code> uses <strong>dynamic linking</strong> against the shared library (<code>libm.so</code>). Under dynamic linking, linking is postponed until <strong>execution time</strong>, allowing multiple processes to share one copy of the library in memory. Static linking (<code>gcc -static ... -lm</code> using <code>libm.a</code>) combines library code into the binary image before execution.</p>",
+    "exam_trap": "Distinguish gcc -static (static linking into binary) from default gcc -lm (dynamic linking postponed until execution time)."
+  },
+  {
+    "id": "m2_104",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Single Choice",
+    "source": "2024 Sample Exam (Set B)",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::linking-loading"
+    ],
+    "question": "<p>In address binding and program loading, commonly used standard libraries are shared by many processes and linked _____.</p>",
+    "options": {
+      "A": "dynamically",
+      "B": "statically",
+      "C": "to absolute addresses",
+      "D": "to relative addresses",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>Standard system libraries (such as <code>libc.so</code> and <code>libm.so</code>) are linked <strong>dynamically</strong> so that only a single read-only copy needs to reside in physical memory and be shared across processes, reducing disk/memory footprint and allowing library updates without recompiling executables.</p>",
+    "exam_trap": "Static linking embeds a separate copy of the library inside every executable and requires recompilation when the library updates."
+  },
+  {
+    "id": "m2_105",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Single Choice",
+    "source": "2024-01, Q17",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::page-replacement"
+    ],
+    "question": "<p>Which page replacement algorithm makes replacement decisions such that the total number of page faults during execution of a process is the <strong>minimum possible</strong>?</p>",
+    "options": {
+      "A": "Least Recently Used (LRU) page replacement",
+      "B": "First-In, First-Out (FIFO) page replacement",
+      "C": "Optimal page replacement",
+      "D": "Not Recently Used (NRU) page replacement",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><strong>Optimal (OPT) page replacement</strong> evicts the page that will not be referenced for the longest time in the future, guaranteeing the lowest possible page-fault count for a fixed number of frames. Because future references cannot be known at runtime, OPT serves as an ideal theoretical benchmark for evaluating practical algorithms such as LRU and Clock.</p>",
+    "exam_trap": "LRU performs well in practice, but only Optimal (OPT) is guaranteed to achieve the minimum possible number of page faults."
+  },
+  {
+    "id": "m2_106",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Reasoning",
+    "source": "2024 Sample Exam (Set A)",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::reasoning",
+      "priority::must-know",
+      "topic::page-faults"
+    ],
+    "question": "<p>(1) What are common scenarios in which a <strong>page fault</strong> occurs?<br>(2) Describe the difference between a <strong>major (hard)</strong> page fault and a <strong>minor (soft)</strong> page fault.<br>(3) Summarize the actions taken by the OS when a valid page fault occurs.</p>",
+    "hint": "Major = requires slow disk I/O; Minor = resolved purely in RAM (no disk I/O). Then walk through the 6 OS page-fault handling steps.",
+    "short_answer": "(1) <strong>Scenarios:</strong> First access to a demand-paged code/data/heap/stack page, accessing a swapped-out page, writing to a copy-on-write (COW) page, or accessing an invalid/protected address (triggers <code>SIGSEGV</code>).<br>(2) <strong>Major vs. Minor:</strong> A <strong>major (hard)</strong> fault requires reading the page from secondary storage/swap (slow disk I/O, ms-scale); a <strong>minor (soft)</strong> fault is resolved purely in RAM without disk I/O (e.g., zero-fill-on-demand frame, page already in page cache/shared memory, or COW copy).<br>(3) <strong>OS actions:</strong> Trap to OS &rarr; verify validity/permissions &rarr; obtain free frame (evicting a victim if needed, writing back only if dirty) &rarr; load or zero the page &rarr; update PTE (frame + valid bit <code>v</code>) &rarr; restart the interrupted instruction.",
+    "explanation": "<ul><li><strong>Common page-fault scenarios:</strong> Demand paging loads pages only when referenced, so faults occur on first access to executable/<code>mmap()</code>/heap/stack pages, when a previously evicted page is fetched back from swap, or on a write to a read-only copy-on-write (COW) page. (An illegal address or permission violation also traps as a fault and causes the OS to terminate the process.)</li><li><strong>Major vs. Minor page faults:</strong> A <em>major</em> page fault stalls the process for secondary-storage I/O (typically milliseconds) to read the page from disk or swap. A <em>minor</em> page fault requires no disk I/O because the OS can satisfy it immediately in memory (allocating a zeroed frame, mapping an already-resident shared/cached page, or duplicating a COW frame).</li><li><strong>OS handling steps:</strong> (1) Hardware traps on invalid PTE (<code>i</code>); (2) OS checks page table and permissions; (3) OS allocates a free frame from the free-frame list (or runs page replacement and writes out a dirty victim); (4) OS schedules disk read (for major fault) or zeroes/maps the frame; (5) OS updates the PTE with the physical frame number and sets valid bit <code>v</code>; (6) OS restarts the interrupted instruction.</li></ul>",
+    "exam_trap": "Remember that minor page faults do NOT hit disk; only major page faults trigger backing-store/swap I/O."
+  },
+  {
+    "id": "m2_107",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Formula & Concept",
+    "source": "2024 Sample Exam (Set B)",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::clock-algorithm"
+    ],
+    "question": "<p>Illustrate the main <strong>data structure</strong> and <strong>replacement actions</strong> of the <strong>Clock (Second-Chance)</strong> page replacement algorithm in a pseudocode skeleton.</p>",
+    "hint": "Circular queue of frames + per-frame reference bit (set to 1 by hardware on access) + clock hand pointer.",
+    "short_answer": "<strong>Data structure:</strong> Circular queue (ring) of resident frames, each with a hardware-set <code>ref</code> bit (0 or 1), plus a clock-hand pointer <code>hand</code>.<br><strong>Loop:</strong> Inspect <code>ring[hand]</code>; if <code>ref == 0</code>, evict it, load new page, advance <code>hand</code>, and stop; if <code>ref == 1</code>, clear <code>ref = 0</code> (second chance), advance <code>hand = (hand + 1) % N</code>, and continue.",
+    "explanation": "<p><strong>Data structures:</strong></p><ul><li>A <strong>circular queue</strong> (ring buffer) of <code>N</code> resident frames, where each frame stores a 1-bit hardware <code>ref</code> (reference) bit (initialized to <code>0</code> and set to <code>1</code> whenever the page is referenced).</li><li>A <strong>clock hand pointer</strong> <code>hand</code> pointing to the next candidate frame to inspect.</li></ul><p><strong>Pseudocode skeleton (select victim):</strong></p><pre><code>Frame* clock_select_victim(Frame ring[], int N, int *hand) {\n    while (true) {\n        Frame *f = &amp;ring[*hand];\n        if (f-&gt;ref == 0) {\n            *hand = (*hand + 1) % N;   // advance hand past victim\n            return f;                  // evict f (write back if dirty)\n        } else {\n            f-&gt;ref = 0;                // give second chance\n            *hand = (*hand + 1) % N;\n        }\n    }\n}</code></pre><p>If all frames have <code>ref == 1</code>, the hand makes one full revolution clearing every bit to <code>0</code> and evicts the starting frame on the second pass (degenerating to FIFO).</p>",
+    "exam_trap": "Always advance the clock hand modulo N both when clearing ref=1 AND after choosing the victim so the next scan starts at the following frame."
   }
 ]

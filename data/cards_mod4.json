@@ -2154,5 +2154,181 @@
     "correct": "A",
     "explanation": "<p><code>chdir(const char *path)</code> (declared in <code>&lt;unistd.h&gt;</code>) changes the calling process's <strong>current working directory</strong> to <code>path</code>. By contrast, <code>mkdir()</code> creates a directory, <code>rmdir()</code> removes an empty directory, and <code>move()</code> is not a standard POSIX system call (renaming/moving uses <code>rename()</code>).</p>",
     "exam_trap": ""
+  },
+  {
+    "id": "m4_103",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Single Choice",
+    "source": "2024 Sample Exam (Set B)",
+    "tags": [
+      "mod::4",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::hdd-scheduling"
+    ],
+    "question": "<p>Which timing component is the <strong>main optimization objective</strong> for Hard Disk Drive (HDD) scheduling algorithms (such as SSTF, SCAN, and C-SCAN)?</p>",
+    "options": {
+      "A": "Rotation latency",
+      "B": "Seek time",
+      "C": "Read time",
+      "D": "Write time",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>HDD scheduling algorithms reorder pending cylinder requests primarily to minimize <strong>seek time</strong> (the mechanical time to move the disk arm across tracks/cylinders), because cylinder movement dominates positioning overhead and is directly controlled by request ordering.</p>",
+    "exam_trap": "While total HDD access time is seek + rotational latency + transfer time, cylinder-ordering schedulers optimize seek time."
+  },
+  {
+    "id": "m4_104",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Reasoning",
+    "source": "2024 Sample Exam (Set A)",
+    "tags": [
+      "mod::4",
+      "source::past-exam",
+      "type::reasoning",
+      "priority::must-know",
+      "topic::io-models"
+    ],
+    "question": "<p>(1) List <strong>two common system calls</strong> used for <strong>blocking I/O</strong> and <strong>two common system calls</strong> used to manage <strong>nonblocking I/O</strong>.<br>(2) Describe scenarios where <strong>blocking I/O</strong> is more suitable than <strong>nonblocking I/O</strong>.</p>",
+    "hint": "Blocking: read(), write() (also accept()). Nonblocking readiness multiplexing: select(), poll(), epoll().",
+    "short_answer": "(1) <strong>Blocking I/O:</strong> <code>read()</code>, <code>write()</code> (also <code>accept()</code>). <strong>Nonblocking I/O management:</strong> <code>select()</code>, <code>poll()</code>, or <code>epoll()</code> (paired with <code>O_NONBLOCK</code>).<br>(2) <strong>When blocking is better:</strong> When the task has no other work until the I/O finishes, handles a single/small number of streams (e.g., sequential file processing, simple CLI utilities, or low-concurrency servers), or when code simplicity and zero polling overhead matter more than multiplexing thousands of descriptors.",
+    "explanation": "<ul><li><strong>Blocking I/O syscalls:</strong> <code>read()</code> and <code>write()</code> (default blocking mode) suspend the calling process/thread in the waiting queue until the operation completes.</li><li><strong>Nonblocking I/O syscalls:</strong> <code>select()</code>, <code>poll()</code>, and <code>epoll()</code> test readiness across multiple descriptors without stalling the whole process on one slow channel, letting a loop transfer data only from ready descriptors.</li><li><strong>Why choose blocking I/O:</strong> It is simpler to write and debug, avoids readiness-loop complexity and busy-polling overhead, and frees the CPU (the OS schedules another runnable process while the thread sleeps) whenever the current thread cannot meaningfully proceed without the I/O result anyway.</li></ul>",
+    "exam_trap": "Nonblocking I/O is NOT asynchronous I/O: nonblocking still requires the application to check readiness and issue the read/write transfer itself."
+  },
+  {
+    "id": "m4_105",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "2024-01, Q19",
+    "tags": [
+      "mod::4",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::file-operations"
+    ],
+    "question": "<p>Which of the following statements is true for <strong>reading a file</strong>?</p>",
+    "options": {
+      "A": "Given the file name, the system searches the directory to find its location and keeps a write pointer updated whenever a write occurs.",
+      "B": "The system searches the directory for the named file, releases all file space for reuse, and erases the directory entry.",
+      "C": "Space in the file system is found for the file and an entry for the new file is created in the directory.",
+      "D": "A system call specifies the file name and memory location for the next block; the system locates the entry and maintains a read pointer to the location of the next read.",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p><strong>D</strong> describes <strong>reading a file</strong> (specifying the file and destination memory buffer while advancing the read/current-position pointer). Option <strong>A</strong> describes writing a file, <strong>B</strong> describes deleting a file, and <strong>C</strong> describes creating a file. (In practice, an open-file entry usually keeps a single current-file-position pointer shared by reads and writes.)</p>",
+    "exam_trap": "Read carefully for the operation keyword: write pointer = writing, release space &amp; erase entry = deleting, allocate space &amp; add entry = creating, read pointer = reading."
+  },
+  {
+    "id": "m4_106",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "2024 Sample Exam (Set B)",
+    "tags": [
+      "mod::4",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::stdio"
+    ],
+    "question": "<p>In the C <code>stdio</code> library, which function reads a <strong>single character</strong> from a file?</p>",
+    "options": {
+      "A": "<code>getc</code>",
+      "B": "<code>fgets</code>",
+      "C": "<code>fscanf</code>",
+      "D": "<code>read</code>",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>In C <code>stdio</code>, <code>getc(FILE *fd)</code> reads a single character (and <code>putc</code> writes one). <code>fgets()</code> reads a string/line, <code>fscanf()</code> reads formatted data, and <code>read()</code> is a lower-level unbuffered POSIX system call rather than a <code>stdio</code> function.</p>",
+    "exam_trap": "Match each stdio pair: putc/getc (character), fputs/fgets (string), fprintf/fscanf (formatted data). read()/write() are POSIX syscalls."
+  },
+  {
+    "id": "m4_107",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "2024 Sample Exam (Set B)",
+    "tags": [
+      "mod::4",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::file-access"
+    ],
+    "question": "<p>Which file access method is typically used by <strong>database workloads</strong> (reading and writing fixed-length blocks rapidly in any order via relative block number <code>n</code>)?</p>",
+    "options": {
+      "A": "Sequential access",
+      "B": "Random access",
+      "C": "Direct access",
+      "D": "Non-sequential access",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><strong>Direct access</strong> treats a file as a sequence of fixed-length logical blocks addressed by block number (<code>read(n)</code> / <code>write(n)</code> rather than <code>read_next()</code> / <code>write_next()</code>), allowing rapid access in no particular order. Databases are the classic workload for direct access.</p>",
+    "exam_trap": "The course terminology defines two main file access methods: Sequential Access and Direct Access (prefer 'Direct access' over informal 'random access')."
+  },
+  {
+    "id": "m4_108",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "2024 Sample Exam (Set B)",
+    "tags": [
+      "mod::4",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::directories"
+    ],
+    "question": "<p>In an <strong>acyclic-graph directory</strong> structure, which shared-file implementation strategy needs to maintain a <strong>file-reference list (or reference count)</strong> to decide when to delete the file?</p>",
+    "options": {
+      "A": "Symbolic link",
+      "B": "Direct link",
+      "C": "Hard link",
+      "D": "Soft link",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>A <strong>hard (nonsymbolic) link</strong> points directly to the underlying file/inode and maintains a file-reference list (or link count); the file and its data blocks are removed only when the reference count drops to <code>0</code>. A <strong>soft (symbolic) link</strong> stores a pathname pointer and does not keep a reference count, so deleting the original leaves dangling links.</p>",
+    "exam_trap": "Symbolic link and soft link are synonyms; neither maintains a reference list/count, only hard links do."
+  },
+  {
+    "id": "m4_109",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "2024 Sample Exam (Set B)",
+    "tags": [
+      "mod::4",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::linux-fhs"
+    ],
+    "question": "<p>In the Linux File System Hierarchy, which directory stores most programs and files <strong>directly relating to users</strong> of the system?</p>",
+    "options": {
+      "A": "<code>/proc</code>",
+      "B": "<code>/sbin</code>",
+      "C": "<code>/etc</code>",
+      "D": "<code>/usr</code>",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p><code>/usr</code> stores most programs and files directly relating to users of the system and acts as a mini version of <code>/</code> (containing <code>/usr/bin</code>, <code>/usr/sbin</code>, <code>/usr/spool</code>, etc.). By contrast, <code>/proc</code> is a virtual filesystem for kernel/process info, <code>/sbin</code> holds root-only maintenance programs, and <code>/etc</code> holds system configuration files.</p>",
+    "exam_trap": "Do not confuse /usr (user programs and files, mini /) with /home (individual user home directories) or /sbin (root maintenance binaries)."
   }
 ]

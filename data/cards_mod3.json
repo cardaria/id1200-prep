@@ -1691,5 +1691,57 @@
     "correct": "A",
     "explanation": "<p>When all philosophers simultaneously pick up their left fork and wait for their right fork, all four deadlock conditions hold and the system deadlocks. <strong>Allowing a philosopher to pick up forks only if both are available</strong> (checked atomically inside a critical section) breaks the <strong>Hold and Wait</strong> condition and prevents deadlock. (Another valid fix is asymmetric fork ordering to break <em>Circular Wait</em>.)</p>",
     "exam_trap": ""
+  },
+  {
+    "id": "m3_080",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Single Choice",
+    "source": "2024-01, Q10",
+    "tags": [
+      "mod::3",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::readers-writers"
+    ],
+    "question": "<p>The readers-writers problem and its solutions have been generalized to provide <strong>reader-writer locks</strong> on some systems. A process wishing to <strong>modify</strong> the shared data must request the lock in _____.</p>",
+    "options": {
+      "A": "only read mode",
+      "B": "only write mode",
+      "C": "read and write mode",
+      "D": "",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>A reader-writer lock provides two acquisition modes: <strong>read mode</strong> (shared; multiple readers may hold the lock concurrently) and <strong>write mode</strong> (exclusive; only one writer may hold the lock, blocking all other readers and writers). Any process wishing to modify shared data must request the lock in <strong>write mode</strong> only.</p>",
+    "exam_trap": "Do not pick 'read and write mode'; requesting write mode alone grants exclusive access to both read and modify the shared data."
+  },
+  {
+    "id": "m3_081",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Single Choice",
+    "source": "2024 Sample Exam (Set B)",
+    "tags": [
+      "mod::3",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::memory-barriers"
+    ],
+    "question": "<p>Which option below acts at the <strong>hardware level</strong> to enforce that memory loads and stores have completed in order?</p>",
+    "options": {
+      "A": "<code>asm volatile(\"\" ::: \"memory\")</code>",
+      "B": "Intel's <code>MFENCE</code> instruction",
+      "C": "<code>__sync_bool_compare_and_swap()</code>",
+      "D": "<code>pthread_mutex_lock()</code>",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p><strong>Intel's <code>MFENCE</code> instruction</strong> (also exposed via the <code>_mm_mfence()</code> intrinsic) is a <strong>hardware memory barrier</strong> that forces the CPU core to wait until preceding loads and stores complete in order across cores. <code>asm volatile(\"\" ::: \"memory\")</code> is only a <strong>compiler barrier</strong> (it does not stop hardware out-of-order execution), <code>__sync_bool_compare_and_swap()</code> is an atomic CAS primitive, and <code>pthread_mutex_lock()</code> is a software/OS synchronization library call.</p>",
+    "exam_trap": "Compiler barrier (asm volatile memory) prevents compiler reordering only; hardware reordering across cores requires a CPU fence instruction such as MFENCE."
   }
 ]

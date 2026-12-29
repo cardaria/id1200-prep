@@ -1,8 +1,8 @@
 # ID1200 / ID1206 Operating Systems: Question Bank
 
-Total questions: **344** (synchronized with `index.html` and `id1200-anki-deck.apkg`).
+Total questions: **366** (synchronized with `index.html` and `id1200-anki-deck.apkg`).
 
-## 01 OS Intro, Processes & IPC (45 questions)
+## 01 OS Intro, Processes & IPC (48 questions)
 
 ### 1. [Formula & Concept] 01 OS Intro, Processes & IPC / *Core Concept*
 
@@ -801,7 +801,76 @@ wait(NULL);
 
 ---
 
-## 02 Threads & Concurrency (22 questions)
+### 46. [Single Choice] 01 OS Intro, Processes & IPC / *2024 Sample Exam (Set A)*
+
+Among the four main sections of a process in memory, which section stores **temporary data** when invoking functions (local variables, function parameters, return addresses)?
+
+- **[ ] A.** Text section
+- **[ ] B.** Heap section
+- **[✓] C.** Stack section
+- **[ ] D.** Data section
+
+**Answer:** `C`
+
+**Explanation:** The **stack section** holds temporary per-call activation frames (function parameters, return addresses, and local variables). By contrast, the **text section** holds executable machine code, the **data section** holds global and static variables, and the **heap section** holds memory dynamically allocated at run time (e.g., via `malloc()`).
+
+**Note:** Do not confuse heap (dynamically allocated at runtime) with stack (temporary function-call data).
+
+---
+
+### 47. [Select ALL That Apply] 01 OS Intro, Processes & IPC / *2024 Sample Exam (Set B)*
+
+Which inter-process communication (IPC) model(s) listed below can **only** be used for processes running on the **same machine**?
+
+- **[✓] A.** Pipe
+- **[✓] B.** POSIX message queue
+- **[✓] C.** Shared memory
+- **[ ] D.** Socket
+
+**Answer:** `A,B,C`
+
+**Explanation:** **Pipes**, **POSIX message queues**, and **shared memory** all operate through local kernel structures or RAM on a single host and therefore only connect processes on the same machine. **Sockets** provide a network-capable endpoint abstraction that works both locally and across different machines over a network.
+
+**Note:** Sockets can communicate across a network as well as locally, so socket is NOT limited to the same machine.
+
+---
+
+### 48. [Code Output] 01 OS Intro, Processes & IPC / *2024 Sample Exam (Set B)*
+
+What are the outputs at **LINE A** and **LINE B**? Explain how you reach those values.
+
+```c
+int value = 100;
+int main() {
+    value += 10;
+    pid_t pid = fork();
+    if (pid == 0) {
+        value += 10;
+        printf("Value1 = %d", value); /* LINE A */
+        return 0;
+    } else if (pid > 0) {
+        wait(NULL);
+        printf("Value2 = %d", value); /* LINE B */
+        return 0;
+    }
+}
+```
+
+**Answer:** **LINE A (child):** `Value1 = 120`
+**LINE B (parent):** `Value2 = 110`
+
+**Explanation:**
+
+- Before `fork()`, the parent executes `value += 10`, raising `value` from `100` to `110`.
+- `fork()` duplicates the process address space (logically copied via copy-on-write), so both parent and child start with `value = 110`.
+- In the child (`pid == 0`), `value += 10` modifies only the child's private copy to `120`, printing `Value1 = 120` at LINE A and exiting.
+- The parent (`pid > 0`) waits via `wait(NULL)` until the child finishes, then prints its own unmodified copy `Value2 = 110` at LINE B.
+
+**Note:** Watch closely for mutations placed BEFORE fork(): the parent prints 110 (not 100), while the child's post-fork mutation does not affect the parent.
+
+---
+
+## 02 Threads & Concurrency (23 questions)
 
 ### 1. [Single Choice] 02 Threads & Concurrency / *2023-01, Quiz 2*
 
@@ -1273,7 +1342,24 @@ Which multithreading model allows each user-level thread to map to its own kerne
 
 ---
 
-## 03 CPU Scheduling (33 questions)
+### 23. [Single Choice] 02 Threads & Concurrency / *2024 Sample Exam (Set A)*
+
+Which Pthreads API function is used for the parent (master) thread to **wait for a child thread to complete**?
+
+- **[ ] A.** `pthread_detach()`
+- **[ ] B.** `pthread_create()`
+- **[ ] C.** `pthread_cancel()`
+- **[✓] D.** `pthread_join()`
+
+**Answer:** `D`
+
+**Explanation:** `pthread_join()` blocks the calling thread until the specified target thread terminates and collects its exit status (analogous to `wait()` for processes). `pthread_create()` spawns a new thread, `pthread_detach()` marks a thread so its resources are reclaimed automatically on exit without joining, and `pthread_cancel()` requests thread cancellation.
+
+**Note:** Forgetting to join (or detach) finished threads leaks thread resources; joining a detached thread is invalid.
+
+---
+
+## 03 CPU Scheduling (37 questions)
 
 ### 1. [Single Choice] 03 CPU Scheduling / *2023-01, Quiz 3*
 
@@ -1875,7 +1961,75 @@ Given the processes below under **Round Robin (q = 3)**:
 
 ---
 
-## 04 Main Memory & NUMA (26 questions)
+### 34. [Single Choice] 03 CPU Scheduling / *2024 Sample Exam (Set A)*
+
+In **Round Robin** scheduling, after a fixed time quantum expires, a running process transitions to the _____ state.
+
+- **[✓] A.** ready
+- **[ ] B.** waiting
+- **[ ] C.** running
+- **[ ] D.** terminated
+
+**Answer:** `A`
+
+**Explanation:** When a process exhausts its time quantum in Round Robin, a timer interrupt preempts it from the CPU and places it at the tail of the ready queue (`running` → `ready`). It is still runnable and does not wait for I/O (which would be `waiting`).
+
+**Note:** Preemption by a timer interrupt moves a process to ready, never to waiting.
+
+---
+
+### 35. [Single Choice] 03 CPU Scheduling / *2024 Sample Exam (Set A)*
+
+Which of the following is **NOT** a standard metric used to compare CPU scheduling algorithms?
+
+- **[ ] A.** Turnaround time
+- **[ ] B.** Response time
+- **[✓] C.** Idle time
+- **[ ] D.** Throughput
+
+**Answer:** `C`
+
+**Explanation:** The 5 standard CPU scheduling criteria are **CPU utilization** and **throughput** (system-level, maximize), plus **turnaround time**, **waiting time**, and **response time** (per-process, minimize). **Idle time** is not listed as a separate scheduling metric because CPU utilization already measures the busy fraction of total time.
+
+**Note:** Memorize the exact 5 standard criteria: CPU utilization, throughput, turnaround time, waiting time, and response time.
+
+---
+
+### 36. [Single Choice] 03 CPU Scheduling / *2024 Sample Exam (Set B)*
+
+Which process state below is **NOT** associated with CPU scheduling decisions during an **I/O interrupt**?
+
+- **[✓] A.** terminated
+- **[ ] B.** waiting
+- **[ ] C.** ready
+- **[ ] D.** running
+
+**Answer:** `A`
+
+**Explanation:** When an I/O completion interrupt occurs, the process that was blocked on that I/O moves from `waiting` → `ready`, and under preemptive scheduling the scheduler may preempt the currently `running` process back to `ready` to dispatch the newly ready process. The `terminated` state is unrelated to an I/O interrupt.
+
+**Note:** Process termination triggers a nonpreemptive scheduling decision on exit, not during an I/O interrupt.
+
+---
+
+### 37. [Single Choice] 03 CPU Scheduling / *2024 Sample Exam (Set B)*
+
+In Linux scheduling, the *nicer* a process is (higher `nice` value), it _____.
+
+- **[ ] A.** has higher priority in scheduling decisions
+- **[✓] B.** is likely to finish later
+- **[ ] C.** receives a larger share of CPU time
+- **[ ] D.** has more child processes
+
+**Answer:** `B`
+
+**Explanation:** In Linux (`nice` range `-20` to `+19`), a **higher** `nice` value means the process is more polite to other tasks: it receives lower scheduling weight and a smaller proportion of CPU time, so **the nicer a task is, the later it is likely to finish**. Lower `nice` values grant higher CPU priority.
+
+**Note:** Higher nice value = lower priority (nicer to other tasks). Only root can set negative nice values.
+
+---
+
+## 04 Main Memory & NUMA (28 questions)
 
 ### 1. [Single Choice] 04 Main Memory & NUMA / *2024-01, Q15*
 
@@ -2374,7 +2528,41 @@ What are the **5 tasks** performed by the **Unix loader** when loading a relocat
 
 ---
 
-## 05 Virtual Memory & Demand Paging (57 questions)
+### 27. [Single Choice] 04 Main Memory & NUMA / *2024 Sample Exam (Set A)*
+
+In the compilation command `gcc -o test test.o -lm`, the executable is linked to the shared math library (`libm.so`). When does this dynamic linking occur?
+
+- **[ ] A.** Compile time
+- **[✓] B.** Execution time
+- **[ ] C.** Load time
+- **[ ] D.** None of the above
+
+**Answer:** `B`
+
+**Explanation:** Without the `-static` flag, `gcc` uses **dynamic linking** against the shared library (`libm.so`). Under dynamic linking, linking is postponed until **execution time**, allowing multiple processes to share one copy of the library in memory. Static linking (`gcc -static ... -lm` using `libm.a`) combines library code into the binary image before execution.
+
+**Note:** Distinguish gcc -static (static linking into binary) from default gcc -lm (dynamic linking postponed until execution time).
+
+---
+
+### 28. [Single Choice] 04 Main Memory & NUMA / *2024 Sample Exam (Set B)*
+
+In address binding and program loading, commonly used standard libraries are shared by many processes and linked _____.
+
+- **[✓] A.** dynamically
+- **[ ] B.** statically
+- **[ ] C.** to absolute addresses
+- **[ ] D.** to relative addresses
+
+**Answer:** `A`
+
+**Explanation:** Standard system libraries (such as `libc.so` and `libm.so`) are linked **dynamically** so that only a single read-only copy needs to reside in physical memory and be shared across processes, reducing disk/memory footprint and allowing library updates without recompiling executables.
+
+**Note:** Static linking embeds a separate copy of the library inside every executable and requires recompilation when the library updates.
+
+---
+
+## 05 Virtual Memory & Demand Paging (60 questions)
 
 ### 1. [Calculation] 05 Virtual Memory & Demand Paging / *Practice*
 
@@ -3530,7 +3718,79 @@ Because demand paging permits memory over-allocation (e.g., 6 processes × 10 pa
 
 ---
 
-## 06 Synchronization (40 questions)
+### 58. [Single Choice] 05 Virtual Memory & Demand Paging / *2024-01, Q17*
+
+Which page replacement algorithm makes replacement decisions such that the total number of page faults during execution of a process is the **minimum possible**?
+
+- **[ ] A.** Least Recently Used (LRU) page replacement
+- **[ ] B.** First-In, First-Out (FIFO) page replacement
+- **[✓] C.** Optimal page replacement
+- **[ ] D.** Not Recently Used (NRU) page replacement
+
+**Answer:** `C`
+
+**Explanation:** **Optimal (OPT) page replacement** evicts the page that will not be referenced for the longest time in the future, guaranteeing the lowest possible page-fault count for a fixed number of frames. Because future references cannot be known at runtime, OPT serves as an ideal theoretical benchmark for evaluating practical algorithms such as LRU and Clock.
+
+**Note:** LRU performs well in practice, but only Optimal (OPT) is guaranteed to achieve the minimum possible number of page faults.
+
+---
+
+### 59. [Reasoning] 05 Virtual Memory & Demand Paging / *2024 Sample Exam (Set A)*
+
+(1) What are common scenarios in which a **page fault** occurs?
+(2) Describe the difference between a **major (hard)** page fault and a **minor (soft)** page fault.
+(3) Summarize the actions taken by the OS when a valid page fault occurs.
+
+**Answer:** (1) **Scenarios:** First access to a demand-paged code/data/heap/stack page, accessing a swapped-out page, writing to a copy-on-write (COW) page, or accessing an invalid/protected address (triggers `SIGSEGV`).
+(2) **Major vs. Minor:** A **major (hard)** fault requires reading the page from secondary storage/swap (slow disk I/O, ms-scale); a **minor (soft)** fault is resolved purely in RAM without disk I/O (e.g., zero-fill-on-demand frame, page already in page cache/shared memory, or COW copy).
+(3) **OS actions:** Trap to OS → verify validity/permissions → obtain free frame (evicting a victim if needed, writing back only if dirty) → load or zero the page → update PTE (frame + valid bit `v`) → restart the interrupted instruction.
+
+**Explanation:**
+
+- **Common page-fault scenarios:** Demand paging loads pages only when referenced, so faults occur on first access to executable/`mmap()`/heap/stack pages, when a previously evicted page is fetched back from swap, or on a write to a read-only copy-on-write (COW) page. (An illegal address or permission violation also traps as a fault and causes the OS to terminate the process.)
+- **Major vs. Minor page faults:** A *major* page fault stalls the process for secondary-storage I/O (typically milliseconds) to read the page from disk or swap. A *minor* page fault requires no disk I/O because the OS can satisfy it immediately in memory (allocating a zeroed frame, mapping an already-resident shared/cached page, or duplicating a COW frame).
+- **OS handling steps:** (1) Hardware traps on invalid PTE (`i`); (2) OS checks page table and permissions; (3) OS allocates a free frame from the free-frame list (or runs page replacement and writes out a dirty victim); (4) OS schedules disk read (for major fault) or zeroes/maps the frame; (5) OS updates the PTE with the physical frame number and sets valid bit `v`; (6) OS restarts the interrupted instruction.
+
+**Note:** Remember that minor page faults do NOT hit disk; only major page faults trigger backing-store/swap I/O.
+
+---
+
+### 60. [Formula & Concept] 05 Virtual Memory & Demand Paging / *2024 Sample Exam (Set B)*
+
+Illustrate the main **data structure** and **replacement actions** of the **Clock (Second-Chance)** page replacement algorithm in a pseudocode skeleton.
+
+**Answer:** **Data structure:** Circular queue (ring) of resident frames, each with a hardware-set `ref` bit (0 or 1), plus a clock-hand pointer `hand`.
+**Loop:** Inspect `ring[hand]`; if `ref == 0`, evict it, load new page, advance `hand`, and stop; if `ref == 1`, clear `ref = 0` (second chance), advance `hand = (hand + 1) % N`, and continue.
+
+**Explanation:** **Data structures:**
+
+- A **circular queue** (ring buffer) of `N` resident frames, where each frame stores a 1-bit hardware `ref` (reference) bit (initialized to `0` and set to `1` whenever the page is referenced).
+- A **clock hand pointer** `hand` pointing to the next candidate frame to inspect.
+
+**Pseudocode skeleton (select victim):**
+
+```c
+Frame* clock_select_victim(Frame ring[], int N, int *hand) {
+    while (true) {
+        Frame *f = &ring[*hand];
+        if (f->ref == 0) {
+            *hand = (*hand + 1) % N;   // advance hand past victim
+            return f;                  // evict f (write back if dirty)
+        } else {
+            f->ref = 0;                // give second chance
+            *hand = (*hand + 1) % N;
+        }
+    }
+}
+```
+
+If all frames have `ref == 1`, the hand makes one full revolution clearing every bit to `0` and evicts the starting frame on the second pass (degenerating to FIFO).
+
+**Note:** Always advance the clock hand modulo N both when clearing ref=1 AND after choosing the victim so the next scan starts at the following frame.
+
+---
+
+## 06 Synchronization (42 questions)
 
 ### 1. [Single Choice] 06 Synchronization / *2024-01*
 
@@ -4510,6 +4770,39 @@ Contrast POSIX **named** vs. **unnamed** semaphores (`<semaphore.h>`, type `sem_
 
 ---
 
+### 41. [Single Choice] 06 Synchronization / *2024-01, Q10*
+
+The readers-writers problem and its solutions have been generalized to provide **reader-writer locks** on some systems. A process wishing to **modify** the shared data must request the lock in _____.
+
+- **[ ] A.** only read mode
+- **[✓] B.** only write mode
+- **[ ] C.** read and write mode
+
+**Answer:** `B`
+
+**Explanation:** A reader-writer lock provides two acquisition modes: **read mode** (shared; multiple readers may hold the lock concurrently) and **write mode** (exclusive; only one writer may hold the lock, blocking all other readers and writers). Any process wishing to modify shared data must request the lock in **write mode** only.
+
+**Note:** Do not pick 'read and write mode'; requesting write mode alone grants exclusive access to both read and modify the shared data.
+
+---
+
+### 42. [Single Choice] 06 Synchronization / *2024 Sample Exam (Set B)*
+
+Which option below acts at the **hardware level** to enforce that memory loads and stores have completed in order?
+
+- **[ ] A.** `asm volatile("" ::: "memory")`
+- **[✓] B.** Intel's `MFENCE` instruction
+- **[ ] C.** `__sync_bool_compare_and_swap()`
+- **[ ] D.** `pthread_mutex_lock()`
+
+**Answer:** `B`
+
+**Explanation:** **Intel's `MFENCE` instruction** (also exposed via the `_mm_mfence()` intrinsic) is a **hardware memory barrier** that forces the CPU core to wait until preceding loads and stores complete in order across cores. `asm volatile("" ::: "memory")` is only a **compiler barrier** (it does not stop hardware out-of-order execution), `__sync_bool_compare_and_swap()` is an atomic CAS primitive, and `pthread_mutex_lock()` is a software/OS synchronization library call.
+
+**Note:** Compiler barrier (asm volatile memory) prevents compiler reordering only; hardware reordering across cores requires a CPU fence instruction such as MFENCE.
+
+---
+
 ## 07 Deadlocks (31 questions)
 
 ### 1. [Single Choice] 07 Deadlocks / *2023-01*
@@ -5269,7 +5562,7 @@ In the **Dining Philosophers** problem, if each philosopher executes *"pick up l
 
 ---
 
-## 08 I/O Subsystem & Mass Storage (39 questions)
+## 08 I/O Subsystem & Mass Storage (41 questions)
 
 ### 1. [Select ALL That Apply] 08 I/O Subsystem & Mass Storage / *2023-01, Q20*
 
@@ -6119,7 +6412,42 @@ Compare **RAID 4** (dedicated parity) versus **RAID 5** (distributed parity), an
 
 ---
 
-## 09 File Systems & Implementation (51 questions)
+### 40. [Single Choice] 08 I/O Subsystem & Mass Storage / *2024 Sample Exam (Set B)*
+
+Which timing component is the **main optimization objective** for Hard Disk Drive (HDD) scheduling algorithms (such as SSTF, SCAN, and C-SCAN)?
+
+- **[ ] A.** Rotation latency
+- **[✓] B.** Seek time
+- **[ ] C.** Read time
+- **[ ] D.** Write time
+
+**Answer:** `B`
+
+**Explanation:** HDD scheduling algorithms reorder pending cylinder requests primarily to minimize **seek time** (the mechanical time to move the disk arm across tracks/cylinders), because cylinder movement dominates positioning overhead and is directly controlled by request ordering.
+
+**Note:** While total HDD access time is seek + rotational latency + transfer time, cylinder-ordering schedulers optimize seek time.
+
+---
+
+### 41. [Reasoning] 08 I/O Subsystem & Mass Storage / *2024 Sample Exam (Set A)*
+
+(1) List **two common system calls** used for **blocking I/O** and **two common system calls** used to manage **nonblocking I/O**.
+(2) Describe scenarios where **blocking I/O** is more suitable than **nonblocking I/O**.
+
+**Answer:** (1) **Blocking I/O:** `read()`, `write()` (also `accept()`). **Nonblocking I/O management:** `select()`, `poll()`, or `epoll()` (paired with `O_NONBLOCK`).
+(2) **When blocking is better:** When the task has no other work until the I/O finishes, handles a single/small number of streams (e.g., sequential file processing, simple CLI utilities, or low-concurrency servers), or when code simplicity and zero polling overhead matter more than multiplexing thousands of descriptors.
+
+**Explanation:**
+
+- **Blocking I/O syscalls:** `read()` and `write()` (default blocking mode) suspend the calling process/thread in the waiting queue until the operation completes.
+- **Nonblocking I/O syscalls:** `select()`, `poll()`, and `epoll()` test readiness across multiple descriptors without stalling the whole process on one slow channel, letting a loop transfer data only from ready descriptors.
+- **Why choose blocking I/O:** It is simpler to write and debug, avoids readiness-loop complexity and busy-polling overhead, and frees the CPU (the OS schedules another runnable process while the thread sleeps) whenever the current thread cannot meaningfully proceed without the I/O result anyway.
+
+**Note:** Nonblocking I/O is NOT asynchronous I/O: nonblocking still requires the application to check readiness and issue the read/write transfer itself.
+
+---
+
+## 09 File Systems & Implementation (56 questions)
 
 ### 1. [Select ALL That Apply] 09 File Systems & Implementation / *2023-01, Q19*
 
@@ -7212,5 +7540,90 @@ In a C program on Linux/POSIX, if you need to temporarily work in a different di
 **Answer:** `A`
 
 **Explanation:** `chdir(const char *path)` (declared in `<unistd.h>`) changes the calling process's **current working directory** to `path`. By contrast, `mkdir()` creates a directory, `rmdir()` removes an empty directory, and `move()` is not a standard POSIX system call (renaming/moving uses `rename()`).
+
+---
+
+### 52. [Single Choice] 09 File Systems & Implementation / *2024-01, Q19*
+
+Which of the following statements is true for **reading a file**?
+
+- **[ ] A.** Given the file name, the system searches the directory to find its location and keeps a write pointer updated whenever a write occurs.
+- **[ ] B.** The system searches the directory for the named file, releases all file space for reuse, and erases the directory entry.
+- **[ ] C.** Space in the file system is found for the file and an entry for the new file is created in the directory.
+- **[✓] D.** A system call specifies the file name and memory location for the next block; the system locates the entry and maintains a read pointer to the location of the next read.
+
+**Answer:** `D`
+
+**Explanation:** **D** describes **reading a file** (specifying the file and destination memory buffer while advancing the read/current-position pointer). Option **A** describes writing a file, **B** describes deleting a file, and **C** describes creating a file. (In practice, an open-file entry usually keeps a single current-file-position pointer shared by reads and writes.)
+
+**Note:** Read carefully for the operation keyword: write pointer = writing, release space & erase entry = deleting, allocate space & add entry = creating, read pointer = reading.
+
+---
+
+### 53. [Single Choice] 09 File Systems & Implementation / *2024 Sample Exam (Set B)*
+
+In the C `stdio` library, which function reads a **single character** from a file?
+
+- **[✓] A.** `getc`
+- **[ ] B.** `fgets`
+- **[ ] C.** `fscanf`
+- **[ ] D.** `read`
+
+**Answer:** `A`
+
+**Explanation:** In C `stdio`, `getc(FILE *fd)` reads a single character (and `putc` writes one). `fgets()` reads a string/line, `fscanf()` reads formatted data, and `read()` is a lower-level unbuffered POSIX system call rather than a `stdio` function.
+
+**Note:** Match each stdio pair: putc/getc (character), fputs/fgets (string), fprintf/fscanf (formatted data). read()/write() are POSIX syscalls.
+
+---
+
+### 54. [Single Choice] 09 File Systems & Implementation / *2024 Sample Exam (Set B)*
+
+Which file access method is typically used by **database workloads** (reading and writing fixed-length blocks rapidly in any order via relative block number `n`)?
+
+- **[ ] A.** Sequential access
+- **[ ] B.** Random access
+- **[✓] C.** Direct access
+- **[ ] D.** Non-sequential access
+
+**Answer:** `C`
+
+**Explanation:** **Direct access** treats a file as a sequence of fixed-length logical blocks addressed by block number (`read(n)` / `write(n)` rather than `read_next()` / `write_next()`), allowing rapid access in no particular order. Databases are the classic workload for direct access.
+
+**Note:** The course terminology defines two main file access methods: Sequential Access and Direct Access (prefer 'Direct access' over informal 'random access').
+
+---
+
+### 55. [Single Choice] 09 File Systems & Implementation / *2024 Sample Exam (Set B)*
+
+In an **acyclic-graph directory** structure, which shared-file implementation strategy needs to maintain a **file-reference list (or reference count)** to decide when to delete the file?
+
+- **[ ] A.** Symbolic link
+- **[ ] B.** Direct link
+- **[✓] C.** Hard link
+- **[ ] D.** Soft link
+
+**Answer:** `C`
+
+**Explanation:** A **hard (nonsymbolic) link** points directly to the underlying file/inode and maintains a file-reference list (or link count); the file and its data blocks are removed only when the reference count drops to `0`. A **soft (symbolic) link** stores a pathname pointer and does not keep a reference count, so deleting the original leaves dangling links.
+
+**Note:** Symbolic link and soft link are synonyms; neither maintains a reference list/count, only hard links do.
+
+---
+
+### 56. [Single Choice] 09 File Systems & Implementation / *2024 Sample Exam (Set B)*
+
+In the Linux File System Hierarchy, which directory stores most programs and files **directly relating to users** of the system?
+
+- **[ ] A.** `/proc`
+- **[ ] B.** `/sbin`
+- **[ ] C.** `/etc`
+- **[✓] D.** `/usr`
+
+**Answer:** `D`
+
+**Explanation:** `/usr` stores most programs and files directly relating to users of the system and acts as a mini version of `/` (containing `/usr/bin`, `/usr/sbin`, `/usr/spool`, etc.). By contrast, `/proc` is a virtual filesystem for kernel/process info, `/sbin` holds root-only maintenance programs, and `/etc` holds system configuration files.
+
+**Note:** Do not confuse /usr (user programs and files, mini /) with /home (individual user home directories) or /sbin (root maintenance binaries).
 
 ---

@@ -2403,5 +2403,207 @@
     "correct": "D",
     "explanation": "<p>In the <strong>One-to-One model</strong> (used by Linux and Windows), each user-level thread maps directly to its own kernel thread. This enables true multicore parallelism and prevents a single blocking system call from blocking the entire process, at the cost of kernel-thread creation overhead per user thread.</p>",
     "exam_trap": ""
+  },
+  {
+    "id": "m1_108",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "2024 Sample Exam (Set A)",
+    "tags": [
+      "mod::1",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::process-memory"
+    ],
+    "question": "<p>Among the four main sections of a process in memory, which section stores <strong>temporary data</strong> when invoking functions (local variables, function parameters, return addresses)?</p>",
+    "options": {
+      "A": "Text section",
+      "B": "Heap section",
+      "C": "Stack section",
+      "D": "Data section",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>The <strong>stack section</strong> holds temporary per-call activation frames (function parameters, return addresses, and local variables). By contrast, the <strong>text section</strong> holds executable machine code, the <strong>data section</strong> holds global and static variables, and the <strong>heap section</strong> holds memory dynamically allocated at run time (e.g., via <code>malloc()</code>).</p>",
+    "exam_trap": "Do not confuse heap (dynamically allocated at runtime) with stack (temporary function-call data)."
+  },
+  {
+    "id": "m1_109",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Select ALL That Apply",
+    "source": "2024 Sample Exam (Set B)",
+    "tags": [
+      "mod::1",
+      "source::past-exam",
+      "type::select-all",
+      "priority::must-know",
+      "topic::ipc"
+    ],
+    "question": "<p>Which inter-process communication (IPC) model(s) listed below can <strong>only</strong> be used for processes running on the <strong>same machine</strong>?</p>",
+    "options": {
+      "A": "Pipe",
+      "B": "POSIX message queue",
+      "C": "Shared memory",
+      "D": "Socket",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<p><strong>Pipes</strong>, <strong>POSIX message queues</strong>, and <strong>shared memory</strong> all operate through local kernel structures or RAM on a single host and therefore only connect processes on the same machine. <strong>Sockets</strong> provide a network-capable endpoint abstraction that works both locally and across different machines over a network.</p>",
+    "exam_trap": "Sockets can communicate across a network as well as locally, so socket is NOT limited to the same machine."
+  },
+  {
+    "id": "m1_110",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Single Choice",
+    "source": "2024 Sample Exam (Set A)",
+    "tags": [
+      "mod::1",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::pthreads"
+    ],
+    "question": "<p>Which Pthreads API function is used for the parent (master) thread to <strong>wait for a child thread to complete</strong>?</p>",
+    "options": {
+      "A": "<code>pthread_detach()</code>",
+      "B": "<code>pthread_create()</code>",
+      "C": "<code>pthread_cancel()</code>",
+      "D": "<code>pthread_join()</code>",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p><code>pthread_join()</code> blocks the calling thread until the specified target thread terminates and collects its exit status (analogous to <code>wait()</code> for processes). <code>pthread_create()</code> spawns a new thread, <code>pthread_detach()</code> marks a thread so its resources are reclaimed automatically on exit without joining, and <code>pthread_cancel()</code> requests thread cancellation.</p>",
+    "exam_trap": "Forgetting to join (or detach) finished threads leaks thread resources; joining a detached thread is invalid."
+  },
+  {
+    "id": "m1_111",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "2024 Sample Exam (Set A)",
+    "tags": [
+      "mod::1",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::round-robin"
+    ],
+    "question": "<p>In <strong>Round Robin</strong> scheduling, after a fixed time quantum expires, a running process transitions to the _____ state.</p>",
+    "options": {
+      "A": "ready",
+      "B": "waiting",
+      "C": "running",
+      "D": "terminated",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>When a process exhausts its time quantum in Round Robin, a timer interrupt preempts it from the CPU and places it at the tail of the ready queue (<code>running</code> &rarr; <code>ready</code>). It is still runnable and does not wait for I/O (which would be <code>waiting</code>).</p>",
+    "exam_trap": "Preemption by a timer interrupt moves a process to ready, never to waiting."
+  },
+  {
+    "id": "m1_112",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "2024 Sample Exam (Set A)",
+    "tags": [
+      "mod::1",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::scheduling-metrics"
+    ],
+    "question": "<p>Which of the following is <strong>NOT</strong> a standard metric used to compare CPU scheduling algorithms?</p>",
+    "options": {
+      "A": "Turnaround time",
+      "B": "Response time",
+      "C": "Idle time",
+      "D": "Throughput",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>The 5 standard CPU scheduling criteria are <strong>CPU utilization</strong> and <strong>throughput</strong> (system-level, maximize), plus <strong>turnaround time</strong>, <strong>waiting time</strong>, and <strong>response time</strong> (per-process, minimize). <strong>Idle time</strong> is not listed as a separate scheduling metric because CPU utilization already measures the busy fraction of total time.</p>",
+    "exam_trap": "Memorize the exact 5 standard criteria: CPU utilization, throughput, turnaround time, waiting time, and response time."
+  },
+  {
+    "id": "m1_113",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "2024 Sample Exam (Set B)",
+    "tags": [
+      "mod::1",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::scheduling-decisions"
+    ],
+    "question": "<p>Which process state below is <strong>NOT</strong> associated with CPU scheduling decisions during an <strong>I/O interrupt</strong>?</p>",
+    "options": {
+      "A": "terminated",
+      "B": "waiting",
+      "C": "ready",
+      "D": "running",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>When an I/O completion interrupt occurs, the process that was blocked on that I/O moves from <code>waiting</code> &rarr; <code>ready</code>, and under preemptive scheduling the scheduler may preempt the currently <code>running</code> process back to <code>ready</code> to dispatch the newly ready process. The <code>terminated</code> state is unrelated to an I/O interrupt.</p>",
+    "exam_trap": "Process termination triggers a nonpreemptive scheduling decision on exit, not during an I/O interrupt."
+  },
+  {
+    "id": "m1_114",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "2024 Sample Exam (Set B)",
+    "tags": [
+      "mod::1",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::linux-scheduling"
+    ],
+    "question": "<p>In Linux scheduling, the <em>nicer</em> a process is (higher <code>nice</code> value), it _____.</p>",
+    "options": {
+      "A": "has higher priority in scheduling decisions",
+      "B": "is likely to finish later",
+      "C": "receives a larger share of CPU time",
+      "D": "has more child processes",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>In Linux (<code>nice</code> range <code>-20</code> to <code>+19</code>), a <strong>higher</strong> <code>nice</code> value means the process is more polite to other tasks: it receives lower scheduling weight and a smaller proportion of CPU time, so <strong>the nicer a task is, the later it is likely to finish</strong>. Lower <code>nice</code> values grant higher CPU priority.</p>",
+    "exam_trap": "Higher nice value = lower priority (nicer to other tasks). Only root can set negative nice values."
+  },
+  {
+    "id": "m1_115",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Code Output",
+    "source": "2024 Sample Exam (Set B)",
+    "tags": [
+      "mod::1",
+      "source::past-exam",
+      "type::code-output",
+      "priority::must-know",
+      "topic::fork"
+    ],
+    "question": "<p>What are the outputs at <strong>LINE A</strong> and <strong>LINE B</strong>? Explain how you reach those values.</p><pre><code>int value = 100;\nint main() {\n    value += 10;\n    pid_t pid = fork();\n    if (pid == 0) {\n        value += 10;\n        printf(\"Value1 = %d\", value); /* LINE A */\n        return 0;\n    } else if (pid &gt; 0) {\n        wait(NULL);\n        printf(\"Value2 = %d\", value); /* LINE B */\n        return 0;\n    }\n}</code></pre>",
+    "hint": "Track which mutation happens BEFORE fork() (inherited by both) vs. AFTER fork() (isolated in the child's address space).",
+    "short_answer": "<strong>LINE A (child):</strong> <code>Value1 = 120</code><br><strong>LINE B (parent):</strong> <code>Value2 = 110</code>",
+    "explanation": "<ol><li>Before <code>fork()</code>, the parent executes <code>value += 10</code>, raising <code>value</code> from <code>100</code> to <code>110</code>.</li><li><code>fork()</code> duplicates the process address space (logically copied via copy-on-write), so both parent and child start with <code>value = 110</code>.</li><li>In the child (<code>pid == 0</code>), <code>value += 10</code> modifies only the child's private copy to <code>120</code>, printing <code>Value1 = 120</code> at LINE A and exiting.</li><li>The parent (<code>pid &gt; 0</code>) waits via <code>wait(NULL)</code> until the child finishes, then prints its own unmodified copy <code>Value2 = 110</code> at LINE B.</li></ol>",
+    "exam_trap": "Watch closely for mutations placed BEFORE fork(): the parent prints 110 (not 100), while the child's post-fork mutation does not affect the parent."
   }
 ]
