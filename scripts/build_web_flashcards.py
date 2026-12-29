@@ -1679,7 +1679,17 @@ kbd {
 
 /* Sync code modal */
 .sync-dialog {
-  max-width: 500px;
+  max-width: 480px;
+  overflow: visible;
+}
+
+.sync-dialog .formula-body {
+  overflow: visible;
+}
+
+@media (max-height: 460px) {
+  .sync-dialog { overflow: hidden; }
+  .sync-dialog .formula-body { overflow-y: auto; }
 }
 
 .sync-section + .sync-section {
@@ -1693,7 +1703,7 @@ kbd {
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 
 .sync-label {
@@ -1708,26 +1718,121 @@ kbd {
   font-size: 11.5px;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
+  transition: color 0.12s;
 }
 
-.sync-box {
-  width: 100%;
-  resize: none;
-  padding: 8px 10px;
+.sync-meta.is-copied {
+  color: var(--ok-ink);
+  font-weight: 500;
+}
+
+.sync-bar {
+  display: flex;
+  align-items: stretch;
+  height: 36px;
+  background: var(--paper-tint);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+}
+
+.sync-code-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 10px;
+  display: block;
+  line-height: 34px;
   font-family: "IosevkaTerm Nerd Font Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11.8px;
-  line-height: 1.45;
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  user-select: all;
+}
+
+.sync-code-text:hover {
+  color: var(--ink);
+}
+
+.sync-icon-btn {
+  position: relative;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  border: none;
+  border-left: 1px solid var(--rule);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.sync-icon-btn:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.sync-icon-btn:hover:not(:disabled) {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sync-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.sync-icon-btn.is-done {
+  color: var(--ok-ink);
+}
+
+.sync-icon-btn[hidden] { display: none; }
+
+.sync-icon-btn svg.ui-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.sync-load-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.sync-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  font-family: "IosevkaTerm Nerd Font Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
   color: var(--ink);
   background: var(--paper-tint);
   border: 1px solid var(--rule);
-  border-radius: 4px;
-  word-break: break-all;
+  border-radius: 5px;
+  text-overflow: ellipsis;
 }
 
-.sync-box:focus-visible {
+.sync-input::placeholder {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink-muted);
+}
+
+.sync-input:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 1px;
   border-color: var(--rule-mid);
+}
+
+.sync-load-btn {
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 12.5px;
 }
 
 .sync-actions {
@@ -1735,21 +1840,13 @@ kbd {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 10px;
 }
-
-.sync-actions[hidden],
-.sync-actions .btn[hidden] { display: none; }
 
 .sync-actions .btn {
   height: 30px;
   padding: 0 12px;
   font-size: 12.5px;
-}
-
-.sync-feedback {
-  font-size: 12px;
-  color: var(--ok-ink);
 }
 
 .sync-err {
@@ -1870,7 +1967,7 @@ kbd {
   .btn-group { flex-wrap: wrap; justify-content: space-between; }
   .btn-group.srs-grades { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .btn { flex: 1; text-align: center; }
-  .btn-ghost, .formula-head .btn { flex: 0 0 auto; }
+  .btn-ghost, .formula-head .btn, .sync-load-btn { flex: 0 0 auto; }
   .kbd-hint { display: none; }
   .preset-grid { grid-template-columns: 1fr; }
   .param-grid { grid-template-columns: 1fr; }
@@ -2051,14 +2148,13 @@ kbd {
     <div class="formula-body">
       <div class="sync-section">
         <div class="sync-label-row">
-          <label class="sync-label" for="sync-out">Your progress</label>
-          <span class="sync-meta" id="sync-meta"></span>
+          <span class="sync-label">Your progress</span>
+          <span class="sync-meta" id="sync-meta" aria-live="polite"></span>
         </div>
-        <textarea class="sync-box" id="sync-out" rows="3" readonly spellcheck="false" aria-label="Your sync code"></textarea>
-        <div class="sync-actions">
-          <button class="btn btn-primary" id="btn-sync-copy-code" type="button">Copy code</button>
-          <button class="btn btn-subtle" id="btn-sync-copy-link" type="button">Copy link</button>
-          <span class="sync-feedback" id="sync-copy-status" aria-live="polite"></span>
+        <div class="sync-bar">
+          <div class="sync-code-text" id="sync-out" role="button" tabindex="0" aria-label="Your sync code, click to copy"></div>
+          <button class="sync-icon-btn tip-right" id="btn-sync-copy-code" type="button" aria-label="Copy sync code" data-tip="Copy code"></button>
+          <button class="sync-icon-btn tip-right" id="btn-sync-copy-link" type="button" aria-label="Copy sync link" data-tip="Copy link"></button>
         </div>
       </div>
 
@@ -2066,11 +2162,11 @@ kbd {
         <div class="sync-label-row">
           <label class="sync-label" for="sync-in">Load from another device</label>
         </div>
-        <textarea class="sync-box" id="sync-in" rows="3" spellcheck="false" placeholder="Paste a sync code or link..."></textarea>
-        <div class="sync-err" id="sync-err" role="alert" hidden></div>
-        <div class="sync-actions" id="sync-load-row">
-          <button class="btn btn-subtle" id="btn-sync-load" type="button">Load code</button>
+        <div class="sync-load-bar">
+          <input class="sync-input" id="sync-in" type="text" autocomplete="off" spellcheck="false" placeholder="Paste sync code or link...">
+          <button class="btn btn-subtle sync-load-btn" id="btn-sync-load" type="button">Load</button>
         </div>
+        <div class="sync-err" id="sync-err" role="alert" hidden></div>
         <div class="sync-confirm" id="sync-confirm" hidden>
           <div class="sync-confirm-title">Replace browser progress?</div>
           <div class="sync-confirm-lines" id="sync-confirm-body"></div>
@@ -2274,10 +2370,8 @@ const elSyncMeta = document.getElementById("sync-meta");
 const elSyncOut = document.getElementById("sync-out");
 const elSyncCopyCode = document.getElementById("btn-sync-copy-code");
 const elSyncCopyLink = document.getElementById("btn-sync-copy-link");
-const elSyncCopyStatus = document.getElementById("sync-copy-status");
 const elSyncIn = document.getElementById("sync-in");
 const elSyncErr = document.getElementById("sync-err");
-const elSyncLoadRow = document.getElementById("sync-load-row");
 const elSyncLoadBtn = document.getElementById("btn-sync-load");
 const elSyncConfirm = document.getElementById("sync-confirm");
 const elSyncConfirmBody = document.getElementById("sync-confirm-body");
@@ -2342,6 +2436,9 @@ const ICONS = {
   download: uiIcon('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'),
   upload: uiIcon('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>'),
   sync: uiIcon('<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>'),
+  copy: uiIcon('<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'),
+  link: uiIcon('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'),
+  check: uiIcon('<path d="M20 6 9 17l-5-5"/>'),
   reset: uiIcon('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'),
   shuffle: uiIcon('<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.97a4 4 0 0 0 3.3-1.7l5.45-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.97a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45"/>'),
   sliders: uiIcon('<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>'),
@@ -5567,15 +5664,26 @@ let syncModalToken = 0;
 let syncCopyTimer = null;
 let pendingSyncResult = null;
 let currentSyncCode = "";
+let syncMetaDefault = "";
 
 function isSyncOpen() {
   return !!elSyncModal && !elSyncModal.hidden;
 }
 
+function resetSyncCopyIcons() {
+  if (elSyncCopyCode) {
+    elSyncCopyCode.innerHTML = ICONS.copy;
+    elSyncCopyCode.classList.remove("is-done");
+  }
+  if (elSyncCopyLink) {
+    elSyncCopyLink.innerHTML = ICONS.link;
+    elSyncCopyLink.classList.remove("is-done");
+  }
+}
+
 function clearSyncPending() {
   pendingSyncResult = null;
   if (elSyncConfirm) elSyncConfirm.hidden = true;
-  if (elSyncLoadRow) elSyncLoadRow.hidden = false;
 }
 
 function setSyncError(msg) {
@@ -5589,19 +5697,28 @@ function setSyncError(msg) {
   }
 }
 
-function setSyncCopyFeedback(msg) {
-  if (!elSyncCopyStatus) return;
+function flashSyncCopied(btn, msg) {
   if (syncCopyTimer) {
     clearTimeout(syncCopyTimer);
     syncCopyTimer = null;
   }
-  elSyncCopyStatus.textContent = msg || "";
-  if (msg) {
-    syncCopyTimer = setTimeout(() => {
-      elSyncCopyStatus.textContent = "";
-      syncCopyTimer = null;
-    }, 2400);
+  resetSyncCopyIcons();
+  if (btn) {
+    btn.innerHTML = ICONS.check;
+    btn.classList.add("is-done");
   }
+  if (elSyncMeta) {
+    elSyncMeta.textContent = msg;
+    elSyncMeta.classList.add("is-copied");
+  }
+  syncCopyTimer = setTimeout(() => {
+    resetSyncCopyIcons();
+    if (elSyncMeta) {
+      elSyncMeta.textContent = syncMetaDefault;
+      elSyncMeta.classList.remove("is-copied");
+    }
+    syncCopyTimer = null;
+  }, 2000);
 }
 
 function formatProgressCounts(srsCount, cramCount, hiddenCount) {
@@ -5628,7 +5745,6 @@ function showSyncConfirmation(res) {
   elSyncConfirmBody.innerHTML =
     `<div><strong>Incoming:</strong> ${escHtml(incSummary)}${escHtml(incSuffix)}</div>` +
     `<div><strong>Current:</strong> ${escHtml(curSummary)}</div>`;
-  elSyncLoadRow.hidden = true;
   elSyncConfirm.hidden = false;
   if (elSyncApplyBtn) elSyncApplyBtn.focus();
 }
@@ -5650,32 +5766,33 @@ async function openSyncModal(prefillCode) {
   if (isFormulasOpen()) closeFormulas(false);
   closeMenu(false);
   const token = ++syncModalToken;
+  if (syncCopyTimer) { clearTimeout(syncCopyTimer); syncCopyTimer = null; }
   clearSyncPending();
   setSyncError("");
-  setSyncCopyFeedback("");
+  resetSyncCopyIcons();
   currentSyncCode = "";
-  elSyncOut.value = "Generating...";
+  syncMetaDefault = "";
+  elSyncOut.textContent = "Generating...";
   elSyncMeta.textContent = "";
+  elSyncMeta.classList.remove("is-copied");
   elSyncCopyCode.disabled = true;
   elSyncCopyLink.disabled = true;
   elSyncCopyLink.hidden = window.location.protocol === "file:";
   elSyncIn.value = prefillCode || "";
-  elSyncIn.scrollTop = 0;
   elSyncModal.hidden = false;
   if (!prefillCode && elSyncClose) elSyncClose.focus();
 
   const enc = await encodeSyncCode(new Date());
   if (token !== syncModalToken || !isSyncOpen()) return;
   currentSyncCode = enc.code;
-  elSyncOut.value = enc.code;
-  elSyncOut.scrollTop = 0;
+  elSyncOut.textContent = enc.code;
   const srsCount = Object.keys(enc.payload.srs).length;
   const parts = [];
   if (srsCount > 0) parts.push(`${srsCount} SRS`);
   if (enc.payload.cramDone.length > 0) parts.push(`${enc.payload.cramDone.length} cram`);
   if (enc.payload.hidden.length > 0) parts.push(`${enc.payload.hidden.length} hidden`);
-  parts.push(`${enc.code.length} chars`);
-  elSyncMeta.textContent = parts.join(", ");
+  syncMetaDefault = parts.length ? parts.join(", ") : "No saved progress";
+  elSyncMeta.textContent = syncMetaDefault;
   elSyncCopyCode.disabled = false;
   elSyncCopyLink.disabled = false;
 
@@ -5687,9 +5804,10 @@ async function openSyncModal(prefillCode) {
 function closeSyncModal(returnFocus) {
   if (!isSyncOpen()) return;
   syncModalToken += 1;
+  if (syncCopyTimer) { clearTimeout(syncCopyTimer); syncCopyTimer = null; }
   clearSyncPending();
   setSyncError("");
-  setSyncCopyFeedback("");
+  resetSyncCopyIcons();
   elSyncModal.hidden = true;
   if (returnFocus && elMoreBtn) elMoreBtn.focus();
 }
@@ -5708,6 +5826,14 @@ function checkSyncHash() {
   }
 }
 
+resetSyncCopyIcons();
+
+async function handleCopySyncCode() {
+  if (!currentSyncCode) return;
+  const ok = await copyTextToClipboard(currentSyncCode);
+  flashSyncCopied(ok ? elSyncCopyCode : null, ok ? "Code copied" : "Copy failed");
+}
+
 if (elSyncBtn) {
   elSyncBtn.onclick = () => { openSyncModal(""); };
 }
@@ -5720,29 +5846,37 @@ if (elSyncModal) {
   };
 }
 if (elSyncOut) {
-  elSyncOut.onclick = () => { elSyncOut.select(); };
-}
-if (elSyncCopyCode) {
-  elSyncCopyCode.onclick = async () => {
-    if (!currentSyncCode) return;
-    const ok = await copyTextToClipboard(currentSyncCode);
-    setSyncCopyFeedback(ok ? "Code copied" : "Select and copy manually");
-    if (!ok) elSyncOut.select();
+  elSyncOut.onclick = () => { handleCopySyncCode(); };
+  elSyncOut.onkeydown = e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      handleCopySyncCode();
+    }
   };
 }
+if (elSyncCopyCode) {
+  elSyncCopyCode.onclick = e => { blurOnMouse(e); handleCopySyncCode(); };
+}
 if (elSyncCopyLink) {
-  elSyncCopyLink.onclick = async () => {
+  elSyncCopyLink.onclick = async e => {
+    blurOnMouse(e);
     if (!currentSyncCode) return;
     const baseUrl = window.location.href.split("#")[0];
     const url = `${baseUrl}#sync=${currentSyncCode}`;
     const ok = await copyTextToClipboard(url);
-    setSyncCopyFeedback(ok ? "Link copied" : "Could not copy link");
+    flashSyncCopied(ok ? elSyncCopyLink : null, ok ? "Link copied" : "Copy failed");
   };
 }
 if (elSyncIn) {
   elSyncIn.oninput = () => {
     clearSyncPending();
     setSyncError("");
+  };
+  elSyncIn.onkeydown = e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      previewSyncInput();
+    }
   };
 }
 if (elSyncLoadBtn) {
