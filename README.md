@@ -13,8 +13,8 @@ Unofficial student material compiled from lecture slides, demos, past exams, and
 
 ## Usage notes
 
-- **Web app (`index.html`):** Works online or offline in any browser. Includes SRS Mode (configurable SM-2, optional exam date, daily new-card limit and review goal), Free Cram mode, chapter/type/source filters, formula reference (`Σ`), Light/Dark theme, and JSON progress Export/Import (`⋯`).
-- **Progress storage:** Browser progress is stored locally in your browser (`localStorage`), not in the cloud. It does not sync across devices, browsers, or between the live site and a downloaded `index.html`, and clearing site data or using private/incognito mode will reset it. Use `⋯` -> **Export progress (.json)** to back up or transfer progress.
+- **Web app (`index.html`):** Works online or offline in any browser. Includes SRS Mode (configurable SM-2, optional exam date, daily new-card limit and review goal), Free Cram mode, chapter/type/source filters, formula reference (`Σ`), Light/Dark theme, copy-paste sync codes, and JSON backup (`⋯`).
+- **Progress storage:** Browser progress is stored locally in your browser (`localStorage`), not in the cloud. It does not sync across devices, browsers, or between the live site and a downloaded `index.html`, and clearing site data or using private/incognito mode will reset it. Use `⋯` -> **Sync code** or **Export progress (.json)** to transfer or back up progress.
 - **Anki deck (`id1200-anki-deck.apkg`):** Same 344 cards across 9 subdecks with Light and Dark mode support. See [Anki Daily Limits](https://docs.ankiweb.net/manual/deck-options#daily-limits) if you want to raise the default 20/day cap.
 
 ## Contributing

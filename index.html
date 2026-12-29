@@ -1648,6 +1648,131 @@ kbd {
   color: var(--ink-soft);
 }
 
+/* Sync code modal */
+.sync-dialog {
+  max-width: 500px;
+}
+
+.sync-section + .sync-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.sync-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.sync-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+}
+
+.sync-meta {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sync-box {
+  width: 100%;
+  resize: none;
+  padding: 8px 10px;
+  font-family: "IosevkaTerm Nerd Font Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.8px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--paper-tint);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+.sync-box:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+  border-color: var(--rule-mid);
+}
+
+.sync-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sync-actions[hidden],
+.sync-actions .btn[hidden] { display: none; }
+
+.sync-actions .btn {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.sync-feedback {
+  font-size: 12px;
+  color: var(--ok-ink);
+}
+
+.sync-err {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--err-ink);
+}
+
+.sync-err[hidden] { display: none; }
+
+.sync-confirm {
+  margin-top: 10px;
+  padding: 12px;
+  background: var(--paper-tint);
+  border: 1px solid var(--rule-mid);
+  border-radius: 5px;
+}
+
+.sync-confirm[hidden] { display: none; }
+
+.sync-confirm-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 6px 0;
+}
+
+.sync-confirm-lines {
+  font-size: 12.3px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.sync-confirm-lines strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sync-confirm-note {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.sync-foot {
+  margin-top: 14px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
 /* Done / Caught-up box */
 .done-box {
   padding: 28px 0;
@@ -1716,7 +1841,7 @@ kbd {
   .btn-group { flex-wrap: wrap; justify-content: space-between; }
   .btn-group.srs-grades { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .btn { flex: 1; text-align: center; }
-  .btn-ghost { flex: 0 0 auto; }
+  .btn-ghost, .formula-head .btn { flex: 0 0 auto; }
   .kbd-hint { display: none; }
   .preset-grid { grid-template-columns: 1fr; }
   .param-grid { grid-template-columns: 1fr; }
@@ -1751,6 +1876,7 @@ kbd {
         <div class="more-menu" id="more-menu" role="menu" aria-label="Study and progress actions" hidden>
           <button id="btn-srs-settings" class="menu-item" type="button" role="menuitem" tabindex="-1"><span class="ib-icon" data-icon="sliders"></span><span>SRS settings&hellip;</span></button>
           <div class="menu-sep" role="separator"></div>
+          <button id="btn-sync" class="menu-item" type="button" role="menuitem" tabindex="-1"><span class="ib-icon" data-icon="sync"></span><span>Sync code&hellip;</span></button>
           <button id="btn-export" class="menu-item" type="button" role="menuitem" tabindex="-1"><span class="ib-icon" data-icon="download"></span><span>Export progress (.json)</span></button>
           <button id="btn-import" class="menu-item" type="button" role="menuitem" tabindex="-1"><span class="ib-icon" data-icon="upload"></span><span>Import progress (.json)</span></button>
           <div class="menu-sep" role="separator"></div>
@@ -1883,6 +2009,51 @@ kbd {
           <strong>Units:</strong> <span class="math">1 s = 10<sup>3</sup> ms = 10<sup>6</sup> &mu;s = 10<sup>9</sup> ns</span> &ensp;&vert;&ensp; <strong>Hex:</strong> 1 hex digit = 4 bits (3 hex digits = 12&#8208;bit 4 KB offset)
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="formula-backdrop" id="sync-modal" role="dialog" aria-modal="true" aria-labelledby="sync-title" hidden>
+  <div class="formula-dialog sync-dialog">
+    <div class="formula-head">
+      <h2 id="sync-title">Sync Code</h2>
+      <button class="btn btn-subtle" id="btn-sync-close" type="button" style="height:28px;padding:0 10px;font-size:12px;">Close</button>
+    </div>
+    <div class="formula-body">
+      <div class="sync-section">
+        <div class="sync-label-row">
+          <label class="sync-label" for="sync-out">Your progress</label>
+          <span class="sync-meta" id="sync-meta"></span>
+        </div>
+        <textarea class="sync-box" id="sync-out" rows="3" readonly spellcheck="false" aria-label="Your sync code"></textarea>
+        <div class="sync-actions">
+          <button class="btn btn-primary" id="btn-sync-copy-code" type="button">Copy code</button>
+          <button class="btn btn-subtle" id="btn-sync-copy-link" type="button">Copy link</button>
+          <span class="sync-feedback" id="sync-copy-status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="sync-section">
+        <div class="sync-label-row">
+          <label class="sync-label" for="sync-in">Load from another device</label>
+        </div>
+        <textarea class="sync-box" id="sync-in" rows="3" spellcheck="false" placeholder="Paste a sync code or link..."></textarea>
+        <div class="sync-err" id="sync-err" role="alert" hidden></div>
+        <div class="sync-actions" id="sync-load-row">
+          <button class="btn btn-subtle" id="btn-sync-load" type="button">Load code</button>
+        </div>
+        <div class="sync-confirm" id="sync-confirm" hidden>
+          <div class="sync-confirm-title">Replace browser progress?</div>
+          <div class="sync-confirm-lines" id="sync-confirm-body"></div>
+          <div class="sync-confirm-note">This overwrites local progress saved in this browser.</div>
+          <div class="sync-actions">
+            <button class="btn btn-subtle" id="btn-sync-cancel" type="button">Cancel</button>
+            <button class="btn btn-primary" id="btn-sync-apply" type="button">Replace progress</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sync-foot">Progress is stored inside the code itself. No account or server required.</div>
     </div>
   </div>
 </div>
@@ -2067,6 +2238,22 @@ const elMoreWrap = document.getElementById("more-wrap");
 const elMoreBtn = document.getElementById("btn-more");
 const elMoreMenu = document.getElementById("more-menu");
 const elSrsSettingsBtn = document.getElementById("btn-srs-settings");
+const elSyncBtn = document.getElementById("btn-sync");
+const elSyncModal = document.getElementById("sync-modal");
+const elSyncClose = document.getElementById("btn-sync-close");
+const elSyncMeta = document.getElementById("sync-meta");
+const elSyncOut = document.getElementById("sync-out");
+const elSyncCopyCode = document.getElementById("btn-sync-copy-code");
+const elSyncCopyLink = document.getElementById("btn-sync-copy-link");
+const elSyncCopyStatus = document.getElementById("sync-copy-status");
+const elSyncIn = document.getElementById("sync-in");
+const elSyncErr = document.getElementById("sync-err");
+const elSyncLoadRow = document.getElementById("sync-load-row");
+const elSyncLoadBtn = document.getElementById("btn-sync-load");
+const elSyncConfirm = document.getElementById("sync-confirm");
+const elSyncConfirmBody = document.getElementById("sync-confirm-body");
+const elSyncCancelBtn = document.getElementById("btn-sync-cancel");
+const elSyncApplyBtn = document.getElementById("btn-sync-apply");
 const elExamPill = document.getElementById("btn-exam-pill");
 const elExportBtn = document.getElementById("btn-export");
 const elImportBtn = document.getElementById("btn-import");
@@ -2125,6 +2312,7 @@ const ICONS = {
   more: uiIcon('<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'),
   download: uiIcon('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'),
   upload: uiIcon('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>'),
+  sync: uiIcon('<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>'),
   reset: uiIcon('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'),
   shuffle: uiIcon('<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.97a4 4 0 0 0 3.3-1.7l5.45-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.97a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45"/>'),
   sliders: uiIcon('<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>'),
@@ -3046,12 +3234,7 @@ function validateAndParseImport(rawText, knownById) {
   };
 }
 
-function applyImportedProgress(rawText) {
-  const res = validateAndParseImport(rawText, byId);
-  if (!res.ok) {
-    showStatus(`Import failed: ${res.error}`, true);
-    return false;
-  }
+function applyNormalizedProgress(res, label) {
   state.mode = res.payload.mode;
   if (res.payload.theme === "dark" || res.payload.theme === "light") {
     state.theme = res.payload.theme;
@@ -3093,12 +3276,592 @@ function applyImportedProgress(rawText) {
 
   const { srsCount, cramDoneCount, hiddenCount, ignoredCount } = res.summary;
   const parts = [`${srsCount} SRS`, `${cramDoneCount} cram done`, `${hiddenCount} hidden`];
-  let msg = `Imported progress: ${parts.join(", ")}`;
+  let msg = `${label}: ${parts.join(", ")}`;
   if (ignoredCount > 0) {
     msg += ` (${ignoredCount} ${ignoredCount === 1 ? "entry" : "entries"} skipped)`;
   }
   showStatus(msg, false);
   return true;
+}
+
+function applyImportedProgress(rawText) {
+  const res = validateAndParseImport(rawText, byId);
+  if (!res.ok) {
+    showStatus(`Import failed: ${res.error}`, true);
+    return false;
+  }
+  return applyNormalizedProgress(res, "Imported progress");
+}
+
+// Compact binary sync code (ID1200-1.<base64url>)
+const SYNC_PREFIX = "ID1200-1.";
+const SYNC_MAX_INFLATED = 262144;
+const CRC32_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let j = 0; j < 8; j++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32Bytes(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) {
+    c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  }
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function bytesToBase64Url(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 4096) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 4096));
+  }
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function base64UrlToBytes(str) {
+  if (!str || !/^[A-Za-z0-9_-]+$/.test(str)) throw new Error("Invalid sync code characters.");
+  const pad = (4 - (str.length % 4)) % 4;
+  const bin = atob(str.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat(pad));
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function dateStrToDayNum(dateStr) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ""));
+  if (!m) return 0;
+  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  const ms = Date.UTC(y, mo - 1, d);
+  const dt = new Date(ms);
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return 0;
+  return Math.floor(ms / 86400000);
+}
+
+function dayNumToDateStr(dayNum) {
+  if (!Number.isFinite(dayNum) || dayNum < 10000 || dayNum > 100000) return "";
+  const dt = new Date(dayNum * 86400000);
+  const y = dt.getUTCFullYear();
+  const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(dt.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function cardIdToNumKey(id) {
+  const m = /^m(\d+)_(\d{3})$/.exec(String(id || ""));
+  if (!m) return 0;
+  const mod = Number(m[1]), num = Number(m[2]);
+  if (mod < 1 || mod > 15 || num < 0 || num > 511) return 0;
+  return (mod << 9) | num;
+}
+
+function numKeyToCardId(key) {
+  const mod = key >> 9;
+  const num = key & 511;
+  if (mod < 1 || mod > 15 || num < 0 || num > 511) return "";
+  return "m" + mod + "_" + String(num).padStart(3, "0");
+}
+
+function makeByteWriter() {
+  const buf = [];
+  const te = typeof TextEncoder !== "undefined" ? new TextEncoder() : null;
+  return {
+    u8(v) { buf.push(v & 0xFF); },
+    varUint(n) {
+      let v = Math.max(0, Math.floor(Number(n) || 0));
+      while (v >= 128) {
+        buf.push((v % 128) | 0x80);
+        v = Math.floor(v / 128);
+      }
+      buf.push(v);
+    },
+    varInt(n) {
+      const v = Math.trunc(Number(n) || 0);
+      this.varUint(v >= 0 ? v * 2 : (-v) * 2 - 1);
+    },
+    str(s) {
+      const bytes = te ? te.encode(s) : Array.from(s, ch => ch.charCodeAt(0) & 0xFF);
+      this.varUint(bytes.length);
+      for (let i = 0; i < bytes.length; i++) buf.push(bytes[i]);
+    },
+    toUint8Array() { return new Uint8Array(buf); }
+  };
+}
+
+function makeByteReader(bytes) {
+  let pos = 0;
+  const td = typeof TextDecoder !== "undefined" ? new TextDecoder() : null;
+  return {
+    get pos() { return pos; },
+    get length() { return bytes.length; },
+    u8() {
+      if (pos >= bytes.length) throw new Error("Sync code is incomplete.");
+      return bytes[pos++];
+    },
+    varUint() {
+      let res = 0, mult = 1;
+      for (let i = 0; i < 8; i++) {
+        const b = this.u8();
+        res += (b & 0x7F) * mult;
+        if (!(b & 0x80)) return res;
+        mult *= 128;
+      }
+      throw new Error("Corrupted sync code.");
+    },
+    varInt() {
+      const z = this.varUint();
+      return (z % 2 === 0) ? (z / 2) : -((z + 1) / 2);
+    },
+    str() {
+      const len = this.varUint();
+      if (pos + len > bytes.length) throw new Error("Sync code is incomplete.");
+      const slice = bytes.subarray(pos, pos + len);
+      pos += len;
+      return td ? td.decode(slice) : String.fromCharCode.apply(null, slice);
+    }
+  };
+}
+
+async function runStreamCodec(bytes, Ctor, maxLen) {
+  const cs = new Ctor("deflate-raw");
+  const writer = cs.writable.getWriter();
+  const writeP = writer.write(bytes).then(() => writer.close());
+  const reader = cs.readable.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (maxLen && total > maxLen) throw new Error("Sync code is too large.");
+      chunks.push(value);
+    }
+    await writeP;
+  } catch (e) {
+    try { await reader.cancel(); } catch (_) {}
+    try { await writeP; } catch (_) {}
+    throw e;
+  }
+  const out = new Uint8Array(total);
+  let off = 0;
+  for (const ch of chunks) {
+    out.set(ch, off);
+    off += ch.byteLength;
+  }
+  return out;
+}
+
+function packSyncPayloadBytes(nowDate) {
+  const payload = buildExportPayload(nowDate);
+  const baseMin = Math.floor(new Date(payload.exportedAt).getTime() / 60000);
+  const defCfg = defaultSrsConfig();
+  const cfg = payload.srsConfig;
+
+  let cfgMask = 0;
+  if (cfg.examDate !== defCfg.examDate) cfgMask |= 1;
+  if (cfg.newPerDay !== defCfg.newPerDay) cfgMask |= 2;
+  if (cfg.dailyGoal !== defCfg.dailyGoal) cfgMask |= 4;
+  if (cfg.againMin !== defCfg.againMin) cfgMask |= 8;
+  if (cfg.goodStepMin !== defCfg.goodStepMin) cfgMask |= 16;
+  if (cfg.gradHours !== defCfg.gradHours) cfgMask |= 32;
+  if (cfg.easyHours !== defCfg.easyHours) cfgMask |= 64;
+  if (Math.abs(cfg.startEase - defCfg.startEase) >= 0.005) cfgMask |= 128;
+  if (Math.abs(cfg.intervalMod - defCfg.intervalMod) >= 0.005) cfgMask |= 256;
+  if (cfg.maxDays !== defCfg.maxDays) cfgMask |= 512;
+  if (cfg.learnAheadMin !== defCfg.learnAheadMin) cfgMask |= 1024;
+
+  const splitIds = ids => {
+    const nums = [], custom = [];
+    for (const id of ids) {
+      const k = cardIdToNumKey(id);
+      if (k > 0) nums.push(k);
+      else custom.push(id);
+    }
+    nums.sort((a, b) => a - b);
+    return { nums, custom };
+  };
+
+  const hiddenSplit = splitIds(payload.hidden);
+  const cramSplit = splitIds(payload.cramDone);
+  const srsNums = [], srsCustom = [];
+  for (const [id, rec] of Object.entries(payload.srs)) {
+    const k = cardIdToNumKey(id);
+    if (k > 0) srsNums.push({ k, rec });
+    else srsCustom.push({ id, rec });
+  }
+  srsNums.sort((a, b) => a.k - b.k);
+
+  const hasDaily = payload.daily.newStudied > 0 || payload.daily.reviews > 0 || payload.daily.extraNew > 0;
+  const hasStats = payload.stats.reviews > 0 || payload.stats.correct > 0;
+  const hasCustom = hiddenSplit.custom.length > 0 || cramSplit.custom.length > 0 || srsCustom.length > 0;
+
+  let flags = 0;
+  if (payload.mode === "cram") flags |= 1;
+  if (hasDaily) flags |= 2;
+  if (cfgMask !== 0) flags |= 4;
+  if (hasStats) flags |= 8;
+  if (hiddenSplit.nums.length > 0) flags |= 16;
+  if (cramSplit.nums.length > 0) flags |= 32;
+  if (srsNums.length > 0) flags |= 64;
+  if (hasCustom) flags |= 128;
+
+  const w = makeByteWriter();
+  w.u8(flags);
+  w.varUint(baseMin);
+
+  if (hasStats) {
+    w.varUint(payload.stats.reviews);
+    w.varUint(payload.stats.correct);
+  }
+  if (hasDaily) {
+    w.varInt(dateStrToDayNum(payload.daily.date) - 20000);
+    w.varUint(payload.daily.newStudied);
+    w.varUint(payload.daily.reviews);
+    w.varUint(payload.daily.extraNew);
+  }
+  if (cfgMask !== 0) {
+    w.varUint(cfgMask);
+    if (cfgMask & 1) w.varInt(cfg.examDate ? dateStrToDayNum(cfg.examDate) - 19000 : 0);
+    if (cfgMask & 2) w.varUint(cfg.newPerDay);
+    if (cfgMask & 4) w.varUint(cfg.dailyGoal);
+    if (cfgMask & 8) w.varUint(cfg.againMin);
+    if (cfgMask & 16) w.varUint(cfg.goodStepMin);
+    if (cfgMask & 32) w.varUint(cfg.gradHours);
+    if (cfgMask & 64) w.varUint(cfg.easyHours);
+    if (cfgMask & 128) w.varUint(clamp(Math.round((cfg.startEase - MIN_EASE) * 100), 0, 170));
+    if (cfgMask & 256) w.varUint(clamp(Math.round((cfg.intervalMod - 0.5) * 100), 0, 150));
+    if (cfgMask & 512) w.varUint(cfg.maxDays);
+    if (cfgMask & 1024) w.varUint(cfg.learnAheadMin);
+  }
+
+  const writeDeltaNums = nums => {
+    w.varUint(nums.length);
+    let prev = 0;
+    for (const k of nums) {
+      w.varUint(k - prev);
+      prev = k;
+    }
+  };
+  const writeSrsColumns = items => {
+    for (const item of items) {
+      const rec = item.rec;
+      const isRev = rec.state === "review" ? 1 : 0;
+      const hasEase = Math.abs(rec.ease - cfg.startEase) >= 0.005 ? 2 : 0;
+      const hasLapses = rec.lapses > 0 ? 4 : 0;
+      const repsInline = rec.reps < 31 ? rec.reps : 31;
+      w.u8(isRev | hasEase | hasLapses | (repsInline << 3));
+    }
+    for (const item of items) {
+      if (item.rec.reps >= 31) w.varUint(item.rec.reps);
+    }
+    for (const item of items) {
+      const ivl = Math.max(0, Math.round(item.rec.intervalMin));
+      if (ivl >= 60 && ivl % 60 === 0) w.varUint((ivl / 60) * 2 + 1);
+      else w.varUint(ivl * 2);
+    }
+    for (const item of items) {
+      const rec = item.rec;
+      if (rec.state === "review") {
+        if (rec.due <= 0) w.varInt(-Math.ceil(baseMin / 15));
+        else w.varInt(Math.round((Math.round(rec.due / 60000) - baseMin) / 15));
+      } else {
+        const dueMin = rec.due > 0 ? Math.round(rec.due / 60000) : 0;
+        w.varInt(dueMin - baseMin);
+      }
+    }
+    for (const item of items) {
+      if (Math.abs(item.rec.ease - cfg.startEase) >= 0.005) {
+        w.u8(clamp(Math.round((item.rec.ease - MIN_EASE) * 100), 0, 170));
+      }
+    }
+    for (const item of items) {
+      if (item.rec.lapses > 0) w.varUint(item.rec.lapses);
+    }
+  };
+
+  if (flags & 16) writeDeltaNums(hiddenSplit.nums);
+  if (flags & 32) writeDeltaNums(cramSplit.nums);
+  if (flags & 64) {
+    writeDeltaNums(srsNums.map(x => x.k));
+    writeSrsColumns(srsNums);
+  }
+  if (hasCustom) {
+    w.varUint(hiddenSplit.custom.length);
+    for (const id of hiddenSplit.custom) w.str(id);
+    w.varUint(cramSplit.custom.length);
+    for (const id of cramSplit.custom) w.str(id);
+    w.varUint(srsCustom.length);
+    for (const item of srsCustom) w.str(item.id);
+    if (srsCustom.length > 0) writeSrsColumns(srsCustom);
+  }
+  return { raw: w.toUint8Array(), payload };
+}
+
+async function encodeSyncCode(nowDate) {
+  const { raw, payload } = packSyncPayloadBytes(nowDate);
+  const crc = crc32Bytes(raw);
+  let body = raw;
+  let envFlags = 1;
+  if (typeof CompressionStream === "function") {
+    try {
+      const comp = await runStreamCodec(raw, CompressionStream, 0);
+      if (comp.length < raw.length) {
+        body = comp;
+        envFlags = 1 | 16;
+      }
+    } catch (e) {}
+  }
+  const env = new Uint8Array(5 + body.length);
+  env[0] = envFlags;
+  env[1] = (crc >>> 24) & 0xFF;
+  env[2] = (crc >>> 16) & 0xFF;
+  env[3] = (crc >>> 8) & 0xFF;
+  env[4] = crc & 0xFF;
+  env.set(body, 5);
+  return { code: SYNC_PREFIX + bytesToBase64Url(env), payload };
+}
+
+function extractSyncCode(rawInput) {
+  const s = String(rawInput || "").trim();
+  if (!s) return "";
+  const hashIdx = s.indexOf("#sync=");
+  if (hashIdx >= 0) {
+    const rest = s.slice(hashIdx + 6).split("&")[0];
+    try { return decodeURIComponent(rest).replace(/\s+/g, ""); }
+    catch (e) { return rest.replace(/\s+/g, ""); }
+  }
+  return s.replace(/\s+/g, "");
+}
+
+async function decodeSyncCode(rawInput, knownById) {
+  const code = extractSyncCode(rawInput);
+  if (!code) return { ok: false, error: "Paste a sync code or link first." };
+  if (!code.startsWith(SYNC_PREFIX)) {
+    return { ok: false, error: "Unrecognized sync code format (expected ID1200-1...)." };
+  }
+  let env;
+  try {
+    env = base64UrlToBytes(code.slice(SYNC_PREFIX.length));
+  } catch (e) {
+    return { ok: false, error: "Invalid sync code encoding." };
+  }
+  if (env.length < 6) return { ok: false, error: "Sync code is incomplete." };
+
+  const envFlags = env[0];
+  if ((envFlags & 0x0F) !== 1 || (envFlags & 0xE0) !== 0) {
+    return { ok: false, error: "Unsupported sync code version." };
+  }
+  const expectedCrc = (((env[1] << 24) | (env[2] << 16) | (env[3] << 8) | env[4]) >>> 0);
+  const body = env.subarray(5);
+
+  let raw;
+  if (envFlags & 16) {
+    if (typeof DecompressionStream !== "function") {
+      return { ok: false, error: "This browser cannot decode compressed sync codes. Use Export/Import (.json) instead." };
+    }
+    try {
+      raw = await runStreamCodec(body, DecompressionStream, SYNC_MAX_INFLATED);
+    } catch (e) {
+      return { ok: false, error: "Sync code is corrupted or incomplete." };
+    }
+  } else {
+    raw = body;
+  }
+
+  if (crc32Bytes(raw) !== expectedCrc) {
+    return { ok: false, error: "Sync code checksum failed. Make sure the full code was copied." };
+  }
+
+  try {
+    const r = makeByteReader(raw);
+    const flags = r.u8();
+    const baseMin = r.varUint();
+    const exportedAtMs = baseMin * 60000;
+    const mode = (flags & 1) ? "cram" : "srs";
+
+    let reviews = 0, correct = 0;
+    if (flags & 8) {
+      reviews = clamp(r.varUint(), 0, 10000000);
+      correct = clamp(r.varUint(), 0, reviews);
+    }
+
+    let rawDaily = null;
+    if (flags & 2) {
+      const dayNum = r.varInt() + 20000;
+      rawDaily = {
+        date: dayNumToDateStr(dayNum),
+        newStudied: r.varUint(),
+        reviews: r.varUint(),
+        extraNew: r.varUint()
+      };
+    }
+
+    const rawCfg = defaultSrsConfig();
+    if (flags & 4) {
+      const mask = r.varUint();
+      if (mask & 1) {
+        const dOff = r.varInt();
+        rawCfg.examDate = dOff ? dayNumToDateStr(dOff + 19000) : "";
+      }
+      if (mask & 2) rawCfg.newPerDay = r.varUint();
+      if (mask & 4) rawCfg.dailyGoal = r.varUint();
+      if (mask & 8) rawCfg.againMin = r.varUint();
+      if (mask & 16) rawCfg.goodStepMin = r.varUint();
+      if (mask & 32) rawCfg.gradHours = r.varUint();
+      if (mask & 64) rawCfg.easyHours = r.varUint();
+      if (mask & 128) rawCfg.startEase = round2(MIN_EASE + r.varUint() / 100);
+      if (mask & 256) rawCfg.intervalMod = round2(0.5 + r.varUint() / 100);
+      if (mask & 512) rawCfg.maxDays = r.varUint();
+      if (mask & 1024) rawCfg.learnAheadMin = r.varUint();
+    }
+    const srsConfig = sanitizeSrsConfig(rawCfg);
+
+    const readDeltaIds = () => {
+      const cnt = r.varUint();
+      if (cnt > 10000) throw new Error("Corrupted sync code.");
+      const out = [];
+      let prev = 0;
+      for (let i = 0; i < cnt; i++) {
+        const delta = r.varUint();
+        if (delta <= 0) throw new Error("Corrupted sync code.");
+        prev += delta;
+        out.push(numKeyToCardId(prev));
+      }
+      return out;
+    };
+
+    const readSrsColumns = ids => {
+      const n = ids.length;
+      const metas = new Uint8Array(n);
+      for (let i = 0; i < n; i++) metas[i] = r.u8();
+      const repsArr = new Array(n);
+      for (let i = 0; i < n; i++) {
+        const inline = metas[i] >> 3;
+        repsArr[i] = inline === 31 ? r.varUint() : inline;
+      }
+      const ivlArr = new Array(n);
+      for (let i = 0; i < n; i++) {
+        const encIvl = r.varUint();
+        ivlArr[i] = (encIvl % 2 === 1) ? ((encIvl - 1) / 2) * 60 : (encIvl / 2);
+      }
+      const dueArr = new Array(n);
+      for (let i = 0; i < n; i++) {
+        const d = r.varInt();
+        const dueMin = (metas[i] & 1) ? (baseMin + d * 15) : (baseMin + d);
+        dueArr[i] = dueMin > 0 ? dueMin * 60000 : 0;
+      }
+      const easeArr = new Array(n);
+      for (let i = 0; i < n; i++) {
+        easeArr[i] = (metas[i] & 2) ? round2(MIN_EASE + r.u8() / 100) : srsConfig.startEase;
+      }
+      const lapsesArr = new Array(n);
+      for (let i = 0; i < n; i++) {
+        lapsesArr[i] = (metas[i] & 4) ? r.varUint() : 0;
+      }
+      for (let i = 0; i < n; i++) {
+        rawSrs[ids[i]] = {
+          state: (metas[i] & 1) ? "review" : "learning",
+          reps: repsArr[i],
+          intervalMin: ivlArr[i],
+          ease: easeArr[i],
+          due: dueArr[i],
+          lapses: lapsesArr[i]
+        };
+      }
+    };
+
+    const rawHidden = (flags & 16) ? readDeltaIds() : [];
+    const rawCram = (flags & 32) ? readDeltaIds() : [];
+    const rawSrs = {};
+    if (flags & 64) {
+      readSrsColumns(readDeltaIds());
+    }
+    if (flags & 128) {
+      const hc = r.varUint();
+      if (hc > 10000) throw new Error("Corrupted sync code.");
+      for (let i = 0; i < hc; i++) rawHidden.push(r.str());
+      const cc = r.varUint();
+      if (cc > 10000) throw new Error("Corrupted sync code.");
+      for (let i = 0; i < cc; i++) rawCram.push(r.str());
+      const sc = r.varUint();
+      if (sc > 10000) throw new Error("Corrupted sync code.");
+      const cIds = [];
+      for (let i = 0; i < sc; i++) cIds.push(r.str());
+      if (sc > 0) readSrsColumns(cIds);
+    }
+    if (r.pos !== r.length) {
+      return { ok: false, error: "Sync code has unexpected trailing data." };
+    }
+
+    const srsRes = sanitizeSrsMap(rawSrs, knownById);
+    const cramRes = sanitizeIdArray(rawCram, knownById);
+    const hiddenRes = sanitizeIdArray(rawHidden, knownById);
+    const daily = rawDaily ? sanitizeDaily(rawDaily) : defaultDaily();
+    const ignoredCount = srsRes.ignored + cramRes.ignored + hiddenRes.ignored;
+
+    return {
+      ok: true,
+      exportedAtMs,
+      payload: {
+        mode,
+        theme: null,
+        srs: srsRes.clean,
+        srsConfig,
+        daily,
+        cramDone: cramRes.clean,
+        hidden: hiddenRes.clean,
+        stats: { reviews, correct }
+      },
+      summary: {
+        srsCount: Object.keys(srsRes.clean).length,
+        cramDoneCount: cramRes.clean.length,
+        hiddenCount: hiddenRes.clean.length,
+        ignoredCount
+      }
+    };
+  } catch (e) {
+    return { ok: false, error: e && e.message ? e.message : "Invalid sync code." };
+  }
+}
+
+function formatSyncAge(tsMs) {
+  if (!Number.isFinite(tsMs) || tsMs <= 0) return "";
+  const diffMin = Math.round((Date.now() - tsMs) / 60000);
+  if (diffMin <= 1) return "just now";
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHr = Math.round(diffMin / 60);
+  if (diffHr < 48) return `${diffHr}h ago`;
+  const diffDays = Math.round(diffHr / 24);
+  return `${diffDays}d ago`;
+}
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {}
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch (e) {
+    return false;
+  }
 }
 
 function getCurrentQueueAndPos() {
@@ -4771,11 +5534,209 @@ function closeMenu(returnFocus) {
   if (returnFocus) elMoreBtn.focus();
 }
 
-elMoreBtn.onclick = e => {
-  if (isFormulasOpen()) {
-    if (e.key === "Escape") { e.preventDefault(); closeFormulas(true); }
+let syncModalToken = 0;
+let syncCopyTimer = null;
+let pendingSyncResult = null;
+let currentSyncCode = "";
+
+function isSyncOpen() {
+  return !!elSyncModal && !elSyncModal.hidden;
+}
+
+function clearSyncPending() {
+  pendingSyncResult = null;
+  if (elSyncConfirm) elSyncConfirm.hidden = true;
+  if (elSyncLoadRow) elSyncLoadRow.hidden = false;
+}
+
+function setSyncError(msg) {
+  if (!elSyncErr) return;
+  if (msg) {
+    elSyncErr.textContent = msg;
+    elSyncErr.hidden = false;
+  } else {
+    elSyncErr.textContent = "";
+    elSyncErr.hidden = true;
+  }
+}
+
+function setSyncCopyFeedback(msg) {
+  if (!elSyncCopyStatus) return;
+  if (syncCopyTimer) {
+    clearTimeout(syncCopyTimer);
+    syncCopyTimer = null;
+  }
+  elSyncCopyStatus.textContent = msg || "";
+  if (msg) {
+    syncCopyTimer = setTimeout(() => {
+      elSyncCopyStatus.textContent = "";
+      syncCopyTimer = null;
+    }, 2400);
+  }
+}
+
+function formatProgressCounts(srsCount, cramCount, hiddenCount) {
+  if (srsCount === 0 && cramCount === 0 && hiddenCount === 0) return "no saved progress";
+  return `${srsCount} SRS, ${cramCount} cram, ${hiddenCount} hidden`;
+}
+
+function showSyncConfirmation(res) {
+  pendingSyncResult = res;
+  setSyncError("");
+  const curSrs = Object.values(state.srs).filter(r => r && r.state !== "new").length;
+  const curSummary = formatProgressCounts(curSrs, state.cramDone.length, state.hidden.length);
+  const incSummary = formatProgressCounts(res.summary.srsCount, res.summary.cramDoneCount, res.summary.hiddenCount);
+  const age = formatSyncAge(res.exportedAtMs);
+  const extras = [];
+  if (age) extras.push(`saved ${age}`);
+  if (res.payload.srsConfig && res.payload.srsConfig.examDate) {
+    extras.push(`exam ${formatShortDate(res.payload.srsConfig.examDate)}`);
+  }
+  if (res.summary.ignoredCount > 0) {
+    extras.push(`${res.summary.ignoredCount} skipped`);
+  }
+  const incSuffix = extras.length ? ` (${extras.join(", ")})` : "";
+  elSyncConfirmBody.innerHTML =
+    `<div><strong>Incoming:</strong> ${escHtml(incSummary)}${escHtml(incSuffix)}</div>` +
+    `<div><strong>Current:</strong> ${escHtml(curSummary)}</div>`;
+  elSyncLoadRow.hidden = true;
+  elSyncConfirm.hidden = false;
+  if (elSyncApplyBtn) elSyncApplyBtn.focus();
+}
+
+async function previewSyncInput() {
+  clearSyncPending();
+  setSyncError("");
+  const res = await decodeSyncCode(elSyncIn ? elSyncIn.value : "", byId);
+  if (!isSyncOpen()) return;
+  if (!res.ok) {
+    setSyncError(res.error);
     return;
   }
+  showSyncConfirmation(res);
+}
+
+async function openSyncModal(prefillCode) {
+  if (!elSyncModal) return;
+  if (isFormulasOpen()) closeFormulas(false);
+  closeMenu(false);
+  const token = ++syncModalToken;
+  clearSyncPending();
+  setSyncError("");
+  setSyncCopyFeedback("");
+  currentSyncCode = "";
+  elSyncOut.value = "Generating...";
+  elSyncMeta.textContent = "";
+  elSyncCopyCode.disabled = true;
+  elSyncCopyLink.disabled = true;
+  elSyncCopyLink.hidden = window.location.protocol === "file:";
+  elSyncIn.value = prefillCode || "";
+  elSyncIn.scrollTop = 0;
+  elSyncModal.hidden = false;
+  if (!prefillCode && elSyncClose) elSyncClose.focus();
+
+  const enc = await encodeSyncCode(new Date());
+  if (token !== syncModalToken || !isSyncOpen()) return;
+  currentSyncCode = enc.code;
+  elSyncOut.value = enc.code;
+  elSyncOut.scrollTop = 0;
+  const srsCount = Object.keys(enc.payload.srs).length;
+  const parts = [];
+  if (srsCount > 0) parts.push(`${srsCount} SRS`);
+  if (enc.payload.cramDone.length > 0) parts.push(`${enc.payload.cramDone.length} cram`);
+  if (enc.payload.hidden.length > 0) parts.push(`${enc.payload.hidden.length} hidden`);
+  parts.push(`${enc.code.length} chars`);
+  elSyncMeta.textContent = parts.join(", ");
+  elSyncCopyCode.disabled = false;
+  elSyncCopyLink.disabled = false;
+
+  if (prefillCode) {
+    await previewSyncInput();
+  }
+}
+
+function closeSyncModal(returnFocus) {
+  if (!isSyncOpen()) return;
+  syncModalToken += 1;
+  clearSyncPending();
+  setSyncError("");
+  setSyncCopyFeedback("");
+  elSyncModal.hidden = true;
+  if (returnFocus && elMoreBtn) elMoreBtn.focus();
+}
+
+function checkSyncHash() {
+  const hash = window.location.hash || "";
+  if (!hash.startsWith("#sync=")) return;
+  const raw = hash.slice(6).split("&")[0];
+  try {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  } catch (e) {}
+  let code = raw;
+  try { code = decodeURIComponent(raw); } catch (e) {}
+  if (code && code.trim()) {
+    openSyncModal(code.trim());
+  }
+}
+
+if (elSyncBtn) {
+  elSyncBtn.onclick = () => { openSyncModal(""); };
+}
+if (elSyncClose) {
+  elSyncClose.onclick = e => { closeSyncModal(!e || e.detail === 0); };
+}
+if (elSyncModal) {
+  elSyncModal.onclick = e => {
+    if (e.target === elSyncModal) closeSyncModal(false);
+  };
+}
+if (elSyncOut) {
+  elSyncOut.onclick = () => { elSyncOut.select(); };
+}
+if (elSyncCopyCode) {
+  elSyncCopyCode.onclick = async () => {
+    if (!currentSyncCode) return;
+    const ok = await copyTextToClipboard(currentSyncCode);
+    setSyncCopyFeedback(ok ? "Code copied" : "Select and copy manually");
+    if (!ok) elSyncOut.select();
+  };
+}
+if (elSyncCopyLink) {
+  elSyncCopyLink.onclick = async () => {
+    if (!currentSyncCode) return;
+    const baseUrl = window.location.href.split("#")[0];
+    const url = `${baseUrl}#sync=${currentSyncCode}`;
+    const ok = await copyTextToClipboard(url);
+    setSyncCopyFeedback(ok ? "Link copied" : "Could not copy link");
+  };
+}
+if (elSyncIn) {
+  elSyncIn.oninput = () => {
+    clearSyncPending();
+    setSyncError("");
+  };
+}
+if (elSyncLoadBtn) {
+  elSyncLoadBtn.onclick = () => { previewSyncInput(); };
+}
+if (elSyncCancelBtn) {
+  elSyncCancelBtn.onclick = () => {
+    clearSyncPending();
+    if (elSyncIn) elSyncIn.focus();
+  };
+}
+if (elSyncApplyBtn) {
+  elSyncApplyBtn.onclick = () => {
+    if (!pendingSyncResult) return;
+    const toApply = pendingSyncResult;
+    closeSyncModal(false);
+    applyNormalizedProgress(toApply, "Loaded sync code");
+  };
+}
+window.addEventListener("hashchange", checkSyncHash);
+
+elMoreBtn.onclick = e => {
+  if (isFormulasOpen() || isSyncOpen()) return;
 
   if (isMenuOpen()) {
     closeMenu(false);
@@ -4873,6 +5834,12 @@ elFileImport.onchange = e => {
 
 document.addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  if (isSyncOpen()) {
+    if (e.key === "Escape") { e.preventDefault(); closeSyncModal(true); }
+    return;
+  }
+
   const tag = e.target && e.target.tagName ? e.target.tagName : "";
   if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA" || (e.target && e.target.isContentEditable)) return;
 
@@ -4980,6 +5947,7 @@ if (!loaded) {
 } else {
   render();
 }
+checkSyncHash();
 </script>
 </body>
 </html>
