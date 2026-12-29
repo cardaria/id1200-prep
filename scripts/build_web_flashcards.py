@@ -2020,9 +2020,18 @@ function ensureTodayDaily(nowMs) {
   return state.daily;
 }
 
+function detectSystemTheme() {
+  try {
+    if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
+  } catch (e) {}
+  return "light";
+}
+
 let state = {
   mode: "srs",
-  theme: "light",
+  theme: detectSystemTheme(),
   deck: "all",
   type: "all",
   origin: "all",
@@ -2054,19 +2063,19 @@ let state = {
   storageNoticeVisible: false
 };
 
-// Apply saved theme before first render
+// Apply saved or system theme before first render
 try {
   const bootRaw = localStorage.getItem(STORE_KEY);
   if (bootRaw) {
     const bootSaved = JSON.parse(bootRaw);
-    if (bootSaved && bootSaved.theme === "dark") {
-      state.theme = "dark";
-      if (typeof document !== "undefined" && document.documentElement) {
-        document.documentElement.setAttribute("data-theme", "dark");
-      }
+    if (bootSaved && (bootSaved.theme === "dark" || bootSaved.theme === "light")) {
+      state.theme = bootSaved.theme;
     }
   }
 } catch (e) {}
+if (state.theme === "dark" && typeof document !== "undefined" && document.documentElement) {
+  document.documentElement.setAttribute("data-theme", "dark");
+}
 
 const elModeSrs = document.getElementById("btn-mode-srs");
 const elModeCram = document.getElementById("btn-mode-cram");
@@ -2878,7 +2887,7 @@ function loadState() {
       const saved = JSON.parse(raw);
       if (!saved || typeof saved !== "object") return false;
       state.mode = (saved.mode === "cram" || saved.mode === "srs") ? saved.mode : "srs";
-      state.theme = (saved.theme === "dark" || saved.theme === "light") ? saved.theme : "light";
+      state.theme = (saved.theme === "dark" || saved.theme === "light") ? saved.theme : detectSystemTheme();
       state.deck = (saved.deck === "all" || DECKS.includes(saved.deck)) ? saved.deck : "all";
       state.type = ["all", "mcq", "free"].includes(saved.type) ? saved.type : "all";
       state.origin = ["all", "past-exam", "quiz", "midterm", "new"].includes(saved.origin) ? saved.origin : "all";
@@ -2913,7 +2922,7 @@ function loadState() {
       const legacy = JSON.parse(legacyRaw);
       if (legacy && typeof legacy === "object") {
         state.mode = "srs";
-        state.theme = "light";
+        state.theme = detectSystemTheme();
         state.deck = (legacy.deck === "all" || DECKS.includes(legacy.deck)) ? legacy.deck : "all";
         state.type = ["all", "mcq", "free"].includes(legacy.type) ? legacy.type : "all";
         state.origin = ["all", "past-exam", "quiz", "midterm", "new"].includes(legacy.origin) ? legacy.origin : "all";
