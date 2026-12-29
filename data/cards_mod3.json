@@ -1,0 +1,1695 @@
+[
+  {
+    "id": "m3_001",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Single Choice",
+    "source": "2024-01",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::past-exam",
+      "type::single-choice"
+    ],
+    "question": "<p>A <b>race condition</b> refers to:</p>",
+    "options": {
+      "A": "A situation where several processes access and manipulate the same data concurrently.",
+      "B": "A situation where a single process accesses and manipulates the same data concurrently.",
+      "C": "A situation where no process accesses and manipulates the same data concurrently.",
+      "D": "None of the above.",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>A <b>race condition</b> occurs when multiple processes or threads concurrently access and manipulate the same shared data without proper ordering, so the final outcome depends on the scheduling order of their instructions.</p>",
+    "exam_trap": "A single thread accessing data alone cannot create a data race—all three data-race conditions require &gt;1 concurrent thread, at least one write, and unordered accesses."
+  },
+  {
+    "id": "m3_002",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Single Choice",
+    "source": "2024-01",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::past-exam",
+      "type::single-choice"
+    ],
+    "question": "<p>Which of the following conditions stands true for <b>mutual exclusion</b>?</p>",
+    "options": {
+      "A": "No process accesses and manipulates the same data concurrently.",
+      "B": "If a process is executing in its critical section, then no other processes can be executing in their critical sections.",
+      "C": "Several processes access and manipulate the same data concurrently.",
+      "D": "None of the above.",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p><b>Mutual exclusion</b> guarantees that at most <b>one</b> process or thread executes in its critical section (CS) at any instant: if process P<sub>i</sub> is in its CS, no other process may enter its CS.</p>",
+    "exam_trap": "Watch out for Option A: mutual exclusion is specifically defined in terms of exclusive execution inside a <i>critical section</i>; concurrent read-only access outside a CS is fine."
+  },
+  {
+    "id": "m3_003",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Select ALL That Apply",
+    "source": "2023-01 · 2024-01",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::multi-select"
+    ],
+    "question": "<p>Select the correct statement(s) regarding using a <b>mutex lock</b> to prevent a race condition:</p>",
+    "options": {
+      "A": "A process must acquire the lock before entering a critical section.",
+      "B": "A process need not acquire the lock before entering a critical section.",
+      "C": "A process must acquire the lock when it exits the critical section.",
+      "D": "A process releases the lock when it exits the critical section.",
+      "E": ""
+    },
+    "correct": "A,D",
+    "explanation": "<p>Every critical section protected by a mutex follows the protocol: <code>acquire()</code> in the <b>entry section</b> before entering the CS, and <code>release()</code> in the <b>exit section</b> immediately after leaving the CS. Both calls must be executed atomically.</p>",
+    "exam_trap": "Option order varies across exam variants—never memorize option letters; verify the semantics directly: acquire before entering the critical section, and release upon exiting."
+  },
+  {
+    "id": "m3_004",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Single Choice",
+    "source": "2026-01 · 2026-04",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know"
+    ],
+    "question": "<p>Which statement about <code>pthread_mutex_t</code> is correct?</p>",
+    "options": {
+      "A": "It can be locked multiple times from the same thread without unlocking it first.",
+      "B": "<code>pthread_mutex_lock()</code> will block the calling thread if the mutex is already locked.",
+      "C": "A thread can call <code>pthread_mutex_unlock()</code> before it has locked the mutex.",
+      "D": "<code>pthread_mutex_t</code> destroys itself when unlocked.",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>A standard (non-recursive) Pthread mutex blocks any thread calling <code>pthread_mutex_lock()</code> while the lock is held by another thread.</p><ul><li><b>A is false:</b> Re-locking a default mutex from the same thread causes self-deadlock.</li><li><b>C is false:</b> A mutex has ownership—only the thread that locked it may unlock it.</li><li><b>D is false:</b> You must explicitly call <code>pthread_mutex_destroy()</code>.</li></ul>",
+    "exam_trap": "Do not confuse a <b>mutex</b> (strict thread ownership; self-relocking deadlocks by default) with a <b>binary semaphore</b> (no ownership—any thread can call <code>sem_post()</code>)."
+  },
+  {
+    "id": "m3_006",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Single Choice",
+    "source": "Mock Exam",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::past-exam",
+      "type::single-choice"
+    ],
+    "question": "<p>In the scalable Readers–Writers solution (using <code>read_mutex</code>, <code>rw_mutex</code>, and <code>read_count</code>), which processes contend on <code>read_mutex</code>?</p>",
+    "options": {
+      "A": "One reader",
+      "B": "One reader and all writers",
+      "C": "All readers",
+      "D": "All readers and one writer",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><code>read_mutex</code> protects only updates to the shared integer <code>read_count</code> (incrementing on reader entry and decrementing on reader exit). Writers never touch <code>read_count</code> or <code>read_mutex</code>, so <b>all readers</b> contend on <code>read_mutex</code>.</p>",
+    "exam_trap": "Pay close attention to the exact lock name: <code>read_mutex</code> is contended by <b>all readers</b>, whereas <code>rw_mutex</code> is contended by <b>one reader (first/last) and all writers</b>."
+  },
+  {
+    "id": "m3_007",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Select ALL That Apply",
+    "source": "2025-01 · 2026-01 · 2026-04",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know"
+    ],
+    "question": "<p>In the scalable solution for the Readers and Writers problem, what can the contention scope be on <code>rw_mutex</code>?</p>",
+    "options": {
+      "A": "One reader",
+      "B": "One reader and all writers",
+      "C": "All readers",
+      "D": "All readers and one writer",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>In the Readers-First semaphore solution:</p><ul><li>Only the <b>first reader</b> (<code>read_count == 1</code>) calls <code>wait(rw_mutex)</code> and the <b>last reader</b> (<code>read_count == 0</code>) calls <code>signal(rw_mutex)</code>.</li><li><b>Every writer</b> calls <code>wait(rw_mutex)</code> before writing.</li></ul><p>Therefore, contention on <code>rw_mutex</code> is between <b>one reader and all writers</b>.</p>",
+    "exam_trap": "In multi-select questions, a single option may still be the only correct answer—here only option B holds, so avoid over-selecting."
+  },
+  {
+    "id": "m3_008",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Short Answer",
+    "source": "Mock Exam",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::past-exam",
+      "type::short-answer",
+      "has-code"
+    ],
+    "question": "<p>Write pseudocode for the <b>Readers-First</b> solution to the Readers–Writers problem that allows multiple readers concurrently while guaranteeing exclusive access for a single writer.</p>",
+    "hint": "Use two binary semaphores (<code>rw_mutex = 1</code>, <code>read_mutex = 1</code>) and an integer <code>read_count = 0</code>. When does a reader acquire/release <code>rw_mutex</code>?",
+    "short_answer": "Shared: <code>Semaphore rw_mutex = 1, read_mutex = 1; int read_count = 0;</code><br>Writer: <code>wait(rw_mutex); /* write */ signal(rw_mutex);</code><br>Reader: lock <code>read_mutex</code>, <code>read_count++</code>, if <code>read_count == 1</code> call <code>wait(rw_mutex)</code>, unlock <code>read_mutex</code>; read; lock <code>read_mutex</code>, <code>read_count--</code>, if <code>read_count == 0</code> call <code>signal(rw_mutex)</code>, unlock <code>read_mutex</code>.",
+    "explanation": "<p>Complete Readers-First semaphore implementation:</p><pre><code>Semaphore rw_mutex = 1;   // mutual exclusion for writers &amp; first/last reader\nSemaphore read_mutex = 1; // protects read_count\nint read_count = 0;\n\n// Writer\nwhile (true) {\n    wait(rw_mutex);\n    /* perform reading and writing */\n    signal(rw_mutex);\n}\n\n// Reader\nwhile (true) {\n    wait(read_mutex);\n    read_count++;\n    if (read_count == 1)\n        wait(rw_mutex);\n    signal(read_mutex);\n\n    /* perform reading */\n\n    wait(read_mutex);\n    read_count--;\n    if (read_count == 0)\n        signal(rw_mutex);\n    signal(read_mutex);\n}</code></pre>",
+    "exam_trap": "Do not wrap the reading section itself inside <code>read_mutex</code>—that would serialize all readers and destroy concurrency. Also note that this readers-first policy can <b>starve writers</b>."
+  },
+  {
+    "id": "m3_009",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Code Output",
+    "source": "2026-01 · 2026-04",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::code-output",
+      "priority::must-know",
+      "has-code"
+    ],
+    "question": "<p>Review the Pthread code below (compiled and run). Describe the printout you expect to see and state the theoretical value range:</p><pre><code>int loop = 8; // (variant: loop = 3)\nint count = 0;\nvoid *thread_func(void *param) {\n    for (int i = 0; i &lt; loop; i++) count++;\n    printf(\"count = %d\\n\", count);\n}\nint main(int argc, char *argv[]) {\n    /* ... */\n    pthread_create(&amp;tid1, &amp;attr1, thread_func, NULL);\n    pthread_create(&amp;tid2, &amp;attr2, thread_func, NULL);\n    pthread_join(tid1, NULL);\n    pthread_join(tid2, NULL);\n    /* ... */\n}</code></pre>",
+    "hint": "Is <code>count++</code> atomic? What happens when two threads share a global variable without a mutex?",
+    "short_answer": "<b>Non-deterministic output due to a data race on global <code>count</code>.</b> Final post-loop value has theoretical range <b><code>2..16</code></b> for <code>loop = 8</code> (<b><code>2..6</code></b> for <code>loop = 3</code>). Without clobbering, threads commonly print <code>8</code> &amp; <code>16</code> (or <code>3</code> &amp; <code>6</code>), or smaller values when lost updates occur.",
+    "explanation": "<p><code>count</code> is shared between <code>tid1</code> and <code>tid2</code> without synchronization, and <code>count++</code> compiles to three non-atomic instructions (<code>load → add 1 → store</code>).</p><ul><li><b>No overlap (sequential):</b> prints <code>count = 8</code> then <code>count = 16</code> (for <code>loop = 3</code>: <code>3</code> and <code>6</code>).</li><li><b>Lost updates (theoretical minimum = 2):</b> T1 loads <code>0</code>, computes <code>1</code>, pauses before storing → T2 runs <code>loop − 1</code> iterations (<code>count = 7</code>) → T1 stores <code>1</code> (clobbering T2's work) → T2 starts its last iteration, loads <code>1</code>, computes <code>2</code>, pauses → T1 finishes its remaining <code>loop − 1</code> iterations → T2 stores <code>2</code>. Thus the final <code>count</code> can drop all the way to <b><code>2</code></b> (for any <code>loop ≥ 2</code>).</li><li><b>Fix:</b> Protect <code>count++</code> with a <code>pthread_mutex_t</code> or use C11 <code>atomic_fetch_add</code>.</li></ul>",
+    "exam_trap": "Do not assume the minimum final value is <code>loop</code> (8 or 3): non-atomic load–add–store clobbering allows lost updates to push the final value down to <b><code>2</code></b> (and an early <code>printf</code> can even observe <code>1</code> if overwritten mid-flight)."
+  },
+  {
+    "id": "m3_010",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Reasoning",
+    "source": "2026-01 · 2026-04",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::reasoning",
+      "priority::must-know"
+    ],
+    "question": "<p>When scheduling processes by priority while processes also acquire mutex locks, a high-priority process can be forced to wait indefinitely for a lower-priority process.</p><ol><li>Give a concrete 3-process example demonstrating this problem.</li><li>What is the name of this problem?</li><li>Demonstrate one solution using your example.</li></ol>",
+    "hint": "Think of three processes with priorities <code>L &lt; Mid &lt; H</code> where <code>L</code> and <code>H</code> share mutex <code>M</code>, while <code>Mid</code> does not need <code>M</code>.",
+    "short_answer": "<b>Name:</b> <b>Priority Inversion</b>.<br><b>Example:</b> <code>L</code> locks mutex <code>M</code> → <code>H</code> preempts <code>L</code> and blocks on <code>M</code> → <code>Mid</code> (no mutex needed) preempts <code>L</code> and runs indefinitely, starving <code>H</code>.<br><b>Solution:</b> <b>Priority Inheritance Protocol</b> — <code>L</code> temporarily inherits <code>H</code>'s high priority while holding <code>M</code> so <code>Mid</code> cannot preempt <code>L</code>.",
+    "explanation": "<p><b>1. Concrete 3-Process Example (<code>L &lt; Mid &lt; H</code>):</b></p><ol><li>Low-priority process <code>L</code> runs and acquires mutex <code>M</code>.</li><li>High-priority process <code>H</code> becomes ready, preempts <code>L</code>, tries to lock <code>M</code>, and blocks waiting for <code>L</code>.</li><li>Medium-priority process <code>Mid</code> (which does <i>not</i> need <code>M</code>) becomes ready. Because <code>Mid</code> has higher priority than <code>L</code>, <code>Mid</code> preempts <code>L</code> and runs indefinitely.</li><li>Since <code>L</code> cannot obtain CPU time to finish its critical section and unlock <code>M</code>, high-priority <code>H</code> waits indefinitely behind lower-priority <code>Mid</code>.</li></ol><p><b>2. Name:</b> <b>Priority Inversion</b> (a classic liveness failure; famously occurred on Mars Pathfinder).<br><b>3. Solution — Priority Inheritance:</b> While <code>H</code> is blocked on <code>M</code>, <code>L</code> temporarily <b>inherits <code>H</code>'s priority</b>. Now <code>Mid</code> cannot preempt <code>L</code>; <code>L</code> finishes its CS, unlocks <code>M</code>, reverts to its original low priority, and <code>H</code> immediately acquires <code>M</code> and executes.</p>",
+    "exam_trap": "Always include all three processes (<code>L</code>, <code>Mid</code>, <code>H</code>)—with only <code>L</code> and <code>H</code>, the inversion is bounded by <code>L</code>'s critical section rather than indefinite."
+  },
+  {
+    "id": "m3_011",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Single Choice",
+    "source": "2023-01",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::past-exam",
+      "type::single-choice"
+    ],
+    "question": "<p><em>\"A process must be holding at least one resource and waiting to acquire additional resources that are currently being held by other processes.\"</em><br>This necessary condition for deadlock is referred to as:</p>",
+    "options": {
+      "A": "Mutual exclusion",
+      "B": "No preemption",
+      "C": "Hold and wait",
+      "D": "Circular wait",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><b>Hold and wait</b> means a process holds at least one allocated resource while simultaneously waiting to acquire additional resources held by other processes.</p>",
+    "exam_trap": "Distinguish <b>Hold and wait</b> (one process holding ≥1 resource while waiting for another) from <b>Circular wait</b> (a closed cycle T<sub>0</sub> → T<sub>1</sub> → … → T<sub>0</sub> of waiting processes)."
+  },
+  {
+    "id": "m3_013",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Single Choice",
+    "source": "2023-01",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::past-exam",
+      "type::single-choice",
+      "has-table"
+    ],
+    "question": "<p>A system has <b>12 tape drives</b> and 3 processes at time t<sub>0</sub> (leaving <b>3 free</b> drives):</p><table><thead><tr><th>Process</th><th>Max Need</th><th>Current Allocation</th></tr></thead><tbody><tr><td>P0</td><td>10</td><td>5</td></tr><tr><td>P1</td><td>4</td><td>2</td></tr><tr><td>P2</td><td>9</td><td>2</td></tr></tbody></table><p>Which of the following sequences is <b>safe</b> at time t<sub>0</sub>?</p>",
+    "options": {
+      "A": "⟨P0, P1, P2⟩",
+      "B": "⟨P1, P0, P2⟩",
+      "C": "⟨P2, P0, P1⟩",
+      "D": "⟨P1, P2, P0⟩",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>Compute <code>Need = Max − Allocation</code>: <code>P0 = 5</code>, <code>P1 = 2</code>, <code>P2 = 7</code>; <code>Work = Available = 3</code>.</p><ol><li>Only <b>P1</b> has <code>Need 2 ≤ 3</code> → runs, releases 2 → <code>Work = 3 + 2 = 5</code>.</li><li>Now <b>P0</b> has <code>Need 5 ≤ 5</code> → runs, releases 5 → <code>Work = 5 + 5 = 10</code>.</li><li>Finally <b>P2</b> has <code>Need 7 ≤ 10</code> → runs, releases 2 → <code>Work = 12</code>.</li></ol><p>Unique safe sequence: <b>⟨P1, P0, P2⟩</b>.</p>",
+    "exam_trap": "Classic follow-up: if P2 were granted 1 more tape drive (<code>Alloc = 3</code>, <code>Avail = 2</code>), P1 would finish (<code>Work = 4</code>), and then neither P0 (Need 5) nor P2 (Need 6) could run, leaving the state <b>unsafe</b>."
+  },
+  {
+    "id": "m3_014",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Select ALL That Apply",
+    "source": "Mock Exam · 2025-01 · 2025-04",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "has-svg"
+    ],
+    "question": "<p>When detecting deadlocks using the Resource-Allocation Graph below, select <b>ALL</b> correct statements:</p><svg viewBox=\"0 0 380 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:380px;width:100%;height:auto;display:block;margin:10px auto;\"><defs><marker id=\"req-m3_014\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#52525B\"/></marker><marker id=\"asn-m3_014\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#18181B\"/></marker></defs><rect x=\"2\" y=\"2\" width=\"376\" height=\"166\" rx=\"6\" fill=\"#FAFAFA\" stroke=\"#D4D4D8\" stroke-width=\"1\"/><text x=\"190\" y=\"16\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">R1</text><rect x=\"155\" y=\"22\" width=\"70\" height=\"42\" rx=\"3\" fill=\"#F4F4F5\" stroke=\"#18181B\" stroke-width=\"1.4\"/><circle cx=\"175\" cy=\"43\" r=\"4.2\" fill=\"#18181B\"/><circle cx=\"205\" cy=\"43\" r=\"4.2\" fill=\"#18181B\"/><rect x=\"155\" y=\"106\" width=\"70\" height=\"42\" rx=\"3\" fill=\"#F4F4F5\" stroke=\"#18181B\" stroke-width=\"1.4\"/><circle cx=\"175\" cy=\"127\" r=\"4.2\" fill=\"#18181B\"/><circle cx=\"205\" cy=\"127\" r=\"4.2\" fill=\"#18181B\"/><text x=\"190\" y=\"162\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">R2</text><circle cx=\"65\" cy=\"43\" r=\"18\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"65\" y=\"47\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">T2</text><circle cx=\"315\" cy=\"43\" r=\"18\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"315\" y=\"47\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">T3</text><circle cx=\"65\" cy=\"127\" r=\"18\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"65\" y=\"131\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">T1</text><circle cx=\"315\" cy=\"127\" r=\"18\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"315\" y=\"131\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">T4</text><line x1=\"170\" y1=\"43\" x2=\"86\" y2=\"43\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_014)\"/><line x1=\"210\" y1=\"43\" x2=\"294\" y2=\"43\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_014)\"/><line x1=\"170\" y1=\"127\" x2=\"86\" y2=\"127\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_014)\"/><line x1=\"210\" y1=\"127\" x2=\"294\" y2=\"127\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_014)\"/><line x1=\"80\" y1=\"116\" x2=\"152\" y2=\"66\" stroke=\"#52525B\" stroke-width=\"1.5\" marker-end=\"url(#req-m3_014)\"/><line x1=\"300\" y1=\"54\" x2=\"228\" y2=\"104\" stroke=\"#52525B\" stroke-width=\"1.5\" marker-end=\"url(#req-m3_014)\"/></svg>",
+    "options": {
+      "A": "There is a deadlock.",
+      "B": "There is no cycle in the graph, thus there is no deadlock.",
+      "C": "T2 will eventually release R1 and can break the cycle.",
+      "D": "T4 will eventually release R2 and can break the cycle.",
+      "E": ""
+    },
+    "correct": "C,D",
+    "explanation": "<p>The graph <b>does</b> contain a cycle (<code>T1 → R1 → T3 → R2 → T1</code>), so (B) is false. However, both <code>R1</code> and <code>R2</code> have <b>2 instances</b> each:</p><ul><li><b>T2</b> holds an instance of <code>R1</code> and waits for nothing → will finish and release <code>R1</code> to <code>T1</code>, breaking the cycle (<b>C</b>).</li><li><b>T4</b> holds an instance of <code>R2</code> and waits for nothing → will finish and release <code>R2</code> to <code>T3</code>, breaking the cycle (<b>D</b>).</li></ul><p>Therefore there is <b>no deadlock</b> (A is false).</p>",
+    "exam_trap": "Do not assume that a cycle implies deadlock. With multi-instance resources, a cycle is necessary but not sufficient—always check whether any non-blocked thread holds an instance of a resource in the cycle."
+  },
+  {
+    "id": "m3_015",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Reasoning",
+    "source": "2026-01 · 2026-04",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::reasoning",
+      "priority::must-know",
+      "has-svg"
+    ],
+    "question": "<p>Given the following Resource-Allocation Graph, will deadlock(s) occur? Explain briefly.</p><svg viewBox=\"0 0 380 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:380px;width:100%;height:auto;display:block;margin:10px auto;\"><defs><marker id=\"req-m3_015\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#52525B\"/></marker><marker id=\"asn-m3_015\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#18181B\"/></marker></defs><rect x=\"2\" y=\"2\" width=\"376\" height=\"166\" rx=\"6\" fill=\"#FAFAFA\" stroke=\"#D4D4D8\" stroke-width=\"1\"/><text x=\"190\" y=\"16\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">R1</text><rect x=\"155\" y=\"22\" width=\"70\" height=\"42\" rx=\"3\" fill=\"#F4F4F5\" stroke=\"#18181B\" stroke-width=\"1.4\"/><circle cx=\"175\" cy=\"43\" r=\"4.2\" fill=\"#18181B\"/><circle cx=\"205\" cy=\"43\" r=\"4.2\" fill=\"#18181B\"/><rect x=\"155\" y=\"106\" width=\"70\" height=\"42\" rx=\"3\" fill=\"#F4F4F5\" stroke=\"#18181B\" stroke-width=\"1.4\"/><circle cx=\"175\" cy=\"127\" r=\"4.2\" fill=\"#18181B\"/><circle cx=\"205\" cy=\"127\" r=\"4.2\" fill=\"#18181B\"/><text x=\"190\" y=\"162\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">R2</text><circle cx=\"65\" cy=\"43\" r=\"18\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"65\" y=\"47\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">T2</text><circle cx=\"315\" cy=\"43\" r=\"18\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"315\" y=\"47\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">T3</text><circle cx=\"65\" cy=\"127\" r=\"18\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"65\" y=\"131\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">T1</text><circle cx=\"315\" cy=\"127\" r=\"18\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"315\" y=\"131\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">T4</text><line x1=\"170\" y1=\"43\" x2=\"86\" y2=\"43\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_015)\"/><line x1=\"210\" y1=\"43\" x2=\"294\" y2=\"43\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_015)\"/><line x1=\"170\" y1=\"127\" x2=\"86\" y2=\"127\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_015)\"/><line x1=\"210\" y1=\"127\" x2=\"294\" y2=\"127\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_015)\"/><line x1=\"80\" y1=\"116\" x2=\"152\" y2=\"66\" stroke=\"#52525B\" stroke-width=\"1.5\" marker-end=\"url(#req-m3_015)\"/><line x1=\"300\" y1=\"54\" x2=\"228\" y2=\"104\" stroke=\"#52525B\" stroke-width=\"1.5\" marker-end=\"url(#req-m3_015)\"/></svg>",
+    "hint": "Identify the cycle first, then check how many instances each resource type has and whether any thread holding an instance is unblocked.",
+    "short_answer": "<b>No deadlock will occur.</b> Although there is a cycle <code>T1 → R1 → T3 → R2 → T1</code>, both <code>R1</code> and <code>R2</code> have 2 instances: <code>T2</code> can finish and release <code>R1</code> (and <code>T4</code> can finish and release <code>R2</code>), breaking the cycle.",
+    "explanation": "<p><b>Step-by-step RAG analysis:</b></p><ol><li><b>Cycle exists:</b> <code>T1 → R1 → T3 → R2 → T1</code>.</li><li><b>Check instance counts:</b> Both <code>R1</code> and <code>R2</code> have <b>multiple (2) instances</b>, so a cycle alone only means deadlock is <i>possible</i>, not guaranteed.</li><li><b>Check if breakable:</b> Thread <code>T2</code> holds an instance of <code>R1</code> and has no outgoing request edges, so <code>T2</code> will eventually finish and release <code>R1</code> (which can be allocated to <code>T1</code>). Likewise, <code>T4</code> holds <code>R2</code> with no outgoing request edges and will release <code>R2</code> (for <code>T3</code>).</li><li><b>Conclusion:</b> The cycle is breakable → <b>no deadlock</b>.</li></ol>",
+    "exam_trap": "Be sure to state both (1) that a cycle exists and (2) why it is breakable via <code>T2</code> releasing <code>R1</code> or <code>T4</code> releasing <code>R2</code>. Claiming there is no cycle is incorrect."
+  },
+  {
+    "id": "m3_016",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Calculation",
+    "source": "2026-01 · 2026-04",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::calculation",
+      "priority::must-know",
+      "has-table"
+    ],
+    "question": "<p>Consider the following system snapshot with 5 processes and 4 resource types (A, B, C, D). Is the system in a <b>safe state</b>? If so, identify a safe sequence of processes; if not, explain.</p><table><thead><tr><th>Process</th><th>Allocation (A B C D)</th><th>Max (A B C D)</th><th>Available (A B C D)</th></tr></thead><tbody><tr><td>P1</td><td>0 0 1 3</td><td>0 0 1 3</td><td>1 6 2 0</td></tr><tr><td>P2</td><td>1 1 0 0</td><td>1 8 5 0</td><td></td></tr><tr><td>P3</td><td>1 3 5 3</td><td>2 3 5 5</td><td></td></tr><tr><td>P4</td><td>0 6 3 2</td><td>0 6 5 2</td><td></td></tr><tr><td>P5</td><td>0 0 1 4</td><td>0 6 5 6</td><td></td></tr></tbody></table>",
+    "hint": "First compute <code>Need = Max − Allocation</code> for P1–P5, then start with <code>Work = (1, 6, 2, 0)</code> and look for a process with <code>Need ≤ Work</code>.",
+    "short_answer": "<b>Yes, safe.</b> <code>Need</code>: P1=(0,0,0,0), P2=(0,7,5,0), P3=(1,0,0,2), P4=(0,0,2,0), P5=(0,6,4,2). Valid safe sequence: <b>⟨P1, P3, P4, P5, P2⟩</b> (or ⟨P1, P3, P2, P4, P5⟩; 36 valid sequences exist).",
+    "explanation": "<p><b>Step 1 — Compute <code>Need = Max − Allocation</code>:</b></p><table><thead><tr><th>Process</th><th>Need (A B C D)</th></tr></thead><tbody><tr><td>P1</td><td>0 0 0 0</td></tr><tr><td>P2</td><td>0 7 5 0</td></tr><tr><td>P3</td><td>1 0 0 2</td></tr><tr><td>P4</td><td>0 0 2 0</td></tr><tr><td>P5</td><td>0 6 4 2</td></tr></tbody></table><p><b>Step 2 — Safety Trace (<code>Work = (1, 6, 2, 0)</code>):</b></p><ol><li><b>P1:</b> <code>(0,0,0,0) ≤ (1,6,2,0)</code> ✓ → <code>Work = (1,6,2,0) + (0,0,1,3) = (1, 6, 3, 3)</code></li><li><b>P3:</b> <code>(1,0,0,2) ≤ (1,6,3,3)</code> ✓ → <code>Work = (1,6,3,3) + (1,3,5,3) = (2, 9, 8, 6)</code></li><li><b>P4:</b> <code>(0,0,2,0) ≤ (2,9,8,6)</code> ✓ → <code>Work = (2,9,8,6) + (0,6,3,2) = (2, 15, 11, 8)</code></li><li><b>P5:</b> <code>(0,6,4,2) ≤ (2,15,11,8)</code> ✓ → <code>Work = (2,15,11,8) + (0,0,1,4) = (2, 15, 12, 12)</code></li><li><b>P2:</b> <code>(0,7,5,0) ≤ (2,15,12,12)</code> ✓ → <code>Work = (2,15,12,12) + (1,1,0,0) = (3, 16, 12, 12)</code></li></ol><p>All 5 processes finish → <b>Safe State</b>.</p>",
+    "exam_trap": "Always add a finished process's <b><code>Allocation</code></b> (not <code>Max</code> and not <code>Need</code>) back to <code>Work</code>. Also note that P4 can run before P3 since <code>(0,0,2,0) ≤ (1,6,2,0)</code>."
+  },
+  {
+    "id": "m3_017",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Single Choice",
+    "source": "Quiz 6 · Quiz 7",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::canvas-quiz",
+      "type::single-choice"
+    ],
+    "question": "<p>In the <b>readers-first</b> solution for the readers–writers problem, which of the following can be true?</p>",
+    "options": {
+      "A": "Writers can starve.",
+      "B": "Readers can starve.",
+      "C": "Both readers and writers can starve.",
+      "D": "Starvation is impossible.",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>In the <b>readers-first</b> policy, a reader only waits if a writer is <i>currently</i> inside the critical section. If a continuous stream of readers arrives while <code>read_count &gt; 0</code>, <code>rw_mutex</code> is never released and waiting <b>writers can starve</b>.</p>",
+    "exam_trap": "Conversely, in the <b>writers-first</b> policy, new readers must wait whenever any writer is waiting, so <b>readers</b> can starve."
+  },
+  {
+    "id": "m3_019",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 6",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::canvas-quiz",
+      "type::multi-select",
+      "priority::must-know",
+      "quiz-mistake"
+    ],
+    "question": "<p>Which of the following are among the <b>three requirements</b> for a correct critical-section solution?</p>",
+    "options": {
+      "A": "Mutual exclusion",
+      "B": "Deadlock free",
+      "C": "Constant-time entry",
+      "D": "Bounded waiting",
+      "E": ""
+    },
+    "correct": "A,D",
+    "explanation": "<p>The three standard critical-section requirements are:</p><ol><li><b>Mutual exclusion</b> (Option A ✓)</li><li><b>Progress</b> (<i>omitted from the list</i>)</li><li><b>Bounded waiting</b> (Option D ✓)</li></ol><p><b>Why distractors fail:</b></p><ul><li><b>Deadlock free (B):</b> Not one of the three named requirements (even though Progress prevents entry-selection deadlock).</li><li><b>Constant-time entry (C):</b> False—a thread may have to wait for another thread's finite-duration CS to finish, which is bounded, not O(1) constant time.</li></ul>",
+    "exam_trap": "Seeing \"three requirements\" in the prompt can tempt you into selecting three options, even though only <b>two</b> of the three requirements appear here (<code>Progress</code> is intentionally omitted). Select only <b>A and D</b>."
+  },
+  {
+    "id": "m3_020",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Single Choice",
+    "source": "Quiz 6",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know"
+    ],
+    "question": "<p>Select the system requirements for <b>liveness</b> in operating systems:</p>",
+    "options": {
+      "A": "A process waiting to enter the critical section will do so within a bounded time.",
+      "B": "Absence of starvation.",
+      "C": "All processes make progress during their execution.",
+      "D": "All of them.",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p><b>Liveness</b> refers to the set of system properties ensuring that processes actually make progress rather than hanging forever—encompassing progress of all processes, absence of starvation, and bounded waiting to enter a critical section. Deadlock, livelock, starvation, and priority inversion are all <b>liveness failures</b>.</p>",
+    "exam_trap": "Liveness is distinct from <i>safety</i> (mutual exclusion: 'nothing bad happens'). Liveness means 'something good eventually happens'—so all three statements belong to liveness."
+  },
+  {
+    "id": "m3_022",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 6",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::canvas-quiz",
+      "type::multi-select",
+      "priority::must-know"
+    ],
+    "question": "<p>Which statements about <b>atomic instructions</b> are true?</p>",
+    "options": {
+      "A": "Test-and-set blocks the calling thread until the lock is free.",
+      "B": "CAS writes a new value only if the current value equals an expected value.",
+      "C": "A read-modify-write executes indivisibly, with no visible intermediate state.",
+      "D": "Atomics remove the need for a memory model.",
+      "E": ""
+    },
+    "correct": "B,C",
+    "explanation": "<ul><li><b>B ✓:</b> <code>compare_and_swap(v, expected, v_new)</code> writes <code>v_new</code> if and only if <code>*v == expected</code>.</li><li><b>C ✓:</b> Hardware atomics execute read-modify-write indivisibly—either the whole operation completes or none of it is visible.</li><li><b>A ✗:</b> <code>test_and_set</code> returns immediately (non-blocking); the caller implements a busy-wait <code>while</code> loop around it.</li><li><b>D ✗:</b> Atomics still depend on the memory model (e.g., C11 <code>memory_order_relaxed</code> vs. <code>acquire</code>/<code>release</code>/<code>seq_cst</code>).</li></ul>",
+    "exam_trap": "Two common pitfalls: (1) hardware <code>test_and_set</code> never sleeps or blocks the thread—it returns the old boolean immediately; (2) atomics do not eliminate memory-ordering concerns."
+  },
+  {
+    "id": "m3_023",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Single Choice",
+    "source": "Quiz 6",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::canvas-quiz",
+      "type::single-choice"
+    ],
+    "question": "<p>Which statement is true about <b>semaphores</b>?</p>",
+    "options": {
+      "A": "Semaphores can be used for both mutual exclusion and synchronization.",
+      "B": "Counting semaphores are only used in single-threaded programs.",
+      "C": "Semaphores always prevent deadlocks automatically.",
+      "D": "A binary semaphore can have values greater than 1.",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>Semaphores serve both purposes:</p><ul><li><b>Mutual exclusion:</b> Initialize a binary semaphore to <code>1</code> (or a counting semaphore to <code>N</code> for N resources).</li><li><b>Ordering synchronization:</b> Initialize to <code>0</code> so P1 runs <code>C1; signal(S);</code> and P2 runs <code>wait(S); C2;</code>.</li></ul>",
+    "exam_trap": "Semaphores do not prevent deadlocks—wrong ordering of <code>wait()</code> calls (e.g., two semaphores acquired in opposite orders) easily causes deadlock."
+  },
+  {
+    "id": "m3_024",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Single Choice",
+    "source": "Quiz 6",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::canvas-quiz",
+      "type::single-choice"
+    ],
+    "question": "<p>Which of the following is true about <b>hardware-based synchronization</b>?</p>",
+    "options": {
+      "A": "It typically uses atomic CPU instructions to avoid race conditions.",
+      "B": "When a memory barrier is issued, only stores before it must be completed.",
+      "C": "It guarantees that no deadlocks can occur.",
+      "D": "It is slower than software-based busy-waiting implementations.",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>Hardware synchronization relies on indivisible CPU atomic instructions (<code>fetch-and-add</code>, <code>test_and_set</code>, <code>CAS</code>) and memory barriers to prevent races cleanly and faster than pure software protocols like Peterson's.</p>",
+    "exam_trap": "Watch out for Option B: a full memory barrier (like x86 <code>MFENCE</code>) orders <b>both loads and stores</b>, not stores alone. Atomics also never guarantee deadlock freedom."
+  },
+  {
+    "id": "m3_025",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 6 · Quiz 7",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::canvas-quiz",
+      "type::multi-select"
+    ],
+    "question": "<p>Which of the following are among the <b>four necessary conditions for deadlock</b>?</p>",
+    "options": {
+      "A": "Priority inversion",
+      "B": "Hold and wait",
+      "C": "Circular wait",
+      "D": "Busy waiting",
+      "E": ""
+    },
+    "correct": "B,C",
+    "explanation": "<p>The four necessary conditions for deadlock are <b>Mutual exclusion</b>, <b>Hold and wait</b> (B), <b>No preemption</b>, and <b>Circular wait</b> (C). Neither <i>priority inversion</i> nor <i>busy waiting</i> is a necessary deadlock condition.</p>",
+    "exam_trap": "Don't mix up general synchronization issues (priority inversion, busy waiting, starvation) with the exact four Coffman deadlock conditions."
+  },
+  {
+    "id": "m3_026",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 7",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::canvas-quiz",
+      "type::multi-select",
+      "priority::must-know"
+    ],
+    "question": "<p>Which statements about <b>safe</b> and <b>unsafe</b> states are true?</p>",
+    "options": {
+      "A": "Every deadlocked state is unsafe.",
+      "B": "A safe state cannot lead to deadlock.",
+      "C": "An unsafe state is always deadlocked.",
+      "D": "Avoidance deliberately allows the system to enter unsafe states.",
+      "E": ""
+    },
+    "correct": "A,B",
+    "explanation": "<ul><li><b>A ✓:</b> Deadlocked states are a strict subset of unsafe states (<code>Deadlocked ⊂ Unsafe</code>).</li><li><b>B ✓:</b> In a safe state, a safe completion sequence exists, so deadlock is impossible (assuming avoidance keeps the system safe).</li><li><b>C ✗:</b> Unsafe ≠ deadlocked—unsafe only means deadlock is <i>possible</i>, not guaranteed.</li><li><b>D ✗:</b> Deadlock avoidance explicitly refuses requests that would move the system into an unsafe state.</li></ul>",
+    "exam_trap": "Keep the direction of implication clear: <b>Deadlocked ⇒ Unsafe</b>, but <b>Unsafe ⇏ Deadlocked</b>."
+  },
+  {
+    "id": "m3_027",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Single Choice",
+    "source": "Quiz 7",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know"
+    ],
+    "question": "<p>How does a <b>mutex</b> differ from a <b>binary semaphore</b>?</p>",
+    "options": {
+      "A": "They are identical.",
+      "B": "A mutex has an owner; a semaphore can be posted by any thread.",
+      "C": "A semaphore cannot block; a mutex can.",
+      "D": "A mutex can count above 1; a semaphore cannot.",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>Although both are binary (0/1 or locked/unlocked), a <b>mutex enforces ownership</b>—only the thread that acquired it may unlock it—whereas a <b>binary semaphore has no ownership</b> and can be incremented (<code>signal()</code> / <code>sem_post()</code>) by any thread, making it ideal for cross-thread event signaling.</p>",
+    "exam_trap": "Option D has it backwards: a <i>counting semaphore</i> counts from 0 to N (&gt;1), whereas a mutex is strictly binary (locked/unlocked)."
+  },
+  {
+    "id": "m3_028",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 7",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::canvas-quiz",
+      "type::multi-select"
+    ],
+    "question": "<p>Which statements about the <b>four deadlock-handling strategies</b> are true?</p>",
+    "options": {
+      "A": "Detection prevents deadlocks from ever occurring.",
+      "B": "Prevention works by breaking one of the four necessary conditions.",
+      "C": "Recovery guarantees that no work is lost.",
+      "D": "Avoidance requires processes to declare their maximum resource needs in advance.",
+      "E": ""
+    },
+    "correct": "B,D",
+    "explanation": "<ul><li><b>B ✓:</b> Prevention breaks at least one of the four Coffman conditions at design time.</li><li><b>D ✓:</b> Avoidance (RAG claim edges / Banker's) requires a priori knowledge of each process's maximum resource claims.</li><li><b>A ✗:</b> Detection allows deadlocks to occur and finds them after the fact.</li><li><b>C ✗:</b> Recovery (process termination or resource preemption with rollback) explicitly discards or rolls back work.</li></ul>",
+    "exam_trap": "Notice the key runtime distinction: <b>Prevention</b> = static design rule; <b>Avoidance</b> = dynamic per-request check needing a priori <code>Max</code>; <b>Detection</b> = periodic cycle/request check without <code>Max</code>."
+  },
+  {
+    "id": "m3_029",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 7",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::canvas-quiz",
+      "type::multi-select"
+    ],
+    "question": "<p>Which of the four necessary conditions for deadlock is broken by imposing a <b>total ordering</b> on the order in which locks/resources are acquired?</p>",
+    "options": {
+      "A": "Bounded waiting",
+      "B": "Circular wait",
+      "C": "No preemption",
+      "D": "Mutual exclusion",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>Assigning a numerical order <code>f(R<sub>i</sub>)</code> to every resource type and requiring processes to request resources in strictly increasing order makes a wait cycle mathematically impossible—breaking <b>Circular wait</b>.</p>",
+    "exam_trap": "\"Bounded waiting\" (A) is a critical-section requirement, not a deadlock condition. In multi-select questions, a single correct option (B) is completely valid."
+  },
+  {
+    "id": "m3_030",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Single Choice",
+    "source": "Quiz 7",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know"
+    ],
+    "question": "<p>A Resource-Allocation Graph (RAG) contains a <b>cycle</b>. What can you conclude?</p>",
+    "options": {
+      "A": "The system is definitely not deadlocked.",
+      "B": "Cycles are impossible in a valid resource-allocation graph.",
+      "C": "The system is definitely deadlocked.",
+      "D": "If every resource type has a single instance, it is deadlocked.",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p>RAG cycle theorem:</p><ul><li><b>No cycle</b> ⇒ definitely no deadlock.</li><li><b>Cycle + single instance per resource type</b> ⇒ definitely deadlock (necessary and sufficient).</li><li><b>Cycle + multiple instances</b> ⇒ deadlock is only <i>possible</i> (necessary, not sufficient).</li></ul>",
+    "exam_trap": "Never select C (\"definitely deadlocked\") without confirming single-instance resources—a multi-instance RAG can contain a cycle without being deadlocked if an unblocked thread can release an instance."
+  },
+  {
+    "id": "m3_033",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 7",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::canvas-quiz",
+      "type::multi-select"
+    ],
+    "question": "<p>In Banker's Algorithm, the matrix entry <code>need[i][k]</code> is computed as:</p>",
+    "options": {
+      "A": "<code>available[k] − request[i][k]</code>",
+      "B": "<code>allocation[i][k] − max[i][k]</code>",
+      "C": "<code>max[i][k] + allocation[i][k]</code>",
+      "D": "<code>max[i][k] − allocation[i][k]</code>",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p><code>need[i][k] = max[i][k] − allocation[i][k]</code> represents how many more instances of resource type <code>k</code> process <code>P<sub>i</sub></code> may still request to complete its task.</p>",
+    "exam_trap": "Option B swaps the sign (yielding a negative number since <code>allocation ≤ max</code>), and Option A computes the trial <code>available</code> vector during a resource request—not <code>need</code>."
+  },
+  {
+    "id": "m3_035",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::predicted",
+      "type::single-choice"
+    ],
+    "question": "<p>A multithreaded C program computes a global sum by having 8 threads update a shared <code>total</code> variable without locks. To eliminate the data race <b>without adding locks or atomics</b>, the programmer changes each thread to accumulate into its own local <code>private_sum</code> (and <code>main</code> sums them after <code>pthread_join</code>). Which necessary condition of a data race was broken?</p>",
+    "options": {
+      "A": "At least one access is a write.",
+      "B": "More than one thread accesses the same memory location concurrently.",
+      "C": "The accesses are unordered.",
+      "D": "Bounded waiting.",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>Giving each thread its own private copy (<b>privatization</b>) breaks Data Race Condition 1: <i>&gt;1 threads accessing the same memory location concurrently</i>. Each thread still writes (Condition 2 holds on its local variable), and no locks were added (Condition 3 not used during the loop).</p>",
+    "exam_trap": "Know all three data-race breakers cold: <b>Privatization</b> breaks shared concurrent access; <b>Immutability</b> breaks ≥1 write; <b>Synchronization/ordering</b> breaks unordered accesses."
+  },
+  {
+    "id": "m3_036",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::predicted",
+      "type::single-choice"
+    ],
+    "question": "<p>Why is a <b>spinlock</b> often preferred over a blocking (sleep-based) mutex for protecting a <b>very short</b> critical section on a <b>multicore</b> system?</p>",
+    "options": {
+      "A": "A spinlock guarantees bounded waiting and prevents starvation.",
+      "B": "A spinlock avoids the overhead of at least two context switches (blocking and waking up).",
+      "C": "A spinlock does not require hardware atomic instructions.",
+      "D": "A spinlock works efficiently on single-core systems without wasting CPU cycles.",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>Putting a waiting thread to sleep and later rescheduling it incurs <b>at least two context switches</b> (running → waiting/ready → running). When a lock is held only briefly on another CPU core, spinning avoids this overhead.</p>",
+    "exam_trap": "On a <b>single-core</b> CPU, spinning is counterproductive: the spinning thread burns its entire time quantum while preventing the lock holder from getting the CPU to release the lock."
+  },
+  {
+    "id": "m3_037",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::predicted",
+      "type::single-choice"
+    ],
+    "question": "<p>In the queue-based (non-busy-waiting) semaphore implementation (<code>S-&gt;value--; if (S-&gt;value &lt; 0) block();</code>), a counting semaphore <code>S</code> is initialized to <code>3</code>. Five threads call <code>wait(S)</code> and one thread calls <code>signal(S)</code>. What is the resulting value of <code>S-&gt;value</code> and how many threads are blocked in <code>S-&gt;list</code>?</p>",
+    "options": {
+      "A": "<code>S-&gt;value = −1</code>, 1 thread blocked",
+      "B": "<code>S-&gt;value = −2</code>, 2 threads blocked",
+      "C": "<code>S-&gt;value = 0</code>, 1 thread blocked",
+      "D": "<code>S-&gt;value = 1</code>, 0 threads blocked",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>Step-by-step trace:</p><ul><li>Start: <code>S-&gt;value = 3</code> (0 blocked).</li><li>5 × <code>wait(S)</code>: <code>3 → 2 → 1 → 0 → −1</code> (block #1) <code>→ −2</code> (block #2).</li><li>1 × <code>signal(S)</code>: <code>−2 → −1</code>; since <code>−1 ≤ 0</code>, wake 1 thread from <code>S-&gt;list</code>.</li></ul><p>Final state: <b><code>S-&gt;value = −1</code></b>, with <code>|−1| = 1</code> thread remaining blocked.</p>",
+    "exam_trap": "Remember the invariant for queue-based semaphores: whenever <code>S-&gt;value &lt; 0</code>, its magnitude <code>|S-&gt;value|</code> equals the exact number of blocked threads. Also note that <code>signal()</code> checks <b><code>≤ 0</code></b>, not <code>&lt; 0</code>."
+  },
+  {
+    "id": "m3_038",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::predicted",
+      "type::single-choice"
+    ],
+    "question": "<p>Two threads repeatedly call <code>pthread_mutex_trylock()</code> to acquire two locks. Whenever the second lock fails, each thread releases its first lock and immediately retries in lockstep, so neither ever enters its critical section despite both actively burning CPU cycles. What is this called, and what is the standard fix?</p>",
+    "options": {
+      "A": "Deadlock; impose a total ordering on locks.",
+      "B": "Starvation; apply aging to thread priorities.",
+      "C": "Livelock; delay each thread by a random backoff time before retrying.",
+      "D": "Priority inversion; apply priority inheritance.",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><b>Livelock</b> occurs when threads are not blocked (they keep executing and changing state), yet continuously attempt an action that fails in lockstep (e.g., <code>pthread_mutex_trylock()</code> retry loops) and make zero forward progress. The standard fix is <b>random backoff</b>—delaying each thread by a random time before retrying.</p>",
+    "exam_trap": "Deadlock = threads are <b>blocked/sleeping</b> waiting on each other; Livelock = threads are <b>actively running</b> and retrying, yet making no progress."
+  },
+  {
+    "id": "m3_039",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::predicted",
+      "type::single-choice"
+    ],
+    "question": "<p>Which of the four deadlock-prevention strategies is considered the <b>most practical (easiest to implement)</b> in real operating systems and multithreaded programs?</p>",
+    "options": {
+      "A": "Eliminating Mutual Exclusion by making all resources shareable.",
+      "B": "Eliminating Hold-and-Wait by forcing every process to acquire all resources at startup.",
+      "C": "Eliminating No Preemption by forcibly revoking mutexes from waiting threads.",
+      "D": "Eliminating Circular Wait by imposing a total ordering on all resource types.",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p>Breaking <b>Circular Wait</b> via a total ordering <code>f(R<sub>i</sub>) &lt; f(R<sub>j</sub>)</code> is the most practical prevention strategy. Mutual exclusion is unavoidable for intrinsically non-shareable resources; hold-and-wait prevention causes low utilization and starvation; preemption is hard for non-restorable state like locks or printers.</p>",
+    "exam_trap": "Remember the practical verdict for all 4 prevention strategies—especially Hold-and-Wait's two drawbacks: <b>low resource utilization</b> and <b>starvation</b>."
+  },
+  {
+    "id": "m3_040",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::predicted",
+      "type::multi-select",
+      "priority::must-know"
+    ],
+    "question": "<p>Which of the following statements about <b>memory models and memory barriers</b> are correct?</p>",
+    "options": {
+      "A": "A compiler memory barrier (<code>asm volatile(\"\" ::: \"memory\")</code>) prevents the CPU from executing instructions out of order.",
+      "B": "A hardware memory barrier (such as x86 <code>MFENCE</code> / <code>_mm_mfence()</code>) forces the core to wait for memory accesses to complete so other cores see changes in order.",
+      "C": "In the <code>flag + data</code> pattern (<code>data = 42; ready = 1;</code>), pairing a release barrier on the writer with an acquire barrier on the reader prevents reading stale <code>data</code> when <code>ready == 1</code>.",
+      "D": "Memory models (strongly ordered vs. weakly ordered) are architecture-specific, e.g., x86 vs. ARM.",
+      "E": ""
+    },
+    "correct": "B,C,D",
+    "explanation": "<ul><li><b>A ✗:</b> A compiler barrier only constrains <i>compiler</i> reordering (code order)—it emits zero CPU instructions and does not stop hardware out-of-order execution or cache reordering.</li><li><b>B ✓:</b> Hardware barriers (<code>MFENCE</code> / <code>_mm_mfence()</code>) enforce cross-core visibility order.</li><li><b>C ✓:</b> Writer release barrier + reader acquire barrier guarantees <code>data = 42</code> is visible before <code>ready = 1</code> is observed.</li><li><b>D ✓:</b> x86 is strongly ordered; ARM is weakly ordered.</li></ul>",
+    "exam_trap": "Distinguish the two reordering layers cleanly: <b>Compiler barrier</b> = stops compile-time code reordering only; <b>Hardware barrier</b> = stops runtime CPU/cache visibility reordering."
+  },
+  {
+    "id": "m3_041",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::predicted",
+      "type::multi-select"
+    ],
+    "question": "<p>Which statements about <b>Peterson's solution</b> are true?</p>",
+    "options": {
+      "A": "Under sequential consistency on a single core with finite CS runtime, it satisfies mutual exclusion, progress, and bounded waiting.",
+      "B": "It supports an arbitrary number N of concurrent processes without modification.",
+      "C": "It can violate mutual exclusion on modern multicore CPUs if <code>turn = other</code> is reordered before <code>flags[me] = true</code>.",
+      "D": "Inserting memory barriers after <code>flags[me] = true</code> and after <code>turn = other</code> restores ordering across cores.",
+      "E": ""
+    },
+    "correct": "A,C,D",
+    "explanation": "<ul><li><b>A ✓:</b> Satisfies all 3 CS requirements under its 3 assumptions (2 processes, 1 core / sequentially consistent memory, finite CS runtime).</li><li><b>B ✗:</b> Classic Peterson's solution works for <b>only two processes</b> (P<sub>0</sub> and P<sub>1</sub>; <code>flags[2]</code>).</li><li><b>C ✓:</b> Reordering <code>turn = other</code> ahead of <code>flags[me] = true</code> lets both processes enter CS simultaneously.</li><li><b>D ✓:</b> Adding memory barriers after both writes fixes cross-core visibility.</li></ul>",
+    "exam_trap": "Always check the 3 assumptions of Peterson's solution: (1) <b>2 processes only</b>, (2) <b>1 core / sequentially consistent view</b>, (3) <b>finite CS runtime</b>."
+  },
+  {
+    "id": "m3_042",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::predicted",
+      "type::multi-select",
+      "priority::must-know"
+    ],
+    "question": "<p>Select <b>ALL</b> correct statements regarding POSIX/Pthread synchronization primitives:</p>",
+    "options": {
+      "A": "A thread must hold the associated mutex before calling <code>pthread_cond_wait(&amp;cond, &amp;mutex)</code>.",
+      "B": "<code>pthread_cond_wait()</code> keeps the mutex locked while the thread sleeps so no other thread can modify the condition.",
+      "C": "A binary semaphore can enforce event ordering (<code>C1</code> before <code>C2</code>) by initializing it to <code>0</code>.",
+      "D": "Calling <code>pthread_cond_broadcast()</code> wakes up all waiting threads, whereas <code>pthread_cond_signal()</code> wakes up one.",
+      "E": ""
+    },
+    "correct": "A,C,D",
+    "explanation": "<ul><li><b>A ✓:</b> Caller must lock <code>mutex</code> before checking the predicate and calling <code>pthread_cond_wait</code>.</li><li><b>B ✗:</b> <code>pthread_cond_wait()</code> <b>atomically releases</b> the mutex when sleeping (otherwise no signaler could ever acquire the mutex to update the predicate) and re-acquires it before returning.</li><li><b>C ✓:</b> Init <code>S = 0</code>; P1 runs <code>C1; signal(S);</code>, P2 runs <code>wait(S); C2;</code>.</li><li><b>D ✓:</b> <code>signal</code> wakes one waiter; <code>broadcast</code> wakes all waiters.</li></ul>",
+    "exam_trap": "Option B is a frequent misconception: if <code>pthread_cond_wait</code> kept the mutex locked during sleep, no other thread could acquire it to signal, causing immediate deadlock."
+  },
+  {
+    "id": "m3_043",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::predicted",
+      "type::multi-select"
+    ],
+    "question": "<p>Select <b>ALL</b> correct statements about graph-based deadlock analysis:</p>",
+    "options": {
+      "A": "If a Resource-Allocation Graph contains no cycle, the system is guaranteed not to be deadlocked.",
+      "B": "If a Resource-Allocation Graph contains a cycle and all resource types have multiple instances, the system is definitely deadlocked.",
+      "C": "In the RAG Deadlock Avoidance algorithm, claim edges must be included when checking whether granting a request creates a cycle.",
+      "D": "A Wait-for Graph can be used for deadlock detection only when every resource type has a single instance.",
+      "E": ""
+    },
+    "correct": "A,C,D",
+    "explanation": "<ul><li><b>A ✓:</b> Acyclic RAG ⇒ no deadlock.</li><li><b>B ✗:</b> With multi-instance resources, a cycle is necessary but not sufficient—another unblocked thread may release an instance and break the cycle.</li><li><b>C ✓:</b> Avoidance converts request → assignment only if no cycle forms <i>including dashed claim edges</i>.</li><li><b>D ✓:</b> Collapsing resource nodes into <code>P<sub>i</sub> → P<sub>j</sub></code> loses instance counts, so Wait-for Graphs apply only to single-instance resource types.</li></ul>",
+    "exam_trap": "Pair the algorithms cleanly by instance count: <b>Single-instance</b> → RAG Claim-Edge (Avoidance) &amp; Wait-for Graph (Detection); <b>Multi-instance</b> → Banker's (Avoidance) &amp; Request-Matrix Detection."
+  },
+  {
+    "id": "m3_044",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::predicted",
+      "type::multi-select",
+      "priority::must-know"
+    ],
+    "question": "<p>Which statements accurately distinguish the multi-instance <b>Deadlock Detection Algorithm</b> from <b>Banker's Avoidance Algorithm</b>?</p>",
+    "options": {
+      "A": "Deadlock Detection requires processes to declare their <code>Max</code> resource needs in advance, whereas Banker's does not.",
+      "B": "Deadlock Detection compares <code>Request[j] ≤ Work</code>, whereas Banker's compares <code>Need[j] ≤ Work</code>.",
+      "C": "In Deadlock Detection, a process with <code>Allocation[i] == 0</code> (holds no resources) has <code>finish[i]</code> initialized to <code>true</code>.",
+      "D": "If <code>finish[i] == false</code> at the end of Deadlock Detection, process P<sub>i</sub> is deadlocked.",
+      "E": ""
+    },
+    "correct": "B,C,D",
+    "explanation": "<ul><li><b>A ✗ (Reversed):</b> <b>Banker's</b> requires a priori <code>Max</code>; Detection uses only current <code>Allocation</code> and <code>Request</code>.</li><li><b>B ✓:</b> Detection optimistically checks current <code>Request[j] ≤ Work</code>; Banker's checks worst-case remaining <code>Need[j] ≤ Work</code>.</li><li><b>C ✓:</b> A process holding zero resources cannot block anyone, so Detection initializes <code>finish[i] = true</code> when <code>Allocation[i] == 0</code>.</li><li><b>D ✓:</b> Any process still having <code>finish[i] == false</code> at termination is in the deadlocked set.</li></ul>",
+    "exam_trap": "Do not overlook the <code>finish[i]</code> initialization difference: Banker's starts all <code>finish[i] = false</code>, whereas Deadlock Detection sets <code>finish[i] = true</code> for any process with <code>Allocation[i] == 0</code>."
+  },
+  {
+    "id": "m3_045",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Code Output",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::predicted",
+      "type::code-output",
+      "has-code"
+    ],
+    "question": "<p>Examine the naive spinning semaphore <code>wait()</code> below (with <code>*S</code> initialized to <code>1</code>). Two threads T0 and T1 call <code>wait(S)</code> concurrently. Explain the bug in 1–2 sentences and write the corrected CAS-based loop.</p><pre><code>void wait(int *S) {\n    while (*S &lt;= 0) ; // busy wait\n    (*S)--;\n}</code></pre>",
+    "hint": "Are the condition check (<code>*S &lt;= 0</code>) and the decrement (<code>(*S)--</code>) executed as a single atomic unit?",
+    "short_answer": "<b>Bug (TOCTOU race):</b> Checking <code>*S &lt;= 0</code> and decrementing <code>(*S)--</code> are not atomic together—both T0 and T1 can pass the loop when <code>*S == 1</code> and both decrement <code>*S</code> (to <code>−1</code>), violating mutual exclusion.<br><b>Fix:</b> Loop reading <code>v = atomic_load(S)</code> and break only if <code>v &gt; 0 &amp;&amp; compare_and_swap(S, v, v - 1) == v</code>.",
+    "explanation": "<p><b>Why it fails:</b> When <code>*S == 1</code>, T0 evaluates <code>*S &lt;= 0</code> (false) and exits the <code>while</code> loop; before T0 runs <code>(*S)--</code>, T1 also sees <code>*S == 1</code> and exits the loop. Both decrement <code>*S</code> (potentially leaving <code>−1</code> or <code>0</code>) and enter the CS simultaneously.<br><b>CAS-Fixed Version:</b></p><pre><code>void wait(int *S) {\n    for (;;) {\n        int v = atomic_load(S);\n        if (v &gt; 0 &amp;&amp; compare_and_swap(S, v, v - 1) == v)\n            break; // atomically verified v &gt; 0 AND decremented\n    }\n}</code></pre><p>Note: <code>signal(S)</code> must also use an atomic increment (<code>atomic_fetch_add(S, 1)</code>), not bare <code>(*S)++</code>.</p>",
+    "exam_trap": "Even if <code>(*S)--</code> were replaced with <code>atomic_fetch_sub(S, 1)</code> alone, checking <code>*S &lt;= 0</code> separately beforehand still races. CAS is needed to make the <b>check and decrement</b> one indivisible step."
+  },
+  {
+    "id": "m3_046",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Code Output",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::predicted",
+      "type::code-output",
+      "has-code"
+    ],
+    "question": "<p>A student implements a spinlock using GCC's atomic built-in <code>__sync_bool_compare_and_swap(&amp;lock, expected, new_val)</code> (returns <code>true</code> on successful swap, <code>false</code> otherwise):</p><pre><code>int lock = 0; // 0 = unlocked, 1 = locked\nvoid enter_cs() {\n    while (__sync_bool_compare_and_swap(&amp;lock, 0, 1)) ;\n}\nvoid exit_cs() {\n    lock = 0;\n}</code></pre><p>What is the critical bug in <code>enter_cs()</code>, and what happens when Thread 1 calls <code>enter_cs()</code> while <code>lock == 0</code>?</p>",
+    "hint": "Check what value <code>__sync_bool_compare_and_swap(&amp;lock, 0, 1)</code> returns when it <i>succeeds</i> in acquiring the lock.",
+    "short_answer": "<b>Bug:</b> Missing negation <code>!</code> before <code>__sync_bool_compare_and_swap</code> (should be <code>while (!__sync_bool_compare_and_swap(&amp;lock, 0, 1)) ;</code>).<br><b>Behavior:</b> When <code>lock == 0</code>, Thread 1 sets <code>lock = 1</code> and gets <code>true</code> (loops once), then on iteration 2 sees <code>lock == 1</code>, gets <code>false</code>, and enters CS; meanwhile <b>any other thread</b> seeing <code>lock == 1</code> gets <code>false</code> immediately and enters CS concurrently—breaking mutual exclusion.",
+    "explanation": "<p>Step-by-step trace:</p><ul><li><b>Thread 1 enters when <code>lock == 0</code>:</b><ol><li>Iteration 1: CAS sees <code>lock == 0</code>, atomically sets <code>lock = 1</code>, returns <b><code>true</code></b> → stays in the <code>while</code> loop.</li><li>Iteration 2: CAS sees <code>lock == 1 != 0</code>, fails, returns <b><code>false</code></b> → exits the loop and enters CS.</li></ol></li><li><b>Thread 2 enters while <code>lock == 1</code>:</b><ol><li>Iteration 1: CAS sees <code>lock == 1 != 0</code>, fails, returns <b><code>false</code></b> → <b>immediately exits the <code>while</code> loop and enters CS alongside Thread 1.</b></li></ol></li></ul><p><b>Result:</b> Every contending thread passes straight through whenever <code>lock == 1</code>, breaking mutual exclusion.</p><p><b>Fix:</b></p><pre><code>while (!__sync_bool_compare_and_swap(&amp;lock, 0, 1)) ;</code></pre>",
+    "exam_trap": "Do not confuse <code>__sync_bool_compare_and_swap</code> (returns <code>true</code> on success, requiring <code>!</code>) with value-returning <code>compare_and_swap</code> (returns the old value <code>0</code> on success, requiring <code>while (CAS(&amp;lock, 0, 1) != 0)</code>)."
+  },
+  {
+    "id": "m3_047",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::predicted",
+      "type::reasoning",
+      "priority::must-know",
+      "has-code"
+    ],
+    "question": "<p>Review the consumer code below (assume <code>mutex</code> and <code>not_empty</code> are properly initialized, and <code>count</code> tracks items in a shared buffer). Identify <b>two distinct synchronization bugs</b>:</p><pre><code>void consume() {\n    if (count == 0) {\n        pthread_cond_wait(&amp;not_empty, &amp;mutex);\n    }\n    count--;\n    pthread_mutex_unlock(&amp;mutex);\n}</code></pre>",
+    "hint": "Recall the three usage rules for <code>pthread_cond_wait(&amp;cond, &amp;mutex)</code>.",
+    "short_answer": "<b>Bug 1:</b> Missing <code>pthread_mutex_lock(&amp;mutex);</code> at the start (races on <code>count</code> and violates <code>pthread_cond_wait</code> precondition).<br><b>Bug 2:</b> Using <code>if (count == 0)</code> instead of <code>while (count == 0)</code> (another thread may acquire <code>mutex</code> and alter the shared condition before the woken thread resumes, so the predicate must always be rechecked).",
+    "explanation": "<p><b>1. Missing <code>pthread_mutex_lock(&amp;mutex);</code> before reading <code>count</code>:</b> Checking <code>count == 0</code> without the mutex creates a data race with producers/other consumers, and calling <code>pthread_cond_wait(&amp;not_empty, &amp;mutex)</code> without holding <code>mutex</code> is undefined behavior (and leads to lost wakeups).<br><b>2. <code>if</code> instead of <code>while</code> around <code>pthread_cond_wait</code>:</b> Between a signal and this thread re-acquiring <code>mutex</code>, another thread may acquire <code>mutex</code> and alter the shared condition (e.g., another consumer takes the item), leaving <code>count == 0</code> again and causing <code>count--</code> to underflow to <code>−1</code>. Wrapping the wait in a <code>while</code> loop ensures the predicate is always rechecked before proceeding.<br><b>Corrected code:</b></p><pre><code>void consume() {\n    pthread_mutex_lock(&amp;mutex);\n    while (count == 0) {\n        pthread_cond_wait(&amp;not_empty, &amp;mutex);\n    }\n    count--;\n    pthread_mutex_unlock(&amp;mutex);\n}</code></pre>",
+    "exam_trap": "Whenever analyzing <code>pthread_cond_wait</code>, verify the three-point checklist: (1) mutex locked before checking the predicate, (2) wait wrapped in <code>while</code> rather than <code>if</code> so the shared condition is always rechecked after re-acquiring <code>mutex</code>, and (3) mutex unlocked after the critical section."
+  },
+  {
+    "id": "m3_048",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::predicted",
+      "type::reasoning",
+      "has-code"
+    ],
+    "question": "<p>Examine the two Pthread functions below:</p><pre><code>// Thread A                              // Thread B\nvoid *fn_a(void *arg) {                  void *fn_b(void *arg) {\n    pthread_mutex_lock(&amp;lock_X);             pthread_mutex_lock(&amp;lock_Y);\n    pthread_mutex_lock(&amp;lock_Y);             pthread_mutex_lock(&amp;lock_X);\n    /* update X and Y */                     /* update X and Y */\n    pthread_mutex_unlock(&amp;lock_Y);           pthread_mutex_unlock(&amp;lock_X);\n    pthread_mutex_unlock(&amp;lock_X);           pthread_mutex_unlock(&amp;lock_Y);\n    return NULL;                             return NULL;\n}</code></pre><p>(a) Give one concrete execution interleaving that causes a deadlock.<br>(b) Fix the code by breaking the <b>Circular Wait</b> condition.</p>",
+    "hint": "Trace what happens if Thread A acquires its first mutex and is preempted before acquiring its second.",
+    "short_answer": "(a) Thread A locks <code>lock_X</code> → context switch → Thread B locks <code>lock_Y</code> → A blocks waiting for <code>lock_Y</code> and B blocks waiting for <code>lock_X</code>.<br>(b) Impose total ordering <code>f(lock_X) &lt; f(lock_Y)</code>: make Thread B lock <code>&amp;lock_X</code> first, then <code>&amp;lock_Y</code>.",
+    "explanation": "<p><b>(a) Deadlock interleaving:</b></p><ol><li>Thread A calls <code>pthread_mutex_lock(&amp;lock_X)</code> and succeeds.</li><li>Scheduler switches to Thread B (or B runs in parallel on another core).</li><li>Thread B calls <code>pthread_mutex_lock(&amp;lock_Y)</code> and succeeds.</li><li>Thread A calls <code>pthread_mutex_lock(&amp;lock_Y)</code> → blocks (held by B).</li><li>Thread B calls <code>pthread_mutex_lock(&amp;lock_X)</code> → blocks (held by A). Deadlock.</li></ol><p><b>(b) Breaking Circular Wait:</b> Enforce global order <code>lock_X &lt; lock_Y</code> so <b>both</b> Thread A and Thread B acquire <code>&amp;lock_X</code> first, then <code>&amp;lock_Y</code>.</p>",
+    "exam_trap": "Deadlock here is <b>schedule-dependent</b>: if Thread A finishes before Thread B runs, no deadlock occurs, so naive testing alone may miss it."
+  },
+  {
+    "id": "m3_049",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::predicted",
+      "type::reasoning"
+    ],
+    "question": "<p>In the Readers-First semaphore solution, suppose a programmer deletes <code>wait(read_mutex)</code> and <code>signal(read_mutex)</code> from the Reader code (leaving <code>read_count++</code>, <code>read_count--</code>, and <code>rw_mutex</code> untouched). Describe a concrete race scenario where <b>a reader and a writer access the shared data simultaneously</b>.</p>",
+    "hint": "Trace two readers entering (or exiting) concurrently when <code>read_count</code> is <code>0</code> (or <code>2</code>) while a writer holds or waits on <code>rw_mutex</code>.",
+    "short_answer": "Suppose a Writer holds <code>rw_mutex</code> and <code>read_count == 0</code>: Reader 1 increments <code>read_count</code> to <code>1</code> and pauses before <code>wait(rw_mutex)</code> → Reader 2 increments <code>read_count</code> to <code>2</code>, sees <code>read_count != 1</code> (skipping <code>wait(rw_mutex)</code>), and immediately <b>reads</b> while the Writer is still <b>writing</b>.",
+    "explanation": "<p><b>Two concrete failure traces when <code>read_mutex</code> is removed:</b></p><ol><li><b>Entry race (classic):</b> A Writer currently holds <code>rw_mutex</code> and is modifying the buffer (<code>read_count == 0</code>). Reader 1 executes <code>read_count++</code> (now <code>1</code>) and gets preempted <i>before</i> calling <code>wait(rw_mutex)</code>. Reader 2 enters, executes <code>read_count++</code> (now <code>2</code>), checks <code>if (read_count == 1)</code> → <b>false</b>. Reader 2 skips <code>wait(rw_mutex)</code> and starts reading concurrently with the active Writer.</li><li><b>Exit race (lost update):</b> Two readers are active (<code>read_count == 2</code>). Both read <code>2</code> concurrently, decrement, and write back <code>1</code>—or on the next exit a lost update drops <code>read_count</code> to <code>0</code> prematurely and calls <code>signal(rw_mutex)</code> while a reader is still reading, letting a Writer enter.</li></ol>",
+    "exam_trap": "<code>read_mutex</code> performs two essential roles: (1) preventing lost updates on <code>read_count++</code>/<code>--</code>, and (2) holding subsequent readers back while the first reader is blocked inside <code>wait(rw_mutex)</code> waiting for an active writer."
+  },
+  {
+    "id": "m3_050",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::predicted",
+      "type::calculation",
+      "priority::must-know",
+      "has-table"
+    ],
+    "question": "<p>A system has 4 processes and 3 resource types with total instances <b>A = 10, B = 6, C = 7</b> at time t<sub>0</sub>:</p><table><thead><tr><th>Process</th><th>Allocation (A B C)</th><th>Max (A B C)</th></tr></thead><tbody><tr><td>P0</td><td>1 0 2</td><td>4 2 3</td></tr><tr><td>P1</td><td>2 1 1</td><td>5 3 2</td></tr><tr><td>P2</td><td>3 2 1</td><td>6 3 4</td></tr><tr><td>P3</td><td>1 1 2</td><td>2 3 3</td></tr></tbody></table><ol><li>Compute <code>Available</code> and the <code>Need</code> matrix.</li><li>Suppose <code>P0</code> requests <code>(2, 0, 1)</code>. Grant immediately? Show all 3 Banker's Request steps and a safe sequence.</li><li>Instead (from original t<sub>0</sub>), suppose <code>P2</code> requests <code>(2, 0, 1)</code>. Grant immediately? Explain.</li></ol>",
+    "hint": "<code>Available = Total − Σ Allocation</code>. Run the 3-step Resource-Request algorithm: (1) <code>Req ≤ Need</code>, (2) <code>Req ≤ Avail</code>, (3) Trial allocation + Safety Check.",
+    "short_answer": "<b>1.</b> <code>Available = (3, 2, 1)</code>; <code>Need</code>: P0=(3,2,1), P1=(3,2,1), P2=(3,1,3), P3=(1,2,1).<br><b>2. P0 req (2,0,1): Yes, grant.</b> Trial <code>Avail'=(1,2,0)</code>, <code>Need'[P0]=(1,2,0)</code> → safe sequence <b>⟨P0, P3, P1, P2⟩</b> (or ⟨P0, P1, P2, P3⟩).<br><b>3. P2 req (2,0,1): No, deny (wait).</b> Trial <code>Avail'=(1,2,0)</code> leaves <code>C = 0</code> while every process needs <code>C ≥ 1</code> → <b>unsafe</b>.",
+    "explanation": "<p><b>1. Initial <code>Available</code> &amp; <code>Need</code>:</b><br>Total allocated = <code>(1+2+3+1, 0+1+2+1, 2+1+1+2) = (7, 4, 6)</code> ⇒ <code>Available = (10,6,7) − (7,4,6) = <b>(3, 2, 1)</b></code>.<br><code>Need = Max − Alloc</code>: <code>P0=(3,2,1)</code>, <code>P1=(3,2,1)</code>, <code>P2=(3,1,3)</code>, <code>P3=(1,2,1)</code>.</p><p><b>2. <code>P0</code> requests <code>(2, 0, 1)</code>:</b></p><ul><li>Step 1: <code>(2,0,1) ≤ Need[P0]=(3,2,1)</code> ✓</li><li>Step 2: <code>(2,0,1) ≤ Avail=(3,2,1)</code> ✓</li><li>Step 3 (Trial): <code>Avail'=(1,2,0)</code>, <code>Alloc'[P0]=(3,0,3)</code>, <code>Need'[P0]=(1,2,0)</code>.</li><li>Safety check (<code>Work=(1,2,0)</code>): <code>P0</code> <code>(1,2,0)≤(1,2,0)</code> → <code>Work=(4,2,3)</code> → <code>P3</code> <code>(1,2,1)≤(4,2,3)</code> → <code>Work=(5,3,5)</code> → <code>P1</code> <code>(3,2,1)≤(5,3,5)</code> → <code>Work=(7,4,6)</code> → <code>P2</code> <code>(3,1,3)≤(7,4,6)</code> → <code>Work=(10,6,7)</code>.</li></ul><p><b>Safe → Grant.</b></p><p><b>3. <code>P2</code> requests <code>(2, 0, 1)</code> (from original t<sub>0</sub>):</b></p><ul><li>Step 1: <code>(2,0,1) ≤ Need[P2]=(3,1,3)</code> ✓; Step 2: <code>(2,0,1) ≤ Avail=(3,2,1)</code> ✓.</li><li>Step 3 (Trial): <code>Avail'=(1,2,0)</code>, <code>Alloc'[P2]=(5,2,2)</code>, <code>Need'[P2]=(1,1,2)</code>.</li><li>Safety check: <code>Work=(1,2,0)</code> has <code>C = 0</code>, but <code>Need.C</code> is <code>P0:1, P1:1, P2:2, P3:1</code> → no process can run.</li></ul><p><b>Unsafe → Roll back and make P2 wait.</b></p>",
+    "exam_trap": "Update <b>all three</b> trial values (<code>Available'</code>, <code>Allocation'[i]</code>, and <code>Need'[i]</code>)—and if the trial state is unsafe, roll back the tentative allocation."
+  },
+  {
+    "id": "m3_051",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::predicted",
+      "type::calculation",
+      "priority::must-know",
+      "has-table"
+    ],
+    "question": "<p>Consider a system with 4 processes and 3 resource types with <code>Available = (0, 1, 0)</code>:</p><table><thead><tr><th>Process</th><th>Allocation (A B C)</th><th>Request (A B C)</th></tr></thead><tbody><tr><td>P0</td><td>0 0 0</td><td>0 0 0</td></tr><tr><td>P1</td><td>2 0 1</td><td>0 1 0</td></tr><tr><td>P2</td><td>1 1 0</td><td>1 0 2</td></tr><tr><td>P3</td><td>0 0 2</td><td>2 1 1</td></tr></tbody></table><ol><li>Run the <b>Deadlock Detection Algorithm</b>. Show the initial <code>finish</code> vector and each step of <code>work</code>. Is it deadlocked?</li><li>Now suppose <code>P1</code>'s request changes to <code>(0, 1, 1)</code>. Is it deadlocked? If so, list the exact deadlocked set.</li></ol>",
+    "hint": "How is <code>finish[0]</code> initialized when <code>Allocation[P0] = (0, 0, 0)</code>?",
+    "short_answer": "<b>1. Not deadlocked.</b> Init <code>finish = {true, false, false, false}</code>; sequence <b>⟨P1, P3, P2⟩</b> (<code>work</code>: <code>(0,1,0) → (2,1,1) → (2,1,3) → (3,2,3)</code>).<br><b>2. Deadlocked.</b> Deadlocked processes: <b><code>{P1, P2, P3}</code></b> (P0 is not deadlocked).",
+    "explanation": "<p><b>Part 1:</b></p><ul><li><code>work = (0, 1, 0)</code>; <code>finish = {<b>true</b>, false, false, false}</code> because <code>Allocation[P0] = (0,0,0)</code>.</li><li><b>P1:</b> <code>Request(0,1,0) ≤ (0,1,0)</code> ✓ → <code>work = (0,1,0)+(2,0,1) = (2, 1, 1)</code>, <code>finish[1] = true</code>.</li><li><b>P3:</b> <code>Request(2,1,1) ≤ (2,1,1)</code> ✓ → <code>work = (2,1,1)+(0,0,2) = (2, 1, 3)</code>, <code>finish[3] = true</code>.</li><li><b>P2:</b> <code>Request(1,0,2) ≤ (2,1,3)</code> ✓ → <code>work = (2,1,3)+(1,1,0) = (3, 2, 3)</code>, <code>finish[2] = true</code>.</li></ul><p>All <code>finish[i] == true</code> → <b>No deadlock</b>.</p><p><b>Part 2 (<code>P1</code> requests <code>(0, 1, 1)</code>):</b></p><ul><li><code>work = (0, 1, 0)</code>, <code>finish = {true, false, false, false}</code>.</li><li>Check all unfinished processes: <code>P1=(0,1,1)</code>, <code>P2=(1,0,2)</code>, <code>P3=(2,1,1)</code> — all require <code>C ≥ 1</code>, but <code>work.C = 0</code>. None can run.</li></ul><p><b>Deadlocked set:</b> all processes with <code>finish[i] == false</code> → <b><code>{P1, P2, P3}</code></b>.</p>",
+    "exam_trap": "Watch out for <b>P0</b>: because <code>Allocation[P0] == (0,0,0)</code>, <code>finish[0]</code> starts as <code>true</code>, so P0 is never included in the deadlocked set in Part 2."
+  },
+  {
+    "id": "m3_052",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::predicted",
+      "type::reasoning",
+      "priority::must-know",
+      "has-svg"
+    ],
+    "question": "<p>Consider the single-instance Resource-Allocation Graph with <b>claim edges</b> below. Currently: <code>R1 → P0</code> (assigned), <code>P1 → R1</code> (request), <code>P0 ⇢ R2</code> (claim), <code>P1 ⇢ R2</code> (claim). Now <code>P1</code> requests <code>R2</code>. Using the <b>RAG Deadlock Avoidance algorithm</b>, should the OS grant <code>R2</code> to <code>P1</code>? Justify using the graph cycle.</p><svg viewBox=\"0 0 380 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:380px;width:100%;height:auto;display:block;margin:10px auto;\"><defs><marker id=\"req-m3_052\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#52525B\"/></marker><marker id=\"asn-m3_052\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#18181B\"/></marker><marker id=\"clm-m3_052\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#52525B\"/></marker></defs><rect x=\"2\" y=\"2\" width=\"376\" height=\"166\" rx=\"6\" fill=\"#FAFAFA\" stroke=\"#D4D4D8\" stroke-width=\"1\"/><text x=\"150\" y=\"38\" text-anchor=\"end\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">R1</text><rect x=\"158\" y=\"16\" width=\"48\" height=\"36\" rx=\"3\" fill=\"#F4F4F5\" stroke=\"#18181B\" stroke-width=\"1.4\"/><circle cx=\"182\" cy=\"34\" r=\"4.2\" fill=\"#18181B\"/><text x=\"150\" y=\"140\" text-anchor=\"end\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">R2</text><rect x=\"158\" y=\"118\" width=\"48\" height=\"36\" rx=\"3\" fill=\"#F4F4F5\" stroke=\"#18181B\" stroke-width=\"1.4\"/><circle cx=\"182\" cy=\"136\" r=\"4.2\" fill=\"#18181B\"/><circle cx=\"88\" cy=\"85\" r=\"18\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"88\" y=\"89\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">P0</text><circle cx=\"276\" cy=\"85\" r=\"18\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"276\" y=\"89\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">P1</text><line x1=\"177\" y1=\"37\" x2=\"106\" y2=\"75\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_052)\"/><line x1=\"259\" y1=\"75\" x2=\"209\" y2=\"44\" stroke=\"#52525B\" stroke-width=\"1.5\" marker-end=\"url(#req-m3_052)\"/><line x1=\"104\" y1=\"95\" x2=\"155\" y2=\"127\" stroke=\"#52525B\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\" marker-end=\"url(#clm-m3_052)\"/><line x1=\"259\" y1=\"95\" x2=\"209\" y2=\"127\" stroke=\"#52525B\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\" marker-end=\"url(#clm-m3_052)\"/><text x=\"366\" y=\"20\" text-anchor=\"end\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"10\" fill=\"#18181B\">R → P: assigned</text><text x=\"366\" y=\"34\" text-anchor=\"end\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"10\" fill=\"#52525B\">P → R: request</text><text x=\"366\" y=\"48\" text-anchor=\"end\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"10\" fill=\"#52525B\">dashed: claim</text></svg>",
+    "hint": "Temporarily convert the claim/request edge <code>P1 ⇢ R2</code> into the assignment edge <code>R2 → P1</code>, then check for a directed cycle <i>including remaining dashed claim edges</i>.",
+    "short_answer": "<b>No, do not grant <code>R2</code> to <code>P1</code>.</b> Assigning <code>R2 → P1</code> forms the directed cycle <code>P0 ⇢ R2 → P1 → R1 → P0</code> (including claim edge <code>P0 ⇢ R2</code>), putting the system in an <b>unsafe</b> state.",
+    "explanation": "<p><b>RAG Avoidance Edge Lifecycle:</b><br>Claim edge (<code>P<sub>i</sub> ⇢ R<sub>k</sub></code>) → Request edge (<code>P<sub>i</sub> → R<sub>k</sub></code>) → Assignment edge (<code>R<sub>k</sub> → P<sub>i</sub></code>) → back to Claim edge on release.</p><p><b>Safety Check:</b> If we grant <code>R2</code> to <code>P1</code> (reversing <code>P1 ⇢ R2</code> into assignment edge <code>R2 → P1</code>), we obtain the directed cycle:<br><code>P0 ⇢ R2 → P1 → R1 → P0</code>.<br>Although not yet deadlocked (<code>P0</code> has not requested <code>R2</code> yet), if <code>P0</code> subsequently requests <code>R2</code>, deadlock occurs immediately. Therefore the state is <b>unsafe</b> and the request must be denied (<code>P1</code> waits).</p>",
+    "exam_trap": "Do not ignore dashed claim edges during cycle detection. Including claim edges is precisely what separates <b>avoidance</b> (detecting unsafe states early) from <b>detection</b> (finding existing deadlocks)."
+  },
+  {
+    "id": "m3_053",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::predicted",
+      "type::reasoning",
+      "has-svg"
+    ],
+    "question": "<p>Convert the single-instance Resource-Allocation Graph below into its <b>Wait-for Graph</b> (list all directed edges) and state exactly which processes are deadlocked.</p><svg viewBox=\"0 0 380 172\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:380px;width:100%;height:auto;display:block;margin:10px auto;\"><defs><marker id=\"req-m3_053\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#52525B\"/></marker><marker id=\"asn-m3_053\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#18181B\"/></marker></defs><rect x=\"2\" y=\"2\" width=\"376\" height=\"168\" rx=\"6\" fill=\"#FAFAFA\" stroke=\"#D4D4D8\" stroke-width=\"1\"/><text x=\"118\" y=\"15\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#111111\">R1</text><rect x=\"100\" y=\"20\" width=\"36\" height=\"28\" rx=\"3\" fill=\"#F4F4F5\" stroke=\"#18181B\" stroke-width=\"1.4\"/><circle cx=\"118\" cy=\"34\" r=\"3.8\" fill=\"#18181B\"/><rect x=\"198\" y=\"88\" width=\"36\" height=\"28\" rx=\"3\" fill=\"#F4F4F5\" stroke=\"#18181B\" stroke-width=\"1.4\"/><circle cx=\"216\" cy=\"102\" r=\"3.8\" fill=\"#18181B\"/><text x=\"244\" y=\"106\" text-anchor=\"start\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#111111\">R2</text><rect x=\"64\" y=\"126\" width=\"36\" height=\"28\" rx=\"3\" fill=\"#F4F4F5\" stroke=\"#18181B\" stroke-width=\"1.4\"/><circle cx=\"82\" cy=\"140\" r=\"3.8\" fill=\"#18181B\"/><text x=\"82\" y=\"166\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#111111\">R3</text><text x=\"278\" y=\"30\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#111111\">R4</text><rect x=\"260\" y=\"36\" width=\"36\" height=\"28\" rx=\"3\" fill=\"#F4F4F5\" stroke=\"#18181B\" stroke-width=\"1.4\"/><circle cx=\"278\" cy=\"50\" r=\"3.8\" fill=\"#18181B\"/><circle cx=\"50\" cy=\"84\" r=\"16\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"50\" y=\"88\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#111111\">P1</text><circle cx=\"190\" cy=\"50\" r=\"16\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"190\" y=\"54\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#111111\">P2</text><circle cx=\"150\" cy=\"142\" r=\"16\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"150\" y=\"146\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#111111\">P3</text><circle cx=\"344\" cy=\"50\" r=\"16\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"344\" y=\"54\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#111111\">P4</text><line x1=\"62\" y1=\"73\" x2=\"98\" y2=\"44\" stroke=\"#52525B\" stroke-width=\"1.5\" marker-end=\"url(#req-m3_053)\"/><line x1=\"123\" y1=\"35\" x2=\"172\" y2=\"46\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_053)\"/><line x1=\"198\" y1=\"64\" x2=\"210\" y2=\"86\" stroke=\"#52525B\" stroke-width=\"1.5\" marker-end=\"url(#req-m3_053)\"/><line x1=\"212\" y1=\"106\" x2=\"167\" y2=\"134\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_053)\"/><line x1=\"134\" y1=\"142\" x2=\"103\" y2=\"141\" stroke=\"#52525B\" stroke-width=\"1.5\" marker-end=\"url(#req-m3_053)\"/><line x1=\"79\" y1=\"135\" x2=\"58\" y2=\"102\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_053)\"/><line x1=\"206\" y1=\"50\" x2=\"258\" y2=\"50\" stroke=\"#52525B\" stroke-width=\"1.5\" marker-end=\"url(#req-m3_053)\"/><line x1=\"283\" y1=\"50\" x2=\"326\" y2=\"50\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_053)\"/></svg>",
+    "hint": "Collapse each chain <code>P<sub>i</sub> → R<sub>q</sub> → P<sub>j</sub></code> into a single wait-for edge <code>P<sub>i</sub> → P<sub>j</sub></code>.",
+    "short_answer": "<b>Wait-for Graph edges:</b> <code>P1 → P2</code>, <code>P2 → P3</code>, <code>P3 → P1</code>, <code>P2 → P4</code>.<br><b>Deadlocked processes:</b> <b><code>{P1, P2, P3}</code></b> (cycle <code>P1 → P2 → P3 → P1</code>; <code>P4</code> is not deadlocked).",
+    "explanation": "<p><b>Conversion rule:</b> Delete all resource nodes; draw edge <code>P<sub>i</sub> → P<sub>j</sub></code> whenever <code>P<sub>i</sub> → R<sub>q</sub> → P<sub>j</sub></code> exists in the RAG:</p><ul><li><code>P1 → R1 → P2</code> ⇒ <code>P1 → P2</code></li><li><code>P2 → R2 → P3</code> ⇒ <code>P2 → P3</code></li><li><code>P3 → R3 → P1</code> ⇒ <code>P3 → P1</code></li><li><code>P2 → R4 → P4</code> ⇒ <code>P2 → P4</code></li></ul><p><b>Cycle check:</b> <code>P1 → P2 → P3 → P1</code> is a directed cycle in a single-instance system ⇒ <b><code>{P1, P2, P3}</code></b> are deadlocked. <code>P4</code> holds <code>R4</code> and has no outgoing edges, so <code>P4</code> will finish normally.</p>",
+    "exam_trap": "Keep the Wait-for Graph edge direction consistent: <b><code>P<sub>i</sub> → P<sub>j</sub></code></b> means \"P<sub>i</sub> waits for P<sub>j</sub>\" (<code>waiter → holder</code>), never the reverse."
+  },
+  {
+    "id": "m3_054",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::predicted",
+      "type::reasoning",
+      "priority::must-know",
+      "has-code"
+    ],
+    "question": "<p>Explain why <b>Peterson's solution</b> violates mutual exclusion on modern multicore CPUs. Give a step-by-step execution trace where both P<sub>0</sub> and P<sub>1</sub> enter the critical section simultaneously, and show exactly where <b>memory barriers</b> must be placed to fix it.</p>",
+    "hint": "Look at the two independent stores in Peterson's entry section: <code>flags[me] = true;</code> and <code>turn = other;</code>. What happens if they are reordered?",
+    "short_answer": "Compilers and out-of-order CPUs with private caches can reorder <code>turn = other</code> before <code>flags[me] = true</code>.<br><b>Trace:</b> P0 runs <code>turn=1</code> first → P1 runs <code>turn=0</code>, <code>flags[1]=true</code>, sees <code>flags[0]==false</code> → <b>P1 enters CS</b> → P0 runs <code>flags[0]=true</code>, sees <code>turn==0</code> → <b>P0 enters CS</b>.<br><b>Fix:</b> Insert <code>memory_barriers()</code> right after <code>flags[me] = true</code> and right after <code>turn = other</code>.",
+    "explanation": "<p><b>Why it fails:</b> <code>flags[me] = true</code> and <code>turn = other</code> write to unrelated variables with no data dependency, so the compiler or out-of-order CPU / weakly ordered memory model may reorder them or delay cache visibility across cores.<br><b>Failure Trace:</b></p><ol><li>P<sub>0</sub> reorders and executes <code>turn = 1;</code> before <code>flags[0] = true;</code> becomes visible.</li><li>P<sub>1</sub> executes <code>turn = 0;</code>, <code>flags[1] = true;</code>, then checks <code>while (flags[0] &amp;&amp; turn == 0)</code> → sees <code>flags[0] == false</code> → <b>P<sub>1</sub> enters CS</b>.</li><li>P<sub>0</sub> now executes <code>flags[0] = true;</code> and checks <code>while (flags[1] &amp;&amp; turn == 1)</code> → sees <code>turn == 0</code> → <b>P<sub>0</sub> also enters CS</b>. Mutual exclusion is broken.</li></ol><p><b>Barrier Fix:</b></p><pre><code>flags[me] = true;\nmemory_barriers();\nturn = other;\nmemory_barriers();\nwhile (flags[other] &amp;&amp; turn == other) ;\n/* critical section */\nflags[me] = false;</code></pre>",
+    "exam_trap": "A single barrier only between <code>flags[me] = true</code> and <code>turn = other</code> is not enough: the compiler or CPU can still reorder the <code>while</code> loop's load of <code>flags[other]</code> ahead of <code>turn = other</code> unless <code>memory_barriers()</code> is placed both after <code>flags[me] = true</code> and after <code>turn = other</code>."
+  },
+  {
+    "id": "m3_055",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::predicted",
+      "type::reasoning",
+      "has-code"
+    ],
+    "question": "<p>Explain two <b>different</b> deadlock-prevention solutions to the <b>Dining Philosophers</b> problem: one breaking <b>Hold-and-Wait</b> and one breaking <b>Circular Wait</b>. State how each works and name one drawback of each.</p>",
+    "hint": "Think of (1) tracking philosopher states <code>THINKING/HUNGRY/EATING</code> with mutex + condition variables, vs. (2) numbering forks 0..4.",
+    "short_answer": "<b>1. Break Hold-and-Wait (Mutex + CondVar):</b> Acquire both forks atomically by transitioning <code>HUNGRY → EATING</code> only when neither neighbor is eating; otherwise sleep on <code>pthread_cond_wait</code>. <i>Drawback:</i> possible starvation + serialized global mutex.<br><b>2. Break Circular Wait (Total Ordering):</b> Number forks 0..4 and always pick up the lower-numbered fork first (Philosopher 4 picks up fork 0 before fork 4). <i>Drawback:</i> asymmetric discipline required; still no starvation guarantee.",
+    "explanation": "<p><b>1. Breaking Hold-and-Wait (Mutex + Condition Variables):</b> A philosopher never holds one fork while waiting for the other. Under a single <code>mutex</code>, track <code>state[i] ∈ {THINKING, HUNGRY, EATING}</code>:</p><pre><code>void test(int i) {\n    if (state[LEFT(i)] != EATING &amp;&amp; state[i] == HUNGRY &amp;&amp; state[RIGHT(i)] != EATING) {\n        state[i] = EATING;\n        pthread_cond_signal(&amp;self[i]);\n    }\n}\nvoid pickup(int i) {\n    pthread_mutex_lock(&amp;mutex);\n    state[i] = HUNGRY; test(i);\n    while (state[i] != EATING) pthread_cond_wait(&amp;self[i], &amp;mutex);\n    pthread_mutex_unlock(&amp;mutex);\n}</code></pre><p><i>Drawback:</i> A hungry philosopher can still starve if its two neighbors alternate eating continuously.</p><p><b>2. Breaking Circular Wait:</b> Number forks 0..4 and require every philosopher to pick up <code>min(left, right)</code> first, then <code>max(left, right)</code>. So Philosopher 4 grabs fork 0 before fork 4, preventing a wait cycle by contradiction. <i>Drawback:</i> Requires global lock-ordering discipline and still does not prevent starvation.</p>",
+    "exam_trap": "Deadlock-free ≠ starvation-free. Both prevention solutions eliminate deadlock, yet neither guarantees starvation freedom without an additional fairness mechanism."
+  },
+  {
+    "id": "m3_056",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::lecture",
+      "type::reasoning",
+      "priority::must-know",
+      "has-svg"
+    ],
+    "question": "<p>Analyze the multi-instance Resource-Allocation Graph below. List all directed cycles and determine whether the system is <b>deadlocked</b>. Explain clearly.</p><svg viewBox=\"0 0 380 184\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:380px;width:100%;height:auto;display:block;margin:10px auto;\"><defs><marker id=\"req-m3_056\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#52525B\"/></marker><marker id=\"asn-m3_056\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#18181B\"/></marker></defs><rect x=\"2\" y=\"2\" width=\"376\" height=\"180\" rx=\"6\" fill=\"#FAFAFA\" stroke=\"#D4D4D8\" stroke-width=\"1\"/><text x=\"114\" y=\"14\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#111111\">R1</text><rect x=\"92\" y=\"18\" width=\"44\" height=\"34\" rx=\"3\" fill=\"#F4F4F5\" stroke=\"#18181B\" stroke-width=\"1.4\"/><circle cx=\"114\" cy=\"35\" r=\"4\" fill=\"#18181B\"/><text x=\"266\" y=\"14\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#111111\">R3</text><rect x=\"244\" y=\"18\" width=\"44\" height=\"34\" rx=\"3\" fill=\"#F4F4F5\" stroke=\"#18181B\" stroke-width=\"1.4\"/><circle cx=\"266\" cy=\"35\" r=\"4\" fill=\"#18181B\"/><circle cx=\"55\" cy=\"92\" r=\"17\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"55\" y=\"96\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">T1</text><circle cx=\"190\" cy=\"92\" r=\"17\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"190\" y=\"96\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">T2</text><circle cx=\"325\" cy=\"92\" r=\"17\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"325\" y=\"96\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">T3</text><rect x=\"156\" y=\"134\" width=\"68\" height=\"34\" rx=\"3\" fill=\"#F4F4F5\" stroke=\"#18181B\" stroke-width=\"1.4\"/><circle cx=\"176\" cy=\"151\" r=\"4\" fill=\"#18181B\"/><circle cx=\"204\" cy=\"151\" r=\"4\" fill=\"#18181B\"/><text x=\"190\" y=\"179\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#111111\">R2</text><rect x=\"296\" y=\"138\" width=\"68\" height=\"30\" rx=\"3\" fill=\"#F4F4F5\" stroke=\"#18181B\" stroke-width=\"1.4\"/><circle cx=\"314\" cy=\"153\" r=\"3.6\" fill=\"#18181B\"/><circle cx=\"330\" cy=\"153\" r=\"3.6\" fill=\"#18181B\"/><circle cx=\"346\" cy=\"153\" r=\"3.6\" fill=\"#18181B\"/><text x=\"330\" y=\"179\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#111111\">R4</text><line x1=\"66\" y1=\"78\" x2=\"96\" y2=\"54\" stroke=\"#52525B\" stroke-width=\"1.5\" marker-end=\"url(#req-m3_056)\"/><line x1=\"118\" y1=\"39\" x2=\"174\" y2=\"80\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_056)\"/><line x1=\"205\" y1=\"81\" x2=\"246\" y2=\"54\" stroke=\"#52525B\" stroke-width=\"1.5\" marker-end=\"url(#req-m3_056)\"/><line x1=\"270\" y1=\"39\" x2=\"311\" y2=\"78\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_056)\"/><line x1=\"309\" y1=\"100\" x2=\"227\" y2=\"143\" stroke=\"#52525B\" stroke-width=\"1.5\" marker-end=\"url(#req-m3_056)\"/><line x1=\"171\" y1=\"149\" x2=\"73\" y2=\"101\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_056)\"/><line x1=\"203\" y1=\"146\" x2=\"194\" y2=\"112\" stroke=\"#18181B\" stroke-width=\"1.6\" marker-end=\"url(#asn-m3_056)\"/></svg>",
+    "hint": "Find every cycle involving <code>T1, T2, T3</code>, then check whether any thread holding an instance of <code>R1, R2, R3</code> is unblocked.",
+    "short_answer": "<b>Yes, deadlocked.</b> Two cycles exist: <code>T1 → R1 → T2 → R3 → T3 → R2 → T1</code> and <code>T2 → R3 → T3 → R2 → T2</code>. Every thread holding instances of <code>R1, R2, R3</code> (<code>T1, T2, T3</code>) is blocked waiting for another resource in the cycle.",
+    "explanation": "<p><b>Graph Analysis:</b></p><ul><li><b>Cycle 1:</b> <code>T1 → R1 → T2 → R3 → T3 → R2 → T1</code></li><li><b>Cycle 2:</b> <code>T2 → R3 → T3 → R2 → T2</code></li><li><b>Why multi-instance <code>R2</code> does not save the system:</b> Although <code>R2</code> has 2 instances, one is held by blocked <code>T1</code> (waiting on <code>R1</code>) and the other is held by blocked <code>T2</code> (waiting on <code>R3</code>). Neither can finish without preemption.</li><li><b>Note on <code>R4</code>:</b> Its 3 free instances are irrelevant because none of <code>T1, T2, T3</code> is waiting for <code>R4</code>.</li></ul><p><b>Conclusion:</b> Unbreakable cycles → <b>Deadlock</b> involving <code>{T1, T2, T3}</code>.</p>",
+    "exam_trap": "Compare this with a multi-instance cycle containing an unblocked holder: having 2 instances of <code>R2</code> prevents deadlock only if at least one instance is held by an <b>unblocked</b> thread—here both holders (<code>T1</code> and <code>T2</code>) are blocked."
+  },
+  {
+    "id": "m3_057",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Reasoning",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::lecture",
+      "type::reasoning"
+    ],
+    "question": "<p>How does breaking the <b>No Preemption</b> condition resolve the deadlocked multi-instance RAG (<code>T1→R1→T2→R3→T3→R2→T1</code> and <code>R2→T2</code>)? What execution sequence results, and when is this prevention strategy practical?</p>",
+    "hint": "When a waiting thread holds another resource, what happens to its held resource?",
+    "short_answer": "<code>T1</code> and <code>T2</code> (both blocked waiting for <code>R1</code>/<code>R3</code>) release their held instances of <code>R2</code> (edges flip to requests <code>T1→R2</code>, <code>T2→R2</code>) → <code>R2</code> is assigned to <code>T3</code> → execution order <b><code>T3 → T2 → T1</code></b>. Practical mainly for <b>simple resource allocations</b>.",
+    "explanation": "<p><b>Step-by-step Preemption Resolution:</b></p><ol><li><b>Rule:</b> If a process holding resources requests another resource that cannot be immediately allocated, all resources it currently holds are preempted (implicitly released) and added to the list of resources it waits for.</li><li><code>T1</code> (waiting on <code>R1</code>) and <code>T2</code> (waiting on <code>R3</code>) release <code>R2</code>; assignment edges <code>R2 → T1</code> and <code>R2 → T2</code> become request edges <code>T1 → R2</code> and <code>T2 → R2</code>.</li><li>Now <code>R2</code> is allocated to <code>T3</code> → <code>T3</code> finishes and releases <code>R3</code> and <code>R2</code>.</li><li><code>T2</code> acquires <code>R3</code> and <code>R2</code> → finishes and releases <code>R1</code> and <code>R2</code>.</li><li><code>T1</code> acquires <code>R1</code> and <code>R2</code> → finishes. Sequence: <b><code>T3 → T2 → T1</code></b>.</li></ol><p><b>Practicality:</b> Breaking No Preemption is practical mainly for <b>simple resource allocations</b>, where revoking and later re-allocating a resource is straightforward.</p>",
+    "exam_trap": "The key limitation of breaking No Preemption is its narrow scope: it is practical mainly for <b>simple resource allocations</b>."
+  },
+  {
+    "id": "m3_059",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::lecture",
+      "type::calculation",
+      "has-table"
+    ],
+    "question": "<p>Run the Multi-Instance <b>Deadlock Detection Algorithm</b> on the state below (<code>A=7, B=2, C=6</code>, <code>Available = (0, 0, 0)</code>):</p><table><thead><tr><th>Process</th><th>Allocation (A B C)</th><th>Request (A B C)</th></tr></thead><tbody><tr><td>P1</td><td>0 1 0</td><td>0 0 0</td></tr><tr><td>P2</td><td>2 0 0</td><td>2 0 2</td></tr><tr><td>P3</td><td>3 0 3</td><td>0 0 0</td></tr><tr><td>P4</td><td>2 1 1</td><td>1 0 0</td></tr><tr><td>P5</td><td>0 0 2</td><td>0 0 2</td></tr></tbody></table><p>(a) Is the system deadlocked?<br>(b) What happens if <b>P3</b> makes one additional request so <code>Request[P3] = (0, 0, 1)</code>?</p>",
+    "hint": "Start with <code>work = (0, 0, 0)</code> and all <code>finish[i] = false</code> (every process holds ≥1 resource). Which processes have <code>Request == (0, 0, 0)</code>?",
+    "short_answer": "(a) <b>No deadlock:</b> completion sequence <b>⟨P1, P3, P4, P2, P5⟩</b> (or ⟨P1, P3, P2, P4, P5⟩).<br>(b) <b>Deadlocked.</b> Only <code>P1</code> finishes (<code>work = (0,1,0)</code>); deadlocked set = <b><code>{P2, P3, P4, P5}</code></b>.",
+    "explanation": "<p><b>(a) Original state (<code>work = (0,0,0)</code>, all <code>finish = false</code>):</b></p><ol><li><b>P1:</b> <code>Req(0,0,0) ≤ (0,0,0)</code> → <code>work = (0, 1, 0)</code></li><li><b>P3:</b> <code>Req(0,0,0) ≤ (0,1,0)</code> → <code>work = (3, 1, 3)</code></li><li><b>P2:</b> <code>Req(2,0,2) ≤ (3,1,3)</code> → <code>work = (5, 1, 3)</code></li><li><b>P4:</b> <code>Req(1,0,0) ≤ (5,1,3)</code> → <code>work = (7, 2, 4)</code></li><li><b>P5:</b> <code>Req(0,0,2) ≤ (7,2,4)</code> → <code>work = (7, 2, 6)</code></li></ol><p>All <code>finish[i] = true</code> → <b>No deadlock</b>.</p><p><b>(b) With <code>Request[P3] = (0, 0, 1)</code>:</b></p><ol><li>Only <b>P1</b> satisfies <code>Req(0,0,0) ≤ (0,0,0)</code> → <code>work = (0, 1, 0)</code>, <code>finish = {T, F, F, F, F}</code>.</li><li>Remaining requests: <code>P2(2,0,2)</code>, <code>P3(0,0,1)</code>, <code>P4(1,0,0)</code>, <code>P5(0,0,2)</code> — none satisfy <code>Request ≤ (0, 1, 0)</code>.</li></ol><p><b>Deadlocked processes:</b> <b><code>{P2, P3, P4, P5}</code></b>.</p>",
+    "exam_trap": "Even when <code>Available = (0, 0, 0)</code>, the system is not necessarily deadlocked—any process with <code>Request == (0, 0, 0)</code> can still finish and donate its <code>Allocation</code> to <code>Work</code>."
+  },
+  {
+    "id": "m3_060",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Code Output",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::lecture",
+      "type::code-output",
+      "has-code"
+    ],
+    "question": "<p>In the unsynchronized Producer–Consumer circular buffer with initial <code>counter = 5</code>, show a 6-step machine-instruction interleaving of <code>counter++</code> (producer) and <code>counter--</code> (consumer) that produces a wrong final value.</p>",
+    "hint": "Expand <code>counter++</code> into <code>reg1 = counter; reg1 = reg1 + 1; counter = reg1;</code> and <code>counter--</code> into <code>reg2 = counter; reg2 = reg2 - 1; counter = reg2;</code>.",
+    "short_answer": "Producer loads <code>5</code> → computes <code>6</code>; Consumer loads <code>5</code> → computes <code>4</code>; Producer stores <code>6</code>; Consumer stores <b><code>4</code></b> (or <b><code>6</code></b> if the two stores swap) instead of the correct value <b><code>5</code></b>.",
+    "explanation": "<p>Neither <code>counter++</code> nor <code>counter--</code> is atomic—each compiles into three machine instructions (load, add/sub, store). Starting from <code>counter = 5</code>:</p><ol><li><code>S0</code> (Producer): <code>register1 = counter</code> (<code>5</code>)</li><li><code>S1</code> (Producer): <code>register1 = register1 + 1</code> (<code>6</code>)</li><li><code>S2</code> (Consumer): <code>register2 = counter</code> (<code>5</code>)</li><li><code>S3</code> (Consumer): <code>register2 = register2 − 1</code> (<code>4</code>)</li><li><code>S4</code> (Producer): <code>counter = register1</code> (<code>counter = 6</code>)</li><li><code>S5</code> (Consumer): <code>counter = register2</code> (<code>counter = 4</code>)</li></ol><p>Final result is <b><code>4</code></b> (or <b><code>6</code></b> if <code>S4</code> and <code>S5</code> execute in reverse order) instead of <b><code>5</code></b>, because the second store overwrites the first update.</p>",
+    "exam_trap": "A single C statement like <code>counter++</code> is not atomic at the hardware level unless implemented with an atomic fetch-and-add instruction or protected by a lock."
+  },
+  {
+    "id": "m3_077",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Code Output",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::lecture",
+      "type::code-output",
+      "has-code"
+    ],
+    "question": "<p>Two Pthreads run <code>thread_func</code> concurrently (<code>counter</code> starts at <code>0</code>). Give two distinct valid outputs and explain why the job numbers can mismatch between start and finish:</p><pre><code>int counter = 0;\nvoid* thread_func(void *arg) {\n    counter++;\n    printf(\"Job %d started.\\n\", counter);\n    sleep(2);\n    printf(\"Job %d finished.\\n\", counter);\n    return NULL;\n}</code></pre>",
+    "hint": "What value does the shared global <code>counter</code> hold after both threads have woken up from <code>sleep(2)</code>?",
+    "short_answer": "<b>Sequential:</b> <code>Job 1 started / Job 1 finished / Job 2 started / Job 2 finished</code>.<br><b>Interleaved:</b> <code>Job 1 started / Job 2 started / Job 2 finished / Job 2 finished</code> (both threads read shared <code>counter == 2</code> after waking from <code>sleep(2)</code>).",
+    "explanation": "<p>Two separate concurrency issues appear in this code:</p><ol><li><b>Interleaved shared read across <code>sleep(2)</code>:</b> Thread 1 increments <code>counter</code> to <code>1</code>, prints <code>Job 1 started.</code>, and sleeps for 2 seconds. While Thread 1 sleeps, Thread 2 runs, increments <code>counter</code> to <code>2</code>, prints <code>Job 2 started.</code>, and sleeps. When both wake up, both read the shared <code>counter == 2</code> and print <code>Job 2 finished.</code></li><li><b>Data race on <code>counter++</code>:</b> If both threads execute <code>counter++</code> simultaneously without a lock, lost updates can even cause both threads to observe <code>1</code>, or both can increment before either prints (printing <code>Job 2 started.</code> twice).</li></ol><p><b>Fix:</b> Protect the increment with a mutex and copy <code>counter</code> into a thread-private local variable (<code>int my_id = counter;</code>) before unlocking and calling <code>sleep(2)</code>.</p>",
+    "exam_trap": "Because shared <code>counter</code> is read again after <code>sleep(2)</code>, making <code>counter++</code> atomic alone still allows <code>Job 2 finished.</code> to print twice—each thread must also snapshot its own ID into a private local variable."
+  },
+  {
+    "id": "m3_061",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Short Answer",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::lecture",
+      "type::short-answer"
+    ],
+    "question": "<p>Why are <b>preemptive kernels</b> (and SMP multicore systems) prone to kernel-mode race conditions? Give the classic <code>fork()</code> PID-allocation example.</p>",
+    "hint": "Think about what shared kernel variable <code>fork()</code> reads and updates when two processes call <code>fork()</code> concurrently.",
+    "short_answer": "Preemptive kernels allow a kernel-mode process to be preempted mid-update (and SMP runs two kernel threads simultaneously on separate cores). When P0 and P1 both call <code>fork()</code> concurrently, both can read <code>next_available_pid = 2615</code> before it is incremented, assigning <b>two child processes the exact same PID (2615)</b>.",
+    "explanation": "<p><b>Kernel Race Mechanics:</b></p><ul><li>A <b>nonpreemptive kernel</b> is essentially free from race conditions on a uniprocessor because only one process is active in the kernel at a time.</li><li>A <b>preemptive kernel</b> can preempt a process while executing inside kernel mode—and on <b>SMP multicore</b> hardware, two processes execute kernel code simultaneously on different cores.</li><li><b>PID-Allocation Race:</b> Both <code>P0</code> and <code>P1</code> invoke <code>pid_t child = fork();</code>. Without synchronization around the kernel's global <code>next_available_pid</code>, both read <code>2615</code> before either increments it, assigning duplicate PID <code>2615</code> to two distinct child processes.</li></ul>",
+    "exam_trap": "Do not assume race conditions occur only in user-space Pthreads—kernel data structures (open-file tables, memory lists, ready queues, <code>next_available_pid</code>) also require kernel locks."
+  },
+  {
+    "id": "m3_062",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Code Output",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::lecture",
+      "type::code-output",
+      "has-code"
+    ],
+    "question": "<p>Write the atomic semantics and spinlock acquisition/release code for:<br>1. <code>test_and_set(bool *v)</code><br>2. <code>compare_and_swap(int *v, int expected, int v_new)</code><br>Which one is considered the <b>most general primitive for lock-free data structures</b>?</p>",
+    "hint": "Both functions execute indivisibly and return the <i>old</i> value stored at <code>*v</code>.",
+    "short_answer": "<b>1. <code>test_and_set</code>:</b> returns old <code>*v</code> and unconditionally sets <code>*v = true</code>; spinlock: <code>while (test_and_set(&amp;lock)) ; /* CS */ lock = false;</code><br><b>2. <code>CAS</code>:</b> sets <code>*v = v_new</code> only if <code>*v == expected</code>, returns old value; spinlock: <code>while (compare_and_swap(&amp;lock, 0, 1) != 0) ; /* CS */ lock = 0;</code><br><b>Most general lock-free primitive:</b> <b>Compare-and-Swap (CAS)</b>.",
+    "explanation": "<p><b>1. Atomic <code>test_and_set</code>:</b></p><pre><code>bool test_and_set(bool *v) {\n    bool v_old = *v;\n    *v = true;\n    return v_old;\n}\n// Spinlock (lock initialized to false):\nwhile (test_and_set(&amp;lock)) ;  // spins while old value was true\n/* critical section */\nlock = false;</code></pre><p><b>2. Atomic <code>compare_and_swap</code> / CAS:</b></p><pre><code>int compare_and_swap(int *v, int expected, int v_new) {\n    int v_now = *v;\n    if (v_now == expected)\n        *v = v_new;\n    return v_now;\n}\n// Spinlock (lock initialized to 0):\nwhile (compare_and_swap(&amp;lock, 0, 1) != 0) ; // spins until old == 0\n/* critical section */\nlock = 0;</code></pre>",
+    "exam_trap": "Note the key difference: <code>test_and_set</code> unconditionally writes <code>true</code> on every call, whereas CAS updates <code>*v</code> only when <code>*v == expected</code> and generalizes to arbitrary lock-free data structures."
+  },
+  {
+    "id": "m3_063",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Code Output",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::lecture",
+      "type::code-output",
+      "priority::must-know",
+      "has-code"
+    ],
+    "question": "<p>Examine the <b><code>flag + data</code></b> producer–consumer snippet below (initially <code>data = 0; ready = 0;</code>):</p><pre><code>// Writer (Core 0)            // Reader (Core 1)\ndata = 42;                    while (!ready) ;\nready = 1;                    x = data;</code></pre><p>Why can <code>x</code> end up equal to <b><code>0</code></b> (stale data) on a weakly ordered CPU, and how do <b>release/acquire barriers</b> fix it?</p>",
+    "hint": "Can <code>ready = 1</code> become visible to Core 1 before <code>data = 42</code>, or can Core 1 speculatively load <code>data</code> before <code>ready</code>?",
+    "short_answer": "Without barriers, the writer's stores may reorder (<code>ready = 1</code> visible before <code>data = 42</code>) or the reader may speculatively load <code>data</code> before observing <code>ready == 1</code>, yielding <code>x == 0</code>.<br><b>Fix:</b> Place a <b>release barrier</b> between <code>data = 42</code> and <code>ready = 1</code> on the writer, paired with an <b>acquire barrier</b> between <code>while (!ready)</code> and <code>x = data</code> on the reader.",
+    "explanation": "<p><b>Fixed Release/Acquire Pairing:</b></p><pre><code>// Writer (Release)           // Reader (Acquire)\ndata = 42;                    while (!ready) ;\nbarrier(); // data → flag     barrier(); // flag → data\nready = 1;                    x = data;  // guaranteed 42</code></pre><ul><li><b>Writer release barrier:</b> Ensures all prior writes (<code>data = 42</code>) are globally visible <i>before</i> publishing <code>ready = 1</code>.</li><li><b>Reader acquire barrier:</b> Ensures the load of <code>ready == 1</code> completes <i>before</i> any subsequent read (<code>x = data</code>) executes.</li></ul>",
+    "exam_trap": "A barrier on only one side is insufficient on weakly ordered architectures (such as ARM): you must pair <b>release on the writer</b> with <b>acquire on the reader</b>."
+  },
+  {
+    "id": "m3_064",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Reasoning",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::lecture",
+      "type::reasoning"
+    ],
+    "question": "<p>Once a deadlock is detected, what are the <b>two Deadlock Recovery methods</b>? For each method, list its options/selection criteria and the <b>three key issues</b> specific to resource preemption.</p>",
+    "hint": "Think: (1) Process Termination (2 options + victim criteria), (2) Resource Preemption (3 classic issues).",
+    "short_answer": "<b>1. Process Termination:</b> Abort <i>all</i> deadlocked processes, or abort <i>one at a time</i> until the cycle is broken (pick victim by lowest priority, most unavailable resources held, longest remaining time, etc.).<br><b>2. Resource Preemption:</b> Revoke resources from a victim. <b>3 key issues:</b> (1) <b>Selecting a victim</b>, (2) <b>Rollback cost</b> (restore safe state/restart), (3) <b>Starvation</b> (prevent preempting the same victim repeatedly).",
+    "explanation": "<p><b>Method 1 — Process Termination:</b></p><ul><li><b>Option 1:</b> Abort <b>all</b> deadlocked processes (fast, breaks deadlock immediately, but high wasted computation).</li><li><b>Option 2:</b> Abort <b>one process at a time</b> and re-run detection until the deadlock cycle disappears (lower wasted work, higher detection overhead).</li><li><b>Victim criteria:</b> Lowest priority; holds the most unavailable resources; longest remaining time to finish; least progress computed so far.</li></ul><p><b>Method 2 — Resource Preemption:</b></p><ol><li><b>Selecting a victim:</b> Minimize cost (resources held, execution time consumed).</li><li><b>Rollback:</b> A preempted process cannot continue normally; it must be rolled back to a safe checkpoint or totally restarted.</li><li><b>Starvation:</b> If cost factors never change, the same process may be picked as victim repeatedly—include <i>number of rollbacks</i> in the cost factor to ensure bounded preemption.</li></ol>",
+    "exam_trap": "Recovery never guarantees that no work is lost: both process termination and rollback discard computation."
+  },
+  {
+    "id": "m3_065",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Reasoning",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::formula-sheet",
+      "type::reasoning",
+      "priority::must-know",
+      "has-code"
+    ],
+    "question": "<p>In the bounded circular-buffer <b>Producer–Consumer</b> model using <code>buffer[BUFFER_SIZE]</code>, <code>counter</code>, <code>in</code>, and <code>out</code>:</p><ol><li>Which variables are <b>shared</b> vs. <b>private</b> (in the single-producer, single-consumer design)?</li><li>How do <code>in</code> and <code>out</code> advance around the circular buffer, and why do <code>counter++</code> and <code>counter--</code> create a race condition?</li></ol>",
+    "hint": "Track which variables both threads read/write (<code>buffer[]</code>, <code>counter</code>, <code>BUFFER_SIZE</code>) vs. which variables each thread owns exclusively (<code>in</code>/<code>next_produced</code> vs. <code>out</code>/<code>next_consumed</code>), and think about how <code>counter++</code> / <code>counter--</code> execute at the machine level.",
+    "short_answer": "<b>1. Shared:</b> <code>buffer[]</code>, <code>counter</code>, <code>BUFFER_SIZE</code>. <b>Private:</b> Producer's <code>in</code>, <code>next_produced</code>; Consumer's <code>out</code>, <code>next_consumed</code>.<br><b>2. Wrap-around &amp; race:</b> <code>in = (in + 1) % BUFFER_SIZE</code> and <code>out = (out + 1) % BUFFER_SIZE</code>. Concurrent <code>counter++</code> and <code>counter--</code> create a race condition because each compiles into three non-atomic steps (load → add/subtract → store) whose interleaving can overwrite one update.",
+    "explanation": "<p><b>1. Shared vs. Private Variables (single producer, single consumer):</b></p><ul><li><b>Shared (global):</b> <code>buffer[BUFFER_SIZE]</code>, <code>counter</code> (initially <code>0</code>), and constant <code>BUFFER_SIZE</code>.</li><li><b>Private:</b> Producer's write index <code>in</code> and item <code>next_produced</code>; Consumer's read index <code>out</code> and item <code>next_consumed</code>.</li></ul><p><b>2. Circular Index Wrap-Around &amp; Race on <code>counter</code>:</b></p><pre><code>// Producer                            // Consumer\nwhile (counter == BUFFER_SIZE) ;       while (counter == 0) ;\nbuffer[in] = next_produced;            next_consumed = buffer[out];\nin = (in + 1) % BUFFER_SIZE;           out = (out + 1) % BUFFER_SIZE;\ncounter++;                             counter--;</code></pre><p>Both indices wrap modulo capacity via <code>in = (in + 1) % BUFFER_SIZE</code> and <code>out = (out + 1) % BUFFER_SIZE</code>. Although <code>in</code> and <code>out</code> are private to their respective threads, <code>counter</code> is updated concurrently by both: each of <code>counter++</code> and <code>counter--</code> compiles into three non-atomic steps (load → add/subtract → store), so interleaving them lets the later store overwrite the earlier update and corrupt <code>counter</code>.</p>",
+    "exam_trap": "In the single-producer, single-consumer design, <code>in</code> and <code>out</code> are thread-private (each accessed by only one thread), whereas <code>buffer[]</code> and <code>counter</code> are shared—so the race condition occurs specifically on concurrent unsynchronized <code>counter++</code> and <code>counter--</code>."
+  },
+  {
+    "id": "m3_066",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "has-table"
+    ],
+    "question": "<p>What are the <b>three necessary conditions for a Data Race</b>, and how do you break each one?</p>",
+    "hint": "Breaking any one of the three conditions eliminates the data race.",
+    "short_answer": "1. <b>&gt;1 threads access the same memory location concurrently</b> → break via <b>Privatization</b>.<br>2. <b>At least one access is a write</b> → break via <b>Immutability</b> (read-only).<br>3. <b>Accesses are unordered</b> → break via <b>Synchronization / imposing order</b>.",
+    "explanation": "<p><b>Data Race Necessary Conditions &amp; Breakers:</b></p><table><thead><tr><th>#</th><th>Necessary Condition</th><th>How to Break It</th></tr></thead><tbody><tr><td>1</td><td>&gt;1 threads access the same memory location concurrently</td><td><b>Privatization:</b> give each thread its own private copy</td></tr><tr><td>2</td><td>At least one access is a <b>write</b></td><td><b>Immutability:</b> make the shared data read-only</td></tr><tr><td>3</td><td>The accesses are <b>unordered</b></td><td><b>Synchronization:</b> impose order (mutex, atomic, barrier, join)</td></tr></tbody></table>",
+    "exam_trap": "Do not confuse the <b>three data-race conditions</b> (concurrent shared location, ≥1 write, unordered) with the <b>three critical-section requirements</b> (mutual exclusion, progress, bounded waiting)."
+  },
+  {
+    "id": "m3_067",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know"
+    ],
+    "question": "<p>State the <b>three requirements</b> for a correct Critical-Section (CS) solution with their exact definitions (including the two parts of Progress).</p>",
+    "hint": "Think: exclusivity, forward movement of entry selection, and fairness bound.",
+    "short_answer": "1. <b>Mutual Exclusion:</b> At most one process in its CS at a time.<br>2. <b>Progress:</b> If no process is in its CS, only processes <i>not in their remainder sections</i> decide who enters next, and selection cannot be postponed indefinitely.<br>3. <b>Bounded Waiting:</b> A bound exists on how many times other processes may enter their CSs after a process has requested entry.",
+    "explanation": "<ol><li><b>Mutual Exclusion:</b> If process P<sub>i</sub> is executing in its CS, then no other processes can be executing in their CSs.</li><li><b>Progress:</b> If no process is executing in its CS and some processes wish to enter their CSs, then: (a) only processes <b>not executing in their remainder sections</b> can participate in deciding which enters next, and (b) this selection cannot be postponed indefinitely.</li><li><b>Bounded Waiting:</b> There exists a bound on the number of times other processes are allowed to enter their CSs after a process has made a request to enter its CS and before that request is granted.</li></ol>",
+    "exam_trap": "Note that \"deadlock-free\" and \"constant-time entry\" are not among the three named critical-section requirements."
+  },
+  {
+    "id": "m3_078",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "has-code"
+    ],
+    "question": "<p>State the code and <b>three assumptions</b> of <b>Peterson's Algorithm</b>, and prove how shared variables <code>flags[2]</code> and <code>turn</code> guarantee <b>Mutual Exclusion</b>, <b>Progress</b>, and <b>Bounded Waiting</b> under sequential consistency.</p>",
+    "hint": "Consider what both <code>flags[0]</code>, <code>flags[1]</code>, and <code>turn</code> would have to equal if both P<sub>0</sub> and P<sub>1</sub> entered the critical section simultaneously.",
+    "short_answer": "<b>Assumptions:</b> 2 processes (P<sub>0</sub>, P<sub>1</sub>), single core / sequential consistency, finite CS runtime.<br><b>Entry/Exit:</b> <code>flags[me] = true; turn = other; while (flags[other] &amp;&amp; turn == other); /* CS */ flags[me] = false;</code><br><b>Mutual Exclusion:</b> Both in CS requires <code>flags[0] == flags[1] == true</code> and both <code>turn == 0</code> and <code>turn == 1</code> simultaneously—impossible.<br><b>Progress:</b> A process in remainder has <code>flags == false</code>; if both contend, <code>turn</code> picks one immediately and its finite CS clears its flag.<br><b>Bounded Waiting:</b> After P<sub>i</sub> sets <code>flags[i] = true; turn = other;</code>, P<sub>other</sub> enters at most <b>once</b> before setting <code>flags[other] = false</code> (or setting <code>turn = i</code> if it retries).",
+    "explanation": "<p><b>Assumptions:</b> (1) Exactly <b>2 processes</b> (P<sub>0</sub>, P<sub>1</sub>), (2) <b>1 core / sequentially consistent memory view</b>, and (3) <b>finite critical-section runtime</b>.</p><pre><code>// Shared: int turn; boolean flags[2] = {false, false};\n// Private: me = mypid, other = 1 - mypid\nwhile (true) {\n    flags[me] = true;                  // express intent to enter\n    turn = other;                      // politely yield turn\n    while (flags[other] &amp;&amp; turn == other) ;\n    /* critical section */\n    flags[me] = false;\n    /* remainder section */\n}</code></pre><p><b>Formal Proof of the 3 Critical-Section Requirements:</b></p><ol><li><b>Mutual Exclusion:</b> P<sub>0</sub> enters its CS only when <code>flags[1] == false || turn == 0</code> (with <code>flags[0] == true</code>), and P<sub>1</sub> enters only when <code>flags[0] == false || turn == 1</code> (with <code>flags[1] == true</code>). If both executed in CS simultaneously, both flags would be <code>true</code>, forcing <code>turn == 0</code> and <code>turn == 1</code> at the same time—a contradiction (whichever process wrote <code>turn = other</code> last overwrote <code>turn</code> and blocked itself).</li><li><b>Progress:</b> A process in its remainder section has <code>flags[other] == false</code>, so it cannot prevent the requesting process from entering. If both request simultaneously, <code>turn</code> takes a single value (<code>0</code> or <code>1</code>), so one process enters immediately, executes its finite CS, and clears <code>flags[me] = false</code>—selection is never postponed indefinitely.</li><li><b>Bounded Waiting:</b> Once P<sub>i</sub> sets <code>flags[i] = true</code> and <code>turn = other</code>, P<sub>other</sub> can enter its CS at most <b>once</b>: upon exiting CS, P<sub>other</sub> sets <code>flags[other] = false</code> (letting P<sub>i</sub> pass). Even if P<sub>other</sub> immediately loops back to re-enter, it executes <code>turn = i</code>, which breaks P<sub>i</sub>'s spin condition and grants P<sub>i</sub> entry before P<sub>other</sub> can enter a second time.</li></ol>",
+    "exam_trap": "This proof holds strictly under sequential consistency: on modern multicore hardware, compiler or CPU reordering of <code>turn = other</code> ahead of <code>flags[me] = true</code> breaks the mutual-exclusion proof unless memory barriers are added."
+  },
+  {
+    "id": "m3_068",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::lecture",
+      "type::formula-concept",
+      "has-table"
+    ],
+    "question": "<p>Summarize the <b>5-layer Synchronization Abstraction Stack</b> (Approach, Level, Guarantee, Weakness).</p>",
+    "hint": "Climb bottom-to-top / software-to-OS: Peterson's → Memory barriers → Atomics → Spinlock → Mutex/Semaphore.",
+    "short_answer": "Peterson's (software; fails on reordering) → Memory barriers (compiler+HW; ordering) → Atomics (HW; indivisible RMW) → Spinlock (built on atomics; busy-waiting) → Mutex/Semaphore (OS service; context-switch cost).",
+    "explanation": "<table><thead><tr><th>Approach</th><th>Level</th><th>Guarantee</th><th>Main Weakness</th></tr></thead><tbody><tr><td>Peterson's</td><td>Software</td><td>Mutual exclusion, progress, bounded wait</td><td>Fails on memory reordering</td></tr><tr><td>Memory barriers</td><td>Compiler + hardware</td><td>Memory access ordering</td><td>Low-level; ordering only</td></tr><tr><td>Atomics</td><td>Hardware</td><td>Indivisible RMW instruction sequence</td><td>Needs memory model / loop</td></tr><tr><td>Spinlock</td><td>Built on atomics</td><td>Mutual exclusion</td><td>Busy-waiting (wastes CPU)</td></tr><tr><td>Mutex / Semaphore</td><td>OS service</td><td>Mutual exclusion (+ sync/counting)</td><td>Context-switch cost (≥2)</td></tr></tbody></table>",
+    "exam_trap": "Remember the trade-off boundary: <b>Spinlocks</b> waste CPU via busy-waiting (good for very short CS on multicore); <b>OS Mutexes/Semaphores</b> sleep to free the CPU (cost ≥2 context switches, better for longer waits or single-core)."
+  },
+  {
+    "id": "m3_069",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "has-table"
+    ],
+    "question": "<p>Compare <b>Mutex</b>, <b>Binary Semaphore</b>, <b>Counting Semaphore</b>, and <b>Condition Variable</b> across: Value, Ownership, Typical Use, Overhead, and Pthread/POSIX API.</p>",
+    "hint": "Focus on who owns the lock, what value range each tracks, and when to pick each primitive.",
+    "short_answer": "<b>Mutex:</b> locked/unlocked, has owner, protect CS.<br><b>Binary Sem:</b> 0 or 1, no owner, cross-thread signaling/CS.<br><b>Counting Sem:</b> 0..N, no owner, manage N identical resources.<br><b>CondVar:</b> sleep until predicate holds (paired with mutex + <code>while</code> loop).",
+    "explanation": "<table><thead><tr><th>Primitive</th><th>Value</th><th>Owner?</th><th>Typical Use</th><th>Overhead / API</th></tr></thead><tbody><tr><td><b>Mutex</b></td><td>locked / unlocked</td><td><b>Yes</b> (locker unlocks)</td><td>Protect critical section</td><td>Spin or sleep (≥2 CSW); <code>pthread_mutex_lock/unlock</code></td></tr><tr><td><b>Binary Sem</b></td><td>0 or 1</td><td><b>No</b> (any thread posts)</td><td>Signaling / event ordering (init 0) or CS (init 1)</td><td>Atomic + context switch; <code>sem_wait/post</code></td></tr><tr><td><b>Counting Sem</b></td><td>0…N</td><td><b>No</b></td><td>Manage N identical resource instances</td><td>Atomic + context switch; <code>sem_init(..., N)</code></td></tr><tr><td><b>CondVar</b></td><td>Predicate (external state)</td><td>Paired w/ mutex</td><td>Sleep until a shared predicate holds</td><td>Context switch; <code>pthread_cond_wait/signal/broadcast</code></td></tr></tbody></table>",
+    "exam_trap": "The defining semantic difference between a <b>mutex</b> and a <b>binary semaphore</b> is <b>ownership</b>."
+  },
+  {
+    "id": "m3_070",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::lecture",
+      "type::formula-concept",
+      "has-code"
+    ],
+    "question": "<p>Write the <b>non-busy-waiting (queue-based) semaphore</b> <code>wait()</code> and <code>signal()</code> implementations and state the key invariant relating <code>S-&gt;value</code> to <code>S-&gt;list</code>.</p>",
+    "hint": "Compare the sign checks carefully: <code>wait()</code> checks <code>&lt; 0</code>, while <code>signal()</code> checks <code>&lt;= 0</code>.",
+    "short_answer": "<code>wait</code>: <code>S-&gt;value--; if (S-&gt;value &lt; 0) { enqueue; block(); }</code><br><code>signal</code>: <code>S-&gt;value++; if (S-&gt;value &lt;= 0) { dequeue P; wakeup(P); }</code><br><b>Invariant:</b> When <code>S-&gt;value &lt; 0</code>, <code>|S-&gt;value|</code> equals the exact number of blocked processes waiting in <code>S-&gt;list</code>.",
+    "explanation": "<pre><code>typedef struct {\n    int value;\n    struct process *list;\n} semaphore;\n\nvoid wait(semaphore *S) {\n    S-&gt;value--;\n    if (S-&gt;value &lt; 0) {\n        /* add this process to S-&gt;list */\n        block(); // running -&gt; waiting queue\n    }\n}\n\nvoid signal(semaphore *S) {\n    S-&gt;value++;\n    if (S-&gt;value &lt;= 0) {\n        /* remove a process P from S-&gt;list */\n        wakeup(P); // waiting -&gt; ready queue\n    }\n}</code></pre><p><b>Why <code>&lt;= 0</code> in <code>signal()</code>?</b> If 1 process is waiting, <code>S-&gt;value == −1</code>. Incrementing brings <code>S-&gt;value</code> to <code>0</code>—and that waiting process must still be woken up.</p>",
+    "exam_trap": "Keep the inequalities distinct: <code>wait()</code> uses strict <b><code>&lt; 0</code></b> (0 means the last resource was just taken, no block yet), whereas <code>signal()</code> uses <b><code>&lt;= 0</code></b> (reaching 0 means 1 waiter still needs wakeup)."
+  },
+  {
+    "id": "m3_071",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "has-table"
+    ],
+    "question": "<p>List all <b>four necessary conditions for deadlock</b>, how <b>Deadlock Prevention</b> breaks each condition, its practicality/trade-offs, and the proof by contradiction for total resource ordering.</p>",
+    "hint": "Remember: Mutual Exclusion, Hold-and-Wait, No Preemption, Circular Wait.",
+    "short_answer": "1. <b>Mutual Exclusion</b> → sharable resources (generally not practical).<br>2. <b>Hold &amp; Wait</b> → request all at once or hold none (low utilization, starvation).<br>3. <b>No Preemption</b> → release held resources when waiting (practical mainly for simple resource allocations).<br>4. <b>Circular Wait</b> → total order <code>f(R<sub>i</sub>)</code> (most practical; cycle implies <code>N &lt; 1</code> contradiction).",
+    "explanation": "<table><thead><tr><th>Condition</th><th>How Prevention Breaks It</th><th>Practicality / Drawbacks</th></tr></thead><tbody><tr><td><b>Mutual Exclusion</b></td><td>Make resources sharable</td><td><b>Generally not practical</b> — many resources are inherently non-sharable</td></tr><tr><td><b>Hold and Wait</b></td><td>Acquire all resources upfront, or hold none when requesting</td><td><b>Low resource utilization</b> &amp; <b>starvation</b></td></tr><tr><td><b>No Preemption</b></td><td>Preempt/release held resources if a new request blocks</td><td>Practical mainly for <b>simple resource allocations</b></td></tr><tr><td><b>Circular Wait</b></td><td>Impose total ordering <code>f(R<sub>i</sub>)</code>; request in strictly increasing order</td><td><b>Most practical / easiest to implement</b></td></tr></tbody></table><p><b>Proof by Contradiction:</b> Suppose a cycle <code>P<sub>1</sub>→R<sub>1</sub>→P<sub>2</sub>→R<sub>2</sub>→…→P<sub>N</sub>→R<sub>N</sub>→P<sub>1</sub></code> exists with <code>f(R<sub>k</sub>) = k</code>. Since P<sub>1</sub> holds R<sub>N</sub> and requests R<sub>1</sub>, strict ordering requires <code>f(R<sub>N</sub>) &lt; f(R<sub>1</sub>)</code>, i.e., <code>N &lt; 1</code> — a contradiction.</p>",
+    "exam_trap": "Among the four deadlock-prevention strategies, the most practical in real systems is <b>breaking Circular Wait via total resource ordering</b>."
+  },
+  {
+    "id": "m3_072",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "has-svg"
+    ],
+    "question": "<p>Explain the exact set relationship between <b>Safe</b>, <b>Unsafe</b>, and <b>Deadlocked</b> states, and write the exact mathematical condition for a sequence ⟨P<sub>1</sub>, P<sub>2</sub>, …, P<sub>N</sub>⟩ to be <b>safe</b>.</p>",
+    "hint": "Is every unsafe state deadlocked? Is every deadlocked state unsafe? Check which side of <code>≤</code> the sum of allocated resources belongs on.",
+    "short_answer": "<b>Set logic:</b> <code>Deadlocked ⊂ Unsafe</code>, disjoint from <code>Safe</code> (Safe ⇒ no deadlock; Unsafe ⇒ deadlock possible, not certain).<br><b>Safe-sequence condition:</b> For each i, <code>Need(P<sub>i</sub>) ≤ Available + Σ<sub>j=1..i−1</sub> Allocation(P<sub>j</sub>)</code>.",
+    "explanation": "<svg viewBox=\"0 0 380 152\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:380px;width:100%;height:auto;display:block;margin:10px auto;\"><rect x=\"2\" y=\"2\" width=\"376\" height=\"148\" rx=\"6\" fill=\"#FAFAFA\" stroke=\"#D4D4D8\" stroke-width=\"1\"/><ellipse cx=\"100\" cy=\"76\" rx=\"82\" ry=\"54\" fill=\"#FFFFFF\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111111\">Safe States</text><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"10.5\" fill=\"#52525B\">Safe sequence exists</text><text x=\"100\" y=\"96\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"10.5\" font-weight=\"600\" fill=\"#18181B\">Deadlock impossible</text><ellipse cx=\"278\" cy=\"76\" rx=\"86\" ry=\"58\" fill=\"#F4F4F5\" stroke=\"#52525B\" stroke-width=\"1.4\"/><text x=\"278\" y=\"40\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111111\">Unsafe States</text><text x=\"278\" y=\"55\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"10.5\" fill=\"#52525B\">Deadlock possible</text><ellipse cx=\"278\" cy=\"96\" rx=\"60\" ry=\"27\" fill=\"#E4E4E7\" stroke=\"#18181B\" stroke-width=\"1.4\"/><text x=\"278\" y=\"93\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#111111\">Deadlocked</text><text x=\"278\" y=\"108\" text-anchor=\"middle\" font-family=\"ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"10\" fill=\"#18181B\">Deadlocked ⊂ Unsafe</text></svg><p><b>Mathematical Safe-Sequence Condition:</b><br>A sequence ⟨P<sub>1</sub>, P<sub>2</sub>, …, P<sub>N</sub>⟩ is <b>safe</b> iff for every i = 1, …, N:</p><div style=\"text-align:center;margin:6px 0;font-weight:600;\"><code>Need(P<sub>i</sub>) ≤ Available + Σ<sub>j=1</sub><sup>i−1</sup> Allocation(P<sub>j</sub>)</code></div><p>Intuition: Each process P<sub>i</sub> can satisfy its maximum remaining needs using currently free resources <i>plus</i> all resources freed when preceding processes P<sub>1</sub>…P<sub>i−1</sub> finish.</p>",
+    "exam_trap": "Always place <code>Σ Allocation(P<sub>j</sub>)</code> on the <b>right</b> side added to <code>Available</code>—never on the left side added to <code>Need</code>."
+  },
+  {
+    "id": "m3_073",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know"
+    ],
+    "question": "<p>State the exact steps of <b>Banker's Safety Algorithm</b> and <b>Banker's Resource-Request Algorithm</b>, including all required data structures and what happens when each check fails.</p>",
+    "hint": "Recall <code>Need = Max − Allocation</code>, the 4 Safety steps, and the 3 Resource-Request steps (error vs. wait vs. trial + rollback).",
+    "short_answer": "<b>Data:</b> <code>Available[M]</code>, <code>Max[N][M]</code>, <code>Allocation[N][M]</code>, <code>Need = Max − Allocation</code>.<br><b>Safety:</b> Init <code>Work = Available</code>, all <code>Finish[i] = false</code> → repeatedly pick <code>Finish[j] == false</code> with <code>Need[j] ≤ Work</code>, set <code>Work += Allocation[j]</code> and <code>Finish[j] = true</code> → safe iff all <code>Finish == true</code>.<br><b>Request (for P<sub>i</sub>):</b> (1) <code>Req ≤ Need[i]</code> else <b>error</b>; (2) <code>Req ≤ Available</code> else <b>wait</b>; (3) trial update (<code>Avail−=Req</code>, <code>Alloc[i]+=Req</code>, <code>Need[i]−=Req</code>) + run Safety → commit if safe, else <b>roll back</b> and wait.",
+    "explanation": "<p><b>Data Structures</b> (<code>N</code> processes, <code>M</code> multi-instance resource types, a priori <code>Max</code> required):</p><ul><li><code>Available[M]</code>, <code>Max[N][M]</code>, <code>Allocation[N][M]</code>, and <code>Need[i][k] = Max[i][k] − Allocation[i][k]</code>.</li></ul><p><b>Banker's Safety Algorithm</b> (checks if the current state is safe):</p><ol><li>Initialize <code>Work = Available</code> and <code>Finish[i] = false</code> for all <code>i</code>.</li><li>Find an index <code>j</code> such that <code>Finish[j] == false</code> and <code>Need[j][k] ≤ Work[k]</code> for all <code>k</code>. If none exists, go to Step 4.</li><li>Update <code>Work = Work + Allocation[j]</code>, set <code>Finish[j] = true</code>, and repeat Step 2.</li><li>The state is <b>safe</b> if and only if <code>Finish[i] == true</code> for all <code>i</code>.</li></ol><p><b>Banker's Resource-Request Algorithm</b> (when <code>P<sub>i</sub></code> requests vector <code>Request[i]</code>):</p><ol><li>If <code>Request[i] ≤ Need[i]</code>, go to Step 2; otherwise raise an <b>error</b> (exceeded declared maximum claim).</li><li>If <code>Request[i] ≤ Available</code>, go to Step 3; otherwise <code>P<sub>i</sub></code> must <b>wait</b> (insufficient free resources).</li><li><b>Trial allocation:</b> <code>Available' = Available − Request[i]</code>, <code>Allocation'[i] = Allocation[i] + Request[i]</code>, <code>Need'[i] = Need[i] − Request[i]</code>. Run the Safety Algorithm on the trial state: if safe, <b>commit</b>; if unsafe, <b>roll back</b> the trial state and make <code>P<sub>i</sub></code> wait.</li></ol>",
+    "exam_trap": "Distinguish Step 1 from Step 2 of Resource-Request: <code>Request &gt; Need</code> is a protocol <b>error</b>, whereas <code>Request &gt; Available</code> simply makes the process <b>wait</b>. Also remember to update all three trial vectors (<code>Available'</code>, <code>Allocation'</code>, <code>Need'</code>)."
+  },
+  {
+    "id": "m3_076",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know"
+    ],
+    "question": "<p>State the steps of the <b>Multi-Instance Deadlock Detection Algorithm</b>, explain the <b><code>Allocation[i] == 0</code> initialization rule</b>, and contrast its inputs and output with Banker's Algorithm.</p>",
+    "hint": "Does Detection require a priori <code>Max</code>? Which processes start with <code>finish[i] = true</code>, and what does <code>finish[i] == false</code> mean at termination?",
+    "short_answer": "<b>Inputs:</b> <code>Available</code>, <code>Allocation</code>, and current <code>Request</code> (no <code>Max</code> needed).<br><b>Init:</b> <code>Work = Available</code>; <code>Finish[i] = true</code> if <code>Allocation[i] == 0</code>, else <code>false</code>.<br><b>Loop:</b> Pick <code>Finish[j] == false</code> with <code>Request[j] ≤ Work</code> → <code>Work += Allocation[j]</code>, <code>Finish[j] = true</code>.<br><b>Output:</b> Every process still having <code>Finish[i] == false</code> is <b>deadlocked</b>.",
+    "explanation": "<p><b>Multi-Instance Deadlock Detection Algorithm:</b></p><ol><li><b>Initialize:</b> Set <code>Work = Available</code>. For each process <code>i</code>, set <code>Finish[i] = true</code> if <code>Allocation[i] == 0</code> (zero vector), and <code>Finish[i] = false</code> otherwise.</li><li><b>Find runnable process:</b> Find <code>j</code> such that <code>Finish[j] == false</code> and <code>Request[j] ≤ Work</code>. If no such <code>j</code> exists, go to Step 4.</li><li><b>Optimistic completion:</b> Assume <code>P<sub>j</sub></code> will finish without making further requests, releasing its resources: set <code>Work = Work + Allocation[j]</code> and <code>Finish[j] = true</code>; return to Step 2.</li><li><b>Identify deadlock:</b> If <code>Finish[i] == false</code> for any <code>i</code>, the system is deadlocked, and the exact deadlocked set is <code>{P<sub>i</sub> | Finish[i] == false}</code>.</li></ol><p><b>Why <code>Allocation[i] == 0 ⇒ Finish[i] = true</code>:</b> A process holding no resources cannot block any other process from acquiring resources, so it is never part of a deadlock cycle.</p><p><b>Key Contrasts with Banker's Algorithm:</b></p><ul><li>Requires no a priori <code>Max</code> matrix—checks current <code>Request[j] ≤ Work</code> instead of worst-case remaining <code>Need[j] ≤ Work</code>.</li><li>Initializes <code>Finish[i] = true</code> for zero-allocation processes (Banker's initializes all <code>Finish[i] = false</code>).</li><li>Single-instance counterpart is the <b>Wait-for Graph</b> (whereas Banker's single-instance counterpart is the Claim-Edge RAG).</li></ul>",
+    "exam_trap": "Do not include a process with <code>Allocation[i] == (0, 0, …)</code> in the deadlocked set—its <code>Finish[i]</code> starts as <code>true</code>."
+  },
+  {
+    "id": "m3_074",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::deadlocks",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "has-table"
+    ],
+    "question": "<p>Give the complete <b>RAG &amp; Graph Decision Matrix</b>: how do you interpret cycles in (1) standard RAG with single instances, (2) standard RAG with multiple instances, (3) Avoidance RAG with claim edges, and (4) Wait-for Graph?</p>",
+    "hint": "Recall when a cycle is necessary-and-sufficient vs. necessary-only, and what edge types exist in each graph.",
+    "short_answer": "1. <b>Single-instance RAG:</b> Cycle ⇔ Deadlock.<br>2. <b>Multi-instance RAG:</b> No cycle ⇒ No deadlock; Cycle ⇒ Possible deadlock (deadlock only if unbreakable).<br>3. <b>Avoidance RAG (single-inst + dashed claim edges):</b> Cycle (including claim edges) ⇒ Unsafe (deny request).<br>4. <b>Wait-for Graph (single-inst only):</b> Cycle ⇔ Deadlock.",
+    "explanation": "<table><thead><tr><th>Graph Type</th><th>Instances</th><th>Edges</th><th>No Cycle</th><th>Cycle Present</th></tr></thead><tbody><tr><td><b>RAG (Detection)</b></td><td>Single per type</td><td><code>T→R</code> req, <code>R→T</code> alloc</td><td>No deadlock</td><td><b>Definitely Deadlock</b></td></tr><tr><td><b>RAG (Detection)</b></td><td>Multiple</td><td><code>T→R</code> req, <code>R→T</code> alloc</td><td>No deadlock</td><td><b>Possible Deadlock</b> (check unblocked holders)</td></tr><tr><td><b>RAG (Avoidance)</b></td><td>Single per type</td><td>Req, alloc, + <b><code>P⇢R</code> claim</b></td><td><b>Safe</b> (grant)</td><td><b>Unsafe</b> (deny / wait)</td></tr><tr><td><b>Wait-for Graph</b></td><td>Single per type</td><td><code>P<sub>i</sub>→P<sub>j</sub></code> (P<sub>i</sub> waits for P<sub>j</sub>)</td><td>No deadlock</td><td><b>Definitely Deadlock</b></td></tr></tbody></table>",
+    "exam_trap": "Never apply the Wait-for Graph or the Claim-Edge RAG Avoidance algorithm when resource types have <b>multiple instances</b>—use Multi-Instance Detection or Banker's Algorithm instead."
+  },
+  {
+    "id": "m3_075",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::06 Synchronization",
+    "topic": "06 · Synchronization",
+    "qtype": "Short Answer",
+    "source": "Core Concept",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "topic::synchronization",
+      "source::lecture",
+      "type::short-answer",
+      "has-code"
+    ],
+    "question": "<p>Contrast POSIX <b>named</b> vs. <b>unnamed</b> semaphores (<code>&lt;semaphore.h&gt;</code>, type <code>sem_t</code>): how is each created and destroyed, when is each used, and how do <code>sem_wait()</code> and <code>sem_post()</code> behave?</p>",
+    "hint": "Compare <code>sem_open</code>/<code>sem_unlink</code> against <code>sem_init</code>/<code>sem_destroy</code> (and the role of <code>pshared</code>).",
+    "short_answer": "<b>Unnamed:</b> <code>sem_init(&amp;sem, pshared, value)</code> / <code>sem_destroy(&amp;sem)</code> — shared among threads in one process (<code>pshared = 0</code>) or processes sharing memory (<code>pshared != 0</code>).<br><b>Named:</b> <code>sem_open(name, oflag, ...)</code> / <code>sem_unlink(name)</code> — identified by a filesystem-like name, usable across unrelated processes.<br><b>Ops:</b> <code>sem_wait(&amp;sem)</code> blocks while value is <code>0</code> then decrements; <code>sem_post(&amp;sem)</code> increments and wakes a waiter (never blocks).",
+    "explanation": "<p>POSIX defines two semaphore varieties under <code>&lt;semaphore.h&gt;</code> (type <code>sem_t</code>):</p><ul><li><b>Unnamed semaphores:</b> Initialized in memory with <code>sem_init(sem_t *sem, int pshared, unsigned int value)</code> and cleaned up with <code>sem_destroy(sem_t *sem)</code>.<ul><li><code>pshared == 0</code>: shared between threads of a single process (stored in global or heap memory).</li><li><code>pshared != 0</code>: shared between processes that have mapped a common shared-memory region.</li></ul></li><li><b>Named semaphores:</b> Created or opened by string name via <code>sem_open(const char *name, int oflag, ...)</code> (also needs <code>&lt;fcntl.h&gt;</code>, <code>&lt;sys/stat.h&gt;</code>) and removed via <code>sem_unlink(const char *name)</code>. Because they are looked up by name, unrelated processes can synchronize without setting up shared memory first.</li><li><b>Shared operations:</b> <code>sem_wait(&amp;sem)</code> decrements the value (blocking if the value is currently <code>0</code>); <code>sem_post(&amp;sem)</code> increments the value and wakes a waiting thread or process if any is blocked.</li></ul>",
+    "exam_trap": "Only <code>sem_wait()</code> blocks (when the semaphore value is <code>0</code>); <code>sem_post()</code> increments the semaphore and returns immediately without blocking."
+  },
+  {
+    "id": "m3_079",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::07 Deadlocks",
+    "topic": "07 · Deadlocks",
+    "qtype": "Single Choice",
+    "source": "Practice Quiz · Q6",
+    "tags": [
+      "not-on-midterm",
+      "mod::3",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::deadlocks"
+    ],
+    "question": "<p>In the <strong>Dining Philosophers</strong> problem, if each philosopher executes <em>\"pick up left fork, then right fork\"</em>, which of the following fixes prevents deadlock?</p>",
+    "options": {
+      "A": "Allow a philosopher to pick up forks only if both are available.",
+      "B": "Remove all the forks.",
+      "C": "Give every philosopher a third fork.",
+      "D": "There is no deadlock with this protocol.",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>When all philosophers simultaneously pick up their left fork and wait for their right fork, all four deadlock conditions hold and the system deadlocks. <strong>Allowing a philosopher to pick up forks only if both are available</strong> (checked atomically inside a critical section) breaks the <strong>Hold and Wait</strong> condition and prevents deadlock. (Another valid fix is asymmetric fork ordering to break <em>Circular Wait</em>.)</p>",
+    "exam_trap": ""
+  }
+]

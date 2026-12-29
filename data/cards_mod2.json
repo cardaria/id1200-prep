@@ -1,0 +1,1928 @@
+[
+  {
+    "id": "m2_003",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Single Choice",
+    "source": "2024-01 · Q15",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::contiguous-alloc"
+    ],
+    "question": "<p><b>Contiguous memory allocation</b> is the classical memory allocation model in which _____.</p>",
+    "options": {
+      "A": "the same process is allocated across different non-adjacent areas in memory",
+      "B": "all processes together are allocated a single shared contiguous area in memory",
+      "C": "each process is allocated a single contiguous area in memory",
+      "D": "only the OS kernel occupies contiguous memory while user processes are paged",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>Under contiguous memory allocation, <b>each process</b> occupies one single contiguous address range <code>[R, R + X]</code> in main memory (separate from the resident OS and other user processes).</p>",
+    "exam_trap": "Read the quantifier carefully: <b>each process</b> gets its own single contiguous section — not 'all processes share one area' (B) and not 'split across different areas' (A, which is paging)."
+  },
+  {
+    "id": "m2_004",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Select ALL That Apply",
+    "source": "Mock Exam · 2025-04",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::address-protection"
+    ],
+    "question": "<p><b>Address protection</b> isolates and protects processes from one another in main memory. Which hardware unit(s) below are used to provide address protection?</p>",
+    "options": {
+      "A": "Base registers",
+      "B": "MMU",
+      "C": "Limit registers",
+      "D": "TLB",
+      "E": ""
+    },
+    "correct": "A,C",
+    "explanation": "<p>Hardware address protection uses a pair of registers checked on every user-mode memory reference: the <b>base (relocation) register</b> holds the smallest legal physical address, and the <b>limit register</b> holds the legal logical address range. Any out-of-range access triggers a trap to the OS.</p>",
+    "exam_trap": "<b>Key distinction:</b> In this course, <b>Base + Limit registers</b> provide <i>address protection</i>, whereas the <b>MMU</b> (with TLB and base register) performs <i>virtual-to-physical translation</i>. Do not select MMU or TLB for pure address-protection questions."
+  },
+  {
+    "id": "m2_005",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Select ALL That Apply",
+    "source": "2025-01 · 2025-04",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::address-binding"
+    ],
+    "question": "<p>Address binding maps symbolic addresses in a source program to absolute addresses. Select ALL stages at which <b>address binding</b> can happen:</p>",
+    "options": {
+      "A": "Compile time",
+      "B": "Link / Load time",
+      "C": "Execution time",
+      "D": "Scheduling time",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<p>Address binding happens at <b>3 stages</b>:<br>1. <b>Compile time:</b> produces absolute code if the memory location is known in advance.<br>2. <b>Load / Link time:</b> compiler produces relocatable code; final addresses are bound when linked/loaded.<br>3. <b>Execution time:</b> delayed until runtime using hardware MMU, allowing processes to move in memory during execution.<br><i>Scheduling time</i> is CPU scheduling, not address binding.</p>",
+    "exam_trap": "Some exams refer to the middle stage as <code>Link Time</code> rather than <code>Load Time</code>. Treat Link/Load time as the middle of the 3 stages, and always exclude <code>Scheduling time</code>."
+  },
+  {
+    "id": "m2_006",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Select ALL That Apply",
+    "source": "2025-01 · 2026-01",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::address-translation"
+    ],
+    "question": "<p>Which hardware unit(s) may be used in <b>virtual-to-physical address translation</b> at runtime?</p>",
+    "options": {
+      "A": "Base registers",
+      "B": "MMU",
+      "C": "Limit registers",
+      "D": "TLB",
+      "E": ""
+    },
+    "correct": "A,B,D",
+    "explanation": "<ul><li><b>MMU (B):</b> dedicated hardware unit performing runtime logical-to-physical mapping.</li><li><b>Base / relocation register (A):</b> adds the physical base address to each logical address in MMU relocation.</li><li><b>TLB (D):</b> hardware cache storing recent page-to-frame translations to accelerate MMU lookups.</li><li><b>Limit register (C):</b> only performs bounds checking (protection), not address translation.</li></ul>",
+    "exam_trap": "Contrast with address-protection questions: <b>Protection</b> uses <code>Base + Limit</code>; <b>Translation</b> uses <code>Base + MMU + TLB</code> (excluding <code>Limit</code>)."
+  },
+  {
+    "id": "m2_007",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Select ALL That Apply",
+    "source": "2025-04 · 2026-01 · 2026-04",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "source::exam-repeat",
+      "source::exam-2026",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::fragmentation"
+    ],
+    "question": "<p>Memory fragmentation reduces resource utilization. Which option(s) below describe <b>External Fragmentation</b>?</p>",
+    "options": {
+      "A": "The total free memory can satisfy a request, but it is not contiguous.",
+      "B": "Compaction can be a solution.",
+      "C": "Paging can be a solution.",
+      "D": "Allocated memory is larger than the requested memory.",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<p>External fragmentation occurs when enough total free RAM exists to satisfy a request, but it is split into <b>non-contiguous</b> holes (A). It can be solved by <b>compaction</b> (shuffling allocated blocks to coalesce free RAM, B) or <b>paging</b> (allowing non-contiguous physical frames, C). Option D defines <i>internal</i> fragmentation.</p>",
+    "exam_trap": "Check whether the prompt asks to <b>select all matching</b> statements (<code>A,B,C</code>) or which description <b>does NOT match</b> external fragmentation (2026-01/2026-04 variant: <code>D</code>, which describes <b>Internal Fragmentation</b>), as both variants use the same four options."
+  },
+  {
+    "id": "m2_009",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Select ALL That Apply",
+    "source": "2026-04",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::address-protection"
+    ],
+    "question": "<p>Which option(s) describe <b>base registers and limit registers</b> correctly?</p>",
+    "options": {
+      "A": "They are used for virtual-to-physical address translation.",
+      "B": "They prevent one process from accessing another process's memory.",
+      "C": "They accelerate cache lookup.",
+      "D": "They improve data locality in memory.",
+      "E": ""
+    },
+    "correct": "A,B",
+    "explanation": "<p>In hardware relocation and protection, the <b>limit register</b> verifies <code>logical_addr &lt; limit</code> to isolate processes and prevent illegal memory accesses (B), while the <b>base (relocation) register</b> adds the physical base address to map logical addresses to physical addresses (A). They neither accelerate CPU cache lookup (C) nor improve locality (D).</p>",
+    "exam_trap": "When asked about <i>both</i> base and limit registers together as a pair, both address translation/relocation (A) and memory protection (B) apply."
+  },
+  {
+    "id": "m2_010",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Select ALL That Apply",
+    "source": "Midterm · Q6",
+    "tags": [
+      "mod::2",
+      "source::midterm",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::address-binding"
+    ],
+    "question": "<p>Main Memory uses address binding and memory fragmentation may exist. Choose ALL correct answer(s):</p>",
+    "options": {
+      "A": "Execution-time binding requires an MMU because a process may move at runtime.",
+      "B": "External fragmentation is free memory split into contiguous holes.",
+      "C": "Internal fragmentation is wasted space inside an allocation unit.",
+      "D": "Compile-time binding lets a program load at any address without recompiling.",
+      "E": ""
+    },
+    "correct": "A,C",
+    "explanation": "<ul><li><b>A (True):</b> Execution-time binding delays address translation to runtime using hardware MMU support so processes can be relocated while running.</li><li><b>B (False):</b> External fragmentation is free memory split into <b>non-contiguous</b> (scattered) holes; contiguous free holes coalesce into one block.</li><li><b>C (True):</b> Internal fragmentation is unused memory inside an allocated fixed-size unit.</li><li><b>D (False):</b> Compile-time binding emits <i>absolute code</i>; changing the start address requires <b>recompiling</b>.</li></ul>",
+    "exam_trap": "<b>Careful reading (Option B):</b> Option B says <i>'contiguous holes'</i> instead of <i>'non-contiguous holes'</i>. That missing prefix makes the statement false, and under strict all-or-nothing grading any wrong option yields zero credit."
+  },
+  {
+    "id": "m2_012",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Single Choice",
+    "source": "Quiz 4",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::mmu"
+    ],
+    "question": "<p>What is the main function of the <b>MMU (Memory Management Unit)</b>?</p>",
+    "options": {
+      "A": "Translate from logical address to physical address",
+      "B": "Accelerate memory access",
+      "C": "Address protection",
+      "D": "Translate from physical address to logical address",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>The MMU's primary role is runtime <b>logical-to-physical address translation</b> (A). Accelerating translation is the TLB's role (B), and the reverse direction (D) is incorrect.</p>",
+    "exam_trap": "<b>Key course distinction:</b> Even though hardware MMUs enforce page permissions in practice, this course associates the <b>MMU</b> specifically with <b>logical-to-physical address translation</b> (A only), and <b>Base + Limit registers</b> with <b>address protection</b>."
+  },
+  {
+    "id": "m2_013",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Single Choice",
+    "source": "Quiz 4",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::memory-hardware"
+    ],
+    "question": "<p>Which of the following is the <b>most common main memory technology</b> used in general-purpose computers?</p>",
+    "options": {
+      "A": "Non-volatile memory (NVM)",
+      "B": "High-Bandwidth Memory (HBM)",
+      "C": "Low-Power DDR (LPDDR)",
+      "D": "Double Data Rate (DDR) memory",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p><b>Double Data Rate (DDR) memory</b> is the most common main memory technology in general-purpose computers because it is fast, cost-effective, and volatile. HBM and byte-addressable NVM are specialized or emerging data-center tiers.</p>",
+    "exam_trap": "Standard main memory refers to <b>DDR DRAM</b>, rather than specialized tiers such as HBM or NVM."
+  },
+  {
+    "id": "m2_014",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 4",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::multi-select",
+      "priority::high-yield",
+      "topic::memory-management"
+    ],
+    "question": "<p>Select ALL <b>memory management services</b> provided by the Operating System:</p>",
+    "options": {
+      "A": "Load program into memory",
+      "B": "Load accessed data into memory",
+      "C": "Orchestrate memory resources for multiple processes",
+      "D": "Swapping",
+      "E": ""
+    },
+    "correct": "A,B,C,D",
+    "explanation": "<p>All four are core OS memory management services: loading programs (allocation), determining and loading accessed data (paging and protection), and orchestrating memory across multiple processes (including <b>swapping</b>).</p>",
+    "exam_trap": "All four services belong to OS memory management; do not omit swapping or data loading."
+  },
+  {
+    "id": "m2_015",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Single Choice",
+    "source": "Quiz 4",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::contiguous-alloc"
+    ],
+    "question": "<p>Which dynamic memory allocation algorithm allocates the <b>largest available block</b> that is greater than or equal to the size of the request?</p>",
+    "options": {
+      "A": "Worst Fit",
+      "B": "First Fit",
+      "C": "Counting",
+      "D": "Best Fit",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p><b>Worst Fit</b> scans for the <i>largest</i> hole ≥ request size, hoping the remaining leftover hole is still large enough to be useful. In practice, however, Worst Fit performs the <b>poorest</b> overall.</p>",
+    "exam_trap": "Distinguish the three policies: <b>First Fit</b> = first hole ≥ request (fastest); <b>Best Fit</b> = smallest hole ≥ request (tightest fit); <b>Worst Fit</b> = largest hole ≥ request (poorest overall)."
+  },
+  {
+    "id": "m2_016",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 4",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::fragmentation"
+    ],
+    "question": "<p>Which statement(s) about <b>memory fragmentation</b> are true?</p>",
+    "options": {
+      "A": "Compaction reduces internal fragmentation.",
+      "B": "External fragmentation is free memory that is not contiguous.",
+      "C": "Paging eliminates internal fragmentation.",
+      "D": "Internal fragmentation is waste inside an allocated block.",
+      "E": ""
+    },
+    "correct": "B,D",
+    "explanation": "<ul><li><b>B (True):</b> External fragmentation = scattered, non-contiguous free memory between allocations.</li><li><b>D (True):</b> Internal fragmentation = unused space inside an allocated block/page.</li><li><b>A (False):</b> Compaction fixes <i>external</i> fragmentation, not internal.</li><li><b>C (False):</b> Paging eliminates <i>external</i> fragmentation, but <b>introduces</b> internal fragmentation (on the last page, ~0.5 × page size on average).</li></ul>",
+    "exam_trap": "Keep the paging rule straight: <b>paging eliminates external fragmentation</b> and <b>causes internal fragmentation</b>."
+  },
+  {
+    "id": "m2_017",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Single Choice",
+    "source": "Quiz 4",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::address-binding"
+    ],
+    "question": "<p>At which <b>address binding stage</b> can a process be relocated in physical memory while running?</p>",
+    "options": {
+      "A": "Load time",
+      "B": "Execution time",
+      "C": "Link time",
+      "D": "Compile time",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>Only <b>execution-time binding</b> delays physical address resolution until each instruction executes via hardware MMU, allowing the OS to move a process between memory segments during execution. All modern OSes use execution-time binding.</p>",
+    "exam_trap": "Compile time requires <i>recompiling</i> to move; Load time requires <i>reloading</i> to move; only <b>Execution time</b> allows moving <i>while running</i>."
+  },
+  {
+    "id": "m2_018",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Single Choice",
+    "source": "Quiz 4",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::contiguous-alloc"
+    ],
+    "question": "<p>Given free memory partitions of <code>{180, 100, 30} KB</code> and a request of <code>67 KB</code>, what remains in the updated partitions under <b>Best Fit</b>?</p>",
+    "options": {
+      "A": "{180, 63, 0} KB",
+      "B": "{180, 33, 30} KB",
+      "C": "Allocation fails",
+      "D": "{113, 100, 30} KB",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>Qualifying holes ≥ 67 KB are <code>180 KB</code> and <code>100 KB</code>. <b>Best Fit</b> chooses the <i>smallest</i> qualifying hole (<code>100 KB</code>), leaving <code>100 − 67 = 33 KB</code> → <b><code>{180, 33, 30} KB</code></b>.<br>(For comparison, both First Fit and Worst Fit choose <code>180 KB</code>, giving <code>{113, 100, 30} KB</code>.)</p>",
+    "exam_trap": "Do not pick D (<code>{113, 100, 30}</code>), which is the result of both <b>First Fit</b> and <b>Worst Fit</b> for these partitions."
+  },
+  {
+    "id": "m2_019",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Single Choice",
+    "source": "Quiz 4",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::fragmentation"
+    ],
+    "question": "<p>Which of the following is a primary memory management technique that <b>minimizes external fragmentation</b> in operating systems?</p>",
+    "options": {
+      "A": "Paging",
+      "B": "Swapping",
+      "C": "Scheduling",
+      "D": "Garbage collection",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p><b>Paging</b> divides physical memory into fixed-size frames and logical memory into same-size pages so any free frame can hold any logical page, completely eliminating external fragmentation without needing compaction.</p>",
+    "exam_trap": "Swapping moves entire processes to/from disk (orchestration), and garbage collection reclaims unreachable objects/SSD blocks — <b>paging</b> (and compaction) solve external fragmentation in RAM."
+  },
+  {
+    "id": "m2_020",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Single Choice",
+    "source": "Quiz 4",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::contiguous-alloc"
+    ],
+    "question": "<p>Which contiguous dynamic allocation policy wins in <b>speed to decide</b>?</p>",
+    "options": {
+      "A": "Best Fit",
+      "B": "Clock algorithm",
+      "C": "First Fit",
+      "D": "Worst Fit",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><b>First Fit</b> stops scanning as soon as it finds the first hole large enough to satisfy the request, making it the <b>fastest to decide</b>. Best Fit and Worst Fit must scan the entire free list unless it is kept sorted by size.</p>",
+    "exam_trap": "The Clock algorithm (B) is a <i>page replacement</i> policy, not a contiguous hole allocation policy."
+  },
+  {
+    "id": "m2_021",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::tiered-memory"
+    ],
+    "question": "<p>Which memory tier offers <b>terabytes of capacity</b>, <b>~200–400 ns latency</b>, attaches over a <b>cache-coherent PCIe-based interconnect</b> for memory pooling/disaggregation, and is <b>volatile (non-persistent)</b>?</p>",
+    "options": {
+      "A": "High-Bandwidth Memory (HBM)",
+      "B": "Local DDR DRAM",
+      "C": "CXL memory (CXL.mem)",
+      "D": "Byte-addressable Persistent Memory (NVM)",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><b>CXL memory (<code>CXL.mem</code>)</b> connects over a cache-coherent PCIe physical layer to expand or pool memory beyond DIMM slots (memory disaggregation): it is <b>volatile</b>, provides <b>TBs of capacity</b>, has <b>~200–400 ns latency</b>, and offers lower bandwidth than local DRAM. HBM provides 10s of GB (~80–100 ns, &gt;TB/s); DRAM provides 100s of GB (~80–100 ns); NVM is <b>persistent</b> (~300 ns).</p>",
+    "exam_trap": "Do not confuse <b>CXL.mem</b> (volatile, ~200–400 ns) with <b>Byte-addressable NVM</b> (persistent, ~300 ns, accessed via load/store)."
+  },
+  {
+    "id": "m2_022",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::numa"
+    ],
+    "question": "<p>A multithreaded C program on a 2-socket Linux NUMA server allocates a large array with <code>malloc()</code> on Thread 0 (Node 0), does not initialize it, and then spawns Thread 1 on Node 1 which writes to every element of the array first. Under Linux's default memory placement policy, where are the physical pages allocated?</p>",
+    "options": {
+      "A": "On Node 0, because <code>malloc()</code> was called on Node 0.",
+      "B": "On Node 1, because Linux uses a first-touch policy and pages are lazily allocated on first write.",
+      "C": "Interleaved evenly across Node 0 and Node 1 by default.",
+      "D": "In swap space until <code>mbind()</code> is called.",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>Under Linux's default <b>first-touch policy</b>, <code>malloc()</code> only reserves virtual address space; physical zero-filled frames are allocated lazily on the NUMA node of the CPU that <b>first writes (touches)</b> each page. Because Thread 1 on Node 1 touches the array first, the pages are placed on <b>Node 1</b>.</p>",
+    "exam_trap": "<b>Common NUMA pitfall:</b> Calling <code>malloc()</code> does not determine NUMA placement; the thread that <b>first writes</b> (initializes) the pages does."
+  },
+  {
+    "id": "m2_023",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::tiered-memory"
+    ],
+    "question": "<p>Select ALL true statements about <b>Linux tiered memory and AutoNUMA balancing</b>:</p>",
+    "options": {
+      "A": "Demotion migrates cold pages down to slower tiers (e.g., CXL/NVM) instead of swapping to disk.",
+      "B": "In <code>numactl -H</code>, CXL memory or HBM can appear as a CPU-less NUMA node.",
+      "C": "AutoNUMA periodically unmaps pages so that subsequent accesses trigger a NUMA hint fault to detect remote access.",
+      "D": "AutoNUMA always improves performance even for short-lived, non-reused memory accesses.",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<ul><li><b>A (True):</b> Tiered memory <b>promotes</b> hot pages up to DRAM/HBM and <b>demotes</b> cold pages down to CXL/NVM rather than swapping to disk.</li><li><b>B (True):</b> Linux models CXL/HBM tiers as CPU-less NUMA nodes ranked by abstract distance.</li><li><b>C (True):</b> AutoNUMA unmaps sampled pages → next access raises a <b>NUMA hint fault</b> → kernel migrates pages/threads if remote access persists.</li><li><b>D (False):</b> Page migration incurs overhead; AutoNUMA hurts short-lived or non-reused access patterns (toggle via <code>/proc/sys/kernel/numa_balancing</code>).</li></ul>",
+    "exam_trap": "Remember the direction terms: <b>Promotion</b> = cold/slow → hot/fast (up to DRAM/HBM); <b>Demotion</b> = hot/fast → cold/slow (down to CXL/NVM, avoiding disk swap)."
+  },
+  {
+    "id": "m2_024",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::multi-select",
+      "priority::high-yield",
+      "topic::linking-loading"
+    ],
+    "question": "<p>Select ALL true statements regarding <b>linking, loading, and the Unix loader</b>:</p>",
+    "options": {
+      "A": "With static linking, if a system library changes, the program must be recompiled.",
+      "B": "Dynamic linking postpones linking until execution time and is useful for shared libraries (<code>.so</code>).",
+      "C": "Dynamic loading improves memory utilization because unused routines are never loaded into memory.",
+      "D": "In the Unix loader, linking always occurs after loading the executable into RAM.",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<ul><li><b>A (True):</b> Static linking (<code>-static</code>, <code>.a</code>) embeds library code inside the binary, so updating the library requires recompilation.</li><li><b>B (True):</b> Dynamic linking (<code>.so</code>) defers linking to execution time and lets processes share one library copy.</li><li><b>C (True):</b> Dynamic loading loads a routine only when called, saving memory for unused code paths.</li><li><b>D (False):</b> In the Unix toolchain, <b>loading occurs after linking</b>.</li></ul>",
+    "exam_trap": "Do not confuse <b>dynamic linking</b> (shared libraries resolved at execution time) with <b>dynamic loading</b> (routines loaded from disk only when first called) — and remember: <i>linking precedes loading</i>."
+  },
+  {
+    "id": "m2_025",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::calculation",
+      "priority::high-yield",
+      "topic::contiguous-alloc"
+    ],
+    "question": "<p>Memory currently has free holes in order: <code>{100 KB, 500 KB, 200 KB, 300 KB, 600 KB}</code>. Four processes arrive sequentially requesting <code>212 KB</code>, <code>417 KB</code>, <code>112 KB</code>, and <code>426 KB</code>. Show which hole each request receives (or if it fails) under <b>(a) First Fit</b>, <b>(b) Best Fit</b>, and <b>(c) Worst Fit</b>.</p>",
+    "hint": "Update the remaining hole size after each allocation, and check whether any hole ≥ 426 KB remains for the fourth request.",
+    "short_answer": "<b>(a) First Fit:</b> 212→500, 417→600, 112→288, <b>426→fails</b>.<br><b>(b) Best Fit:</b> 212→300, 417→500, 112→200, 426→600 (<b>all 4 succeed</b>).<br><b>(c) Worst Fit:</b> 212→600, 417→500, 112→388, <b>426→fails</b>.",
+    "explanation": "<p><b>(a) First Fit:</b></p><ul><li><code>212</code> → 500 (rem 288): <code>{100, 288, 200, 300, 600}</code></li><li><code>417</code> → 600 (rem 183): <code>{100, 288, 200, 300, 183}</code></li><li><code>112</code> → 288 (rem 176): <code>{100, 176, 200, 300, 183}</code></li><li><code>426</code> → <b>fails</b> (max hole = 300 KB).</li></ul><p><b>(b) Best Fit:</b></p><ul><li><code>212</code> → 300 (rem 88)</li><li><code>417</code> → 500 (rem 83)</li><li><code>112</code> → 200 (rem 88)</li><li><code>426</code> → 600 (rem 174) — <b>all 4 succeed</b>.</li></ul><p><b>(c) Worst Fit:</b></p><ul><li><code>212</code> → 600 (rem 388)</li><li><code>417</code> → 500 (rem 83)</li><li><code>112</code> → 388 (rem 276)</li><li><code>426</code> → <b>fails</b> (max hole = 300 KB).</li></ul>",
+    "exam_trap": "Remember that leftover fragments remain as reusable holes (e.g., <code>112 KB</code> fits inside the <code>288 KB</code> leftover in First Fit and the <code>388 KB</code> leftover in Worst Fit)."
+  },
+  {
+    "id": "m2_026",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::reasoning",
+      "priority::must-know",
+      "topic::numa"
+    ],
+    "question": "<p>A multithreaded HPC application initializes a <code>64 GB</code> array on Thread 0 before launching 32 worker threads across 2 NUMA sockets. Why does this hurt performance under Linux's default policy, and what are <strong>two</strong> fixes using Linux NUMA policies or tools?</p>",
+    "hint": "Think of Linux's default first-touch NUMA allocation policy, remote interconnect latency, and numactl / AutoNUMA.",
+    "short_answer": "<strong>Cause:</strong> Under Linux's default <strong>first-touch policy</strong>, Thread 0's serial initialization places all 64 GB on Socket 0, forcing Socket 1 threads to pay remote-NUMA latency and saturating Socket 0's memory bandwidth.<br><strong>Fixes (any 2):</strong> (1) Parallel first-touch initialization across worker threads; (2) Interleave pages via <code>numactl --interleave=all</code> (or <code>mbind()</code> / <code>set_mempolicy()</code>); (3) Enable AutoNUMA balancing (<code>/proc/sys/kernel/numa_balancing</code>).",
+    "explanation": "<p>Because Linux backs heap allocations lazily on the NUMA node of the CPU that <em>first writes</em> each page (not at <code>malloc()</code>), serial initialization on Thread 0 allocates all 64 GB in Socket 0's local DRAM. Worker threads on Socket 1 must then cross the inter-socket interconnect for every access and contend on Socket 0's memory controllers.</p><ul><li><strong>Parallel first-touch:</strong> Have each worker thread initialize the slice of the array it will process so pages land on local nodes.</li><li><strong>Memory interleaving:</strong> Run with <code>numactl --interleave=all</code> (or call <code>mbind()</code> / <code>set_mempolicy()</code>) to spread pages across both sockets for aggregate bandwidth.</li><li><strong>AutoNUMA:</strong> Enable <code>/proc/sys/kernel/numa_balancing</code> so the kernel detects remote accesses via NUMA hint faults and migrates pages locally.</li></ul>",
+    "exam_trap": "Calling malloc() on Thread 0 does not lock pages to Socket 0 by itself; it is Thread 0 writing (first-touching) the array that triggers physical page placement on Socket 0."
+  },
+  {
+    "id": "m2_027",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::reasoning",
+      "priority::must-know",
+      "topic::linux-tools"
+    ],
+    "question": "<p>A Linux server outputs the following from <code>vmstat 3</code> (memory columns are in <b>KiB</b>):</p><pre>procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd    free   buff    cache   si   so    bi   bo   in   cs us sy id wa st\n 0  0      0 4111564   3752 11718728    0    0     0    0    6    2  1  0 100 0  0\n 1  0      0 4111564   3752 11718728    0    0     0    0  223  217  0  0 100 0  0</pre><p><b>Question:</b> Can a new memory allocation request of <b>5 GB</b> be supported?</p>",
+    "hint": "Look beyond the raw <code>free</code> column and examine what is sitting in the <code>cache</code> column (~11.7 million KiB).",
+    "short_answer": "<b>Yes.</b> Although raw <code>free</code> is only <code>4,111,564 KiB</code> (≈ 3.92 GiB / 4.21 GB), Linux holds <code>11,718,728 KiB</code> (≈ 11.18 GiB / 12.00 GB) in reclaimable <b>page cache</b>. Total immediately available RAM is <code>free + buff + cache ≈ 15.10 GiB (16.21 GB)</code>, easily supporting a 5 GB request without swapping.",
+    "explanation": "<p>In Linux, unused RAM is put to work caching disk blocks and files (<code>buff</code> + <code>cache</code>). Looking only at <code>free = 4,111,564 KiB ≈ 3.92 GiB</code> is misleading:<br>• <code>free</code>: <code>4.11 × 10<sup>6</sup> KiB ≈ 3.92 GiB</code><br>• <code>cache</code>: <code>11.72 × 10<sup>6</sup> KiB ≈ 11.18 GiB</code> (reclaimable on demand by the kernel)<br>• Combined available ≈ <code>15.1 GiB</code> (with <code>swpd = 0</code>, <code>si = so = 0</code>).<br>When a process allocates 5 GB, the kernel reclaims ~1.1 GB from clean page cache and satisfies the request cleanly in RAM.</p>",
+    "exam_trap": "<b>Common Linux misconception:</b> Concluding 'No, because <code>free</code> is only ~3.92 GiB (4.21 GB) &lt; 5 GB' is incorrect. Linux aggressively uses free RAM for reclaimable page <code>cache</code>; always include reclaimable <code>cache</code> and <code>buff</code> when judging whether an allocation fits."
+  },
+  {
+    "id": "m2_028",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::2",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::tiered-memory"
+    ],
+    "question": "<p>Compare the four tiers of the <b>Widening Memory Hierarchy</b> — <b>HBM</b>, <b>DDR DRAM</b>, <b>CXL.mem</b>, and <b>Byte-Addressable NVM</b> — across <b>latency</b>, <b>peak bandwidth</b>, <b>capacity</b>, and <b>persistence</b>.</p>",
+    "hint": "Compare the 4 tiers along Latency, Peak Bandwidth, Capacity, and Persistence.",
+    "short_answer": "<table><thead><tr><th>Tier</th><th>Latency</th><th>Peak BW</th><th>Capacity</th><th>Persistent?</th></tr></thead><tbody><tr><td><b>HBM</b></td><td>~80–100 ns</td><td>&gt; TB/s</td><td>10s of GB</td><td>No</td></tr><tr><td><b>DDR DRAM</b></td><td>~80–100 ns</td><td>&gt; 100 GB/s</td><td>100s of GB</td><td>No</td></tr><tr><td><b>CXL.mem</b></td><td>~200–400 ns</td><td>Low</td><td>TBs</td><td>No</td></tr><tr><td><b>Byte-Addressable NVM</b></td><td>~300 ns</td><td>Medium</td><td>TBs</td><td><b>Yes</b></td></tr></tbody></table>",
+    "explanation": "<p>Each tier in the widening memory hierarchy trades off latency, bandwidth, capacity, and persistence:</p><ul><li><b>HBM:</b> ~80–100 ns latency, &gt; TB/s peak bandwidth, 10s of GB capacity, volatile (non-persistent).</li><li><b>DDR DRAM:</b> ~80–100 ns latency, &gt; 100 GB/s peak bandwidth, 100s of GB capacity, volatile (non-persistent).</li><li><b>CXL.mem:</b> ~200–400 ns latency, low bandwidth, terabyte-scale capacity, volatile (non-persistent).</li><li><b>Byte-Addressable NVM:</b> ~300 ns latency, medium bandwidth, terabyte-scale capacity, and the only <b>persistent</b> tier.</li></ul>",
+    "exam_trap": "Note that HBM and DDR DRAM have <i>similar latency</i> (~80–100 ns) — HBM's advantage is <b>peak bandwidth (&gt; TB/s)</b> at the cost of smaller capacity (10s of GB), while only Byte-Addressable NVM is persistent."
+  },
+  {
+    "id": "m2_097",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Short Answer",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::short-answer",
+      "priority::must-know",
+      "topic::linking-loading"
+    ],
+    "question": "<p>What are the <strong>5 tasks</strong> performed by the <strong>Unix loader</strong> when loading a relocatable executable into main memory at load time?</p>",
+    "hint": "Follow the sequence: permissions → mapping from disk → address relocation → CPU state → starting execution.",
+    "short_answer": "<ol><li>Check permissions.</li><li>Load the executable from disk into main memory via <code>mmap()</code>.</li><li>Resolve relative addresses to absolute addresses using the start address (relocation).</li><li>Initialize registers.</li><li>Jump to the program's entry point.</li></ol>",
+    "explanation": "<p>In the Unix toolchain, <strong>loading happens after linking</strong>. With load-time address binding, the compiler emits relocatable code and the Unix loader performs five steps in order: (1) verify file permissions, (2) map the executable image from disk into main memory using <code>mmap()</code>, (3) resolve relative addresses into absolute addresses using the chosen start address, (4) initialize CPU registers, and (5) jump to the program's entry point. If the starting address changes, the program only needs to be reloaded (not recompiled).</p>",
+    "exam_trap": "Remember both the syscall used to load the executable (mmap()) and the stage order: linking always precedes loading."
+  },
+  {
+    "id": "m2_098",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::calculation",
+      "priority::must-know",
+      "topic::page-tables"
+    ],
+    "question": "<p>A system has a <strong>1 TB</strong> (<code>2<sup>40</sup></code> bytes) virtual address space, <strong>4 KB</strong> (<code>2<sup>12</sup></code> bytes) pages, and <strong>4-byte</strong> page table entries (PTEs).<br>(1) What is the size of a <strong>flat (single-level) page table</strong> per process?<br>(2) How can you query the system's page size in Linux (system call and shell command)?</p>",
+    "hint": "Compute number of PTEs = VA_space / page_size, multiply by PTE size, and recall typical x86 (4 KB) vs. ARM server (64 KB) sizes.",
+    "short_answer": "<strong>(1) 1 GB per process</strong> (<code>2<sup>28</sup></code> entries × 4 B = <code>2<sup>30</sup></code> B = 1 GB).<br><strong>(2)</strong> System call <code>getpagesize()</code> or CLI command <code>getconf PAGESIZE</code>.",
+    "explanation": "<p><strong>(1) Flat Page Table Size Calculation:</strong></p><ul><li>Number of virtual pages (PTEs) = <code>2<sup>40</sup> / 2<sup>12</sup> = 2<sup>28</sup></code> entries.</li><li>Page table size = <code>2<sup>28</sup> × 4 bytes = 2<sup>28</sup> × 2<sup>2</sup> = 2<sup>30</sup> bytes = <strong>1 GB</strong></code> per process.</li></ul><p><strong>(2) Page Size Trade-offs &amp; Linux Queries:</strong> Smaller pages reduce average internal fragmentation (<code>≈ 0.5 × page size</code>) but increase PTE count and page-table memory. Typical page sizes are <strong>4 KB</strong> on x86 and <strong>64 KB</strong> on ARM servers, queried via <code>getpagesize()</code> in C or <code>getconf PAGESIZE</code> in the shell.</p>",
+    "exam_trap": "A flat 1-level page table requires contiguous RAM proportional to the entire virtual address space for every process (1 GB per process here), motivating multi-level, hashed, or inverted page tables."
+  },
+  {
+    "id": "m2_099",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Short Answer",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::short-answer",
+      "priority::must-know",
+      "topic::page-tables"
+    ],
+    "question": "<p>In a <strong>Hashed Page Table</strong> (used for &gt;32-bit address spaces), each hash bucket points to a linked list (chain) to resolve collisions. What are the <strong>3 fields</strong> stored in each chain element, and how does translation proceed?</p>",
+    "hint": "Recall the key compared against the lookup, the mapped physical value returned on a match, and the linked-list link.",
+    "short_answer": "Each chain element stores <strong>3 fields</strong>: (1) <strong>Virtual Page Number (VPN)</strong>, (2) <strong>mapped physical frame number</strong>, and (3) <strong>pointer to the next element</strong> in the linked list.",
+    "explanation": "<p>To translate a virtual address in a per-process hashed page table, the VPN is hashed into the hash table to locate a bucket's linked list. The lookup compares the requested VPN against field (1) of each element along the chain; on a match, field (2) yields the physical frame number, and otherwise traversal follows field (3) (the next pointer).</p><p>A <strong>Clustered Page Table</strong> modifies this design so each chain entry holds a cluster of PTEs for contiguous pages, improving efficiency for sparse address spaces.</p>",
+    "exam_trap": "Do not confuse Hashed Page Table chain elements (VPN, frame number, next pointer — per process) with Inverted Page Table entries (&lt;process-id, page-number&gt; — one global table for the entire system)."
+  },
+  {
+    "id": "m2_029",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "2023-01 · Mock Exam",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::calculation",
+      "priority::must-know",
+      "topic::address-translation"
+    ],
+    "question": "<p>Assuming a <b>1 KB (1024-byte)</b> page size, compute the <b>page number</b> and <b>offset</b> for the following decimal logical address references:<br>(1) <code>4315</code><br>(2) <code>364316</code></p>",
+    "hint": "Divide each address by <code>1024</code>: quotient = page number <code>p</code>, remainder = offset <code>d</code>.",
+    "short_answer": "(1) <b>Page 4, Offset 219</b><br>(2) <b>Page 355, Offset 796</b>",
+    "explanation": "<p>With page size <code>S = 1024</code>:</p><ul><li><b>(1) 4315:</b><br><code>p = ⌊4315 / 1024⌋ = 4</code> (since <code>4 × 1024 = 4096</code>)<br><code>d = 4315 − 4096 = 219</code></li><li><b>(2) 364316:</b><br><code>p = ⌊364316 / 1024⌋ = 355</code> (since <code>355 × 1024 = 363520</code>)<br><code>d = 364316 − 363520 = 796</code></li></ul>",
+    "exam_trap": "Always use <b>1024</b> (<code>2<sup>10</sup></code>), never decimal 1000, for 1 KB, treating the 1 KB page size as 1024 addressable units."
+  },
+  {
+    "id": "m2_030",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Single Choice",
+    "source": "2023-01 · Q15",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::address-translation"
+    ],
+    "question": "<p>Consider a logical address space of <b>128 pages</b> of <b>32 words</b> each, mapped onto a physical memory of <b>16 frames</b>.<br>(1) How many bits are in the <b>logical address</b>?<br>(2) How many bits are in the <b>physical address</b>?</p>",
+    "options": {
+      "A": "1: 13 bits, 2: 9 bits",
+      "B": "1: 13 bits, 2: 10 bits",
+      "C": "1: 12 bits, 2: 9 bits",
+      "D": "1: 12 bits, 2: 10 bits",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<ul><li>Words per page (frame) = <code>32 = 2<sup>5</sup></code> → <b>offset = 5 bits</b>.</li><li>Logical pages = <code>128 = 2<sup>7</sup></code> → <b>logical address = 7 + 5 = 12 bits</b>.</li><li>Physical frames = <code>16 = 2<sup>4</sup></code> → <b>physical address = 4 + 5 = 9 bits</b>.</li></ul>",
+    "exam_trap": "Page size and frame size are always identical, so the <b>offset bit width (5 bits)</b> is shared by both logical and physical addresses."
+  },
+  {
+    "id": "m2_032",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Single Choice",
+    "source": "2024-01 · Q16",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::paging"
+    ],
+    "question": "<p>Consider a process <i>P</i> of size <i>z</i> bytes. A page size of <i>s</i> bytes implies that the process requires <i>n</i> pages, where:</p>",
+    "options": {
+      "A": "n = ⌈z / s⌉",
+      "B": "n = ⌈s / z⌉",
+      "C": "n = ⌈z × s⌉",
+      "D": "n = ⌈z − s⌉",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>Because paging allocates memory in whole fixed-size pages of <i>s</i> bytes, a process of size <i>z</i> needs <b><code>n = ⌈z / s⌉</code></b> pages (rounding up so any trailing partial bytes fit in the last page).</p>",
+    "exam_trap": "Always round <b>up (ceiling)</b>, never down — even 1 extra byte beyond a page boundary requires an entire additional page (causing internal fragmentation)."
+  },
+  {
+    "id": "m2_034",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Single Choice",
+    "source": "Mock Exam",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::fragmentation"
+    ],
+    "question": "<p>When paging is used, if we <b>increase the page size</b>, which of the following best describes the impact on fragmentation?</p>",
+    "options": {
+      "A": "External fragmentation will be reduced.",
+      "B": "External fragmentation will be increased.",
+      "C": "Internal fragmentation will be reduced.",
+      "D": "Internal fragmentation will be increased.",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p>Paging already has zero external fragmentation. Average internal fragmentation is roughly <code>0.5 × page size</code> (wasted space in each process's last page), so increasing the page size <b>increases internal fragmentation</b> (while shrinking page table size and TLB misses).</p>",
+    "exam_trap": "Remember the trade-off of <b>larger pages</b>: smaller page tables and fewer TLB misses, but <b>more internal fragmentation</b> (options A and B are irrelevant because paging has no external fragmentation)."
+  },
+  {
+    "id": "m2_035",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "Mock Exam",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::calculation",
+      "priority::must-know",
+      "topic::fragmentation"
+    ],
+    "question": "<p>Paging avoids external fragmentation, but internal fragmentation still exists. If the page size is <b>1 KB (1024 bytes)</b> and the process size is <b>32,764 bytes</b>, what is the <b>internal fragmentation ratio</b>?</p>",
+    "hint": "Compute <code>pages = ⌈32764 / 1024⌉</code>, <code>allocated = pages × 1024</code>, then <code>(allocated − requested) / allocated</code>.",
+    "short_answer": "<b>4 / 32,768 ≈ 0.0122%</b> (4 bytes wasted out of 32,768 allocated bytes).",
+    "explanation": "<p>1. Pages needed: <code>⌈32,764 / 1,024⌉ = ⌈31.996⌉ = 32 pages</code>.<br>2. Allocated memory: <code>32 × 1,024 = 32,768 bytes</code>.<br>3. Internal fragmentation: <code>32,768 − 32,764 = 4 bytes</code>.<br>4. Fragmentation ratio: <code>4 / 32,768 = 1 / 8,192 ≈ 0.00012207 ≈ <b>0.0122%</b></code>.</p>",
+    "exam_trap": "Check the denominator carefully: use <code>(Allocated − Requested) / Allocated</code> (32,768), not <code>/ Requested</code>, and remember to multiply by 100 when reporting as a percentage."
+  },
+  {
+    "id": "m2_037",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Select ALL That Apply",
+    "source": "Mock Exam · 2025-01 · 2025-04 · 2026-01 · 2026-04",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::page-replacement"
+    ],
+    "question": "<p>Page replacement is important to support over-allocation of memory. Select ALL correct statement(s) for <b>page replacement</b>:</p>",
+    "options": {
+      "A": "A page fault occurs if the referenced page is not in physical memory.",
+      "B": "If there are no free frames on the free-frame list, a victim page must be evicted.",
+      "C": "It is important to replace a page that is unlikely to be referenced again in the immediate future.",
+      "D": "FIFO is the most optimal algorithm for finding a victim page.",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<ul><li><b>A (True):</b> Referencing a non-resident page triggers a page fault trap to the OS.</li><li><b>B (True):</b> When the free-frame list is empty, page replacement selects and evicts a victim frame.</li><li><b>C (True):</b> Minimizing faults means evicting pages not needed soon.</li><li><b>D (False):</b> <b>Optimal (OPT)</b> is optimal; FIFO performs poorly and can even suffer from Belady's anomaly.</li></ul>",
+    "exam_trap": "This is a high-frequency exam question. Remember that <b>Optimal (OPT)</b> minimizes faults, whereas <b>FIFO</b> is suboptimal and false in option D."
+  },
+  {
+    "id": "m2_039",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "Mock Exam",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::calculation",
+      "priority::must-know",
+      "topic::page-replacement"
+    ],
+    "question": "<p>Assume we start with <b>5 free frames</b>. Given the reference string:<br><code>7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1</code><br>Run <b>(1) Optimal</b> and <b>(2) LRU</b>, listing the page numbers that cause page faults and the total fault count for each.</p>",
+    "hint": "Count how many unique pages appear before the final <code>7</code>. There are 6 unique pages <code>{7,0,1,2,3,4}</code> and 5 frames.",
+    "short_answer": "<b>(1) Optimal:</b> <b>7 faults</b> — <code>[7, 0, 1, 2, 3, 4, 7]</code><br><b>(2) LRU:</b> <b>7 faults</b> — <code>[7, 0, 1, 2, 3, 4, 7]</code>",
+    "explanation": "<p>The first 5 distinct pages fill the 5 empty frames: <b>7, 0, 1, 2, 3</b> (5 faults; frames = <code>{7,0,1,2,3}</code>).<br>• At <b>4</b> (6th fault):<br>– <b>Optimal:</b> next uses are <code>2</code>(idx 8), <code>3</code>(9), <code>0</code>(10), <code>1</code>(15), <code>7</code>(19) → evict <b>7</b>. Frames become <code>{4,0,1,2,3}</code>.<br>– <b>LRU:</b> recency order (LRU→MRU) is <code>7, 1, 2, 3, 0</code> → evict <b>7</b>. Frames become <code>{4,0,1,2,3}</code>.<br>• Every access from <code>2, 3, 0, ..., 0, 1</code> hits inside <code>{0,1,2,3,4}</code>.<br>• At final <b>7</b> (7th fault): both evict a page no longer needed (OPT: 4/2/3; LRU: 4), then final <code>0, 1</code> hit → <b>7 faults</b> each.</p>",
+    "exam_trap": "Although this is the standard benchmark reference string (where 3 frames yield FIFO = 15, LRU = 12, OPT = 9), here there are <b>5 frames</b>. Always trace for the specified frame count rather than reciting 3-frame totals from memory."
+  },
+  {
+    "id": "m2_040",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "Mock Exam",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::calculation",
+      "priority::must-know",
+      "topic::multi-level-paging"
+    ],
+    "question": "<p>In <b>three-level paging</b> (<code>| P1 | P2 | P3 | d |</code>), assume <b>128 KB</b> pages and <b>16-byte</b> page table entries on a <b>48-bit</b> virtual address machine. What are the bit widths of <code>P1</code>, <code>P2</code>, <code>P3</code>, and <code>d</code> so that every page table fits into one page?</p>",
+    "hint": "<code>d = log₂(128 KB)</code>; max bits per level = <code>log₂(page_size / PTE_size)</code>; fill <code>P3</code> and <code>P2</code> first, put remainder in <code>P1</code>.",
+    "short_answer": "<b>P1 = 5, P2 = 13, P3 = 13, d = 17</b>",
+    "explanation": "<p>1. Page size = <code>128 KB = 2<sup>17</sup> B</code> → <b><code>d = 17</code> bits</b>.<br>2. Remaining VPN bits = <code>48 − 17 = 31</code> bits.<br>3. PTE size = <code>16 B = 2<sup>4</sup> B</code> → entries per page table = <code>2<sup>17</sup> / 2<sup>4</sup> = 2<sup>13</sup></code> → max <b>13 bits</b> per level.<br>4. Fill inner levels first: <b><code>P3 = 13</code></b>, <b><code>P2 = 13</code></b>.<br>5. Remainder for outer level: <b><code>P1 = 31 − 13 − 13 = 5</code></b> (≤ 13, fits in 1 page).<br>Check: <code>5 + 13 + 13 + 17 = 48</code>.</p>",
+    "exam_trap": "Always fill from the <b>innermost</b> level outward (<code>P3</code>, then <code>P2</code>, remainder to <code>P1</code>); putting the smaller bit count in <code>P3</code> leaves inner tables under-filled."
+  },
+  {
+    "id": "m2_041",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Select ALL That Apply",
+    "source": "2025-01",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::page-tables"
+    ],
+    "question": "<p>Different types of page tables can be implemented. Which page table implementation(s) below create a <b>page table per process</b>?</p>",
+    "options": {
+      "A": "Hashed page tables",
+      "B": "Inverted page tables",
+      "C": "Hierarchical page tables",
+      "D": "None",
+      "E": ""
+    },
+    "correct": "A,C",
+    "explanation": "<p>Both <b>hierarchical (multi-level)</b> and <b>hashed (and clustered)</b> page tables are maintained <b>per process</b>. By contrast, an <b>inverted page table</b> keeps only <b>one global table for the entire system</b> with one entry <code>&lt;pid, page#&gt;</code> per physical frame.</p>",
+    "exam_trap": "Students often forget whether <b>Hashed page tables</b> are global or per-process — they are <b>per-process</b>. Only <b>Inverted</b> page tables are system-wide (one table total)."
+  },
+  {
+    "id": "m2_043",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "2025-01 · 2025-04",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::calculation",
+      "priority::must-know",
+      "topic::address-translation"
+    ],
+    "question": "<p>Given the following Page Table and Physical Memory (page size = <strong>4</strong>), what is the <strong>physical address</strong> for:<br>(1) <strong>logical address 9</strong><br>(2) <strong>logical address 7</strong></p><table style=\"display:inline-table;width:auto;vertical-align:top;margin:8px 18px 8px 0;\"><thead><tr><th colspan=\"2\">Page Table</th></tr><tr><th>Page</th><th>Frame</th></tr></thead><tbody><tr><td>0</td><td>6</td></tr><tr><td>1</td><td>3</td></tr><tr><td>2</td><td>0</td></tr><tr><td>3</td><td>1</td></tr></tbody></table><table style=\"display:inline-table;width:auto;vertical-align:top;margin:8px 18px 8px 0;\"><thead><tr><th colspan=\"2\">Physical Memory (Page Size = 4)</th></tr><tr><th>Frame</th><th>Addresses</th></tr></thead><tbody><tr><td>Frame 0</td><td>0, 1, 2, 3</td></tr><tr><td>Frame 1</td><td>4, 5, 6, 7</td></tr><tr><td>Frame 2</td><td>8, 9, 10, 11</td></tr><tr><td>Frame 3</td><td>12, 13, 14, 15</td></tr></tbody></table>",
+    "hint": "Split each logical address X by page size 4: p = ⌊X / 4⌋, d = X mod 4, look up Frame = PT[p], then compute Frame × 4 + d.",
+    "short_answer": "(1) LA 9 → <strong>PA 1</strong> (page 2 → frame 0, offset 1 → <code>0 × 4 + 1 = 1</code>)<br>(2) LA 7 → <strong>PA 15</strong> (page 1 → frame 3, offset 3 → <code>3 × 4 + 3 = 15</code>)",
+    "explanation": "<p>With page size <code>S = 4</code>, compute <code>p = ⌊LA / 4⌋</code>, <code>d = LA mod 4</code>, and <code>PA = PT[p] × 4 + d</code>:</p><ul><li><strong>(1) LA 9:</strong> <code>p = ⌊9 / 4⌋ = 2</code>, <code>d = 9 mod 4 = 1</code> → Page 2 maps to Frame 0 → <code>PA = 0 × 4 + 1 = <strong>1</strong></code>.</li><li><strong>(2) LA 7:</strong> <code>p = ⌊7 / 4⌋ = 1</code>, <code>d = 7 mod 4 = 3</code> → Page 1 maps to Frame 3 → <code>PA = 3 × 4 + 3 = <strong>15</strong></code>.</li></ul><p><em>(For the Mock Exam variant LA 15: <code>p = 3, d = 3</code> → Frame 1 → <code>PA = 1 × 4 + 3 = 7</code>.)</em></p>",
+    "exam_trap": "Watch 0-based indexing: page 0 covers logical addresses 0..3, so LA 7 is offset 3 of page 1 (not page 2), and Frame 0 maps to physical addresses 0..3 (so 0 × 4 + 1 = 1)."
+  },
+  {
+    "id": "m2_044",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "2025-01 · 2025-04",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::calculation",
+      "priority::must-know",
+      "topic::page-replacement"
+    ],
+    "question": "<p>Assume we start with <b>5 free frames</b>. Given the reference string:<br><code>{13, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 5, 0, 3, 2, 1, 2, 0, 1, 8, 0, 1}</code><br>Run <b>(1) Optimal</b> and <b>(2) LRU</b>, listing the page numbers causing page faults and the total fault count for each.</p>",
+    "hint": "Watch carefully at reference <code>5</code> (index 11): OPT sees page <code>1</code> will be reused later and evicts <code>4</code>, whereas LRU evicts <code>1</code>.",
+    "short_answer": "<b>(1) Optimal:</b> <b>8 faults</b> — <code>[13, 0, 1, 2, 3, 4, 5, 8]</code><br><b>(2) LRU:</b> <b>9 faults</b> — <code>[13, 0, 1, 2, 3, 4, 5, 1, 8]</code>",
+    "explanation": "<p>First 5 distinct pages fill frames: <b>13, 0, 1, 2, 3</b> (5 faults; frames <code>{13,0,1,2,3}</code>).<br>• At <b>4</b> (6th fault): both OPT (13 never used again) and LRU (13 oldest) evict <b>13</b> → <code>{4,0,1,2,3}</code>.<br>• Hits on <code>2, 3, 0</code>.<br>• At <b>5</b> (7th fault):<br>– <b>OPT:</b> <code>4</code> is never used again → evicts <b>4</b> → <code>{5,0,1,2,3}</code>. Then <code>0,3,2,1,2,0,1</code> all hit. Finally <b>8</b> faults (8th fault), <code>0,1</code> hit → <b>8 faults</b>.<br>– <b>LRU:</b> LRU→MRU before <code>5</code> is <code>1, 4, 2, 3, 0</code> → evicts <b>1</b> → <code>{5,0,4,2,3}</code>. Then <code>0,3,2</code> hit, but <b>1</b> faults (8th fault, evicts 4), <code>2,0,1</code> hit, <b>8</b> faults (9th fault, evicts 5), <code>0,1</code> hit → <b>9 faults</b>.</p>",
+    "exam_trap": "Do not assume OPT and LRU match just because there are 5 frames. Here LRU makes a suboptimal eviction at <code>5</code> (evicting <code>1</code> instead of <code>4</code>), adding 1 extra fault."
+  },
+  {
+    "id": "m2_045",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "2025-01 · 2025-04",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::calculation",
+      "priority::must-know",
+      "topic::multi-level-paging"
+    ],
+    "question": "<p>In <b>three-level paging</b> (<code>| P1 | P2 | P3 | d |</code>), assume <b>64 KB</b> pages and <b>16-byte</b> page table entries on a <b>48-bit</b> machine. What are the numbers of bits for <code>P1</code>, <code>P2</code>, <code>P3</code>, and <code>d</code> so that every page table fits into one page?</p>",
+    "hint": "<code>64 KB = 2<sup>16</sup> B</code>, <code>16 B = 2<sup>4</sup> B</code> → max entries/table = <code>2<sup>16</sup>/2<sup>4</sup> = 2<sup>12</sup></code>.",
+    "short_answer": "<b>P1 = 8, P2 = 12, P3 = 12, d = 16</b>",
+    "explanation": "<p>1. Page size = <code>64 KB = 2<sup>16</sup> B</code> → <b><code>d = 16</code> bits</b>.<br>2. Remaining VPN bits = <code>48 − 16 = 32</code> bits.<br>3. PTE size = <code>16 B = 2<sup>4</sup> B</code> → entries per page table = <code>2<sup>16</sup> / 2<sup>4</sup> = 2<sup>12</sup></code> → max <b>12 bits</b> per level.<br>4. Fill inner levels first: <b><code>P3 = 12</code></b>, <b><code>P2 = 12</code></b>.<br>5. Remainder for outer level: <b><code>P1 = 32 − 12 − 12 = 8</code></b> (≤ 12).<br>Check: <code>8 + 12 + 12 + 16 = 48</code>.</p>",
+    "exam_trap": "Double-check powers of 2: <code>64 KB = 2<sup>16</sup></code> (not <code>2<sup>17</sup></code>, which is 128 KB)."
+  },
+  {
+    "id": "m2_047",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Select ALL That Apply",
+    "source": "2026-01",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::tlb"
+    ],
+    "question": "<p>When <b>context-switching</b> from one process to another process, which statement(s) are correct regarding the <b>TLB</b>?</p>",
+    "options": {
+      "A": "The TLB is reloaded from the process state (PCB).",
+      "B": "TLB misses will decrease.",
+      "C": "TLB misses will increase.",
+      "D": "There is no impact on TLB misses.",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>The TLB is not saved/restored in the PCB (A is false). When switching to another process, cached virtual-to-physical mappings belong to the previous process and are flushed (or invalidated for non-global entries), so the new process starts with a cold TLB and <b>TLB misses will increase</b> (C) until the TLB warms up.</p>",
+    "exam_trap": "Even on a select-all-that-apply question, only <b>one</b> option (<b>C</b>) is correct here. The OS restores the page-table base register (PTBR) from the PCB, not the TLB entries."
+  },
+  {
+    "id": "m2_048",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "2026-01 · 2026-04",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::calculation",
+      "priority::must-know",
+      "topic::tlb"
+    ],
+    "question": "<p>In a <b>two-level TLB</b>, hit rate in L1 is <b>98%</b> with a <code>10 ns</code> hit latency; hit rate in L2 is <b>90%</b> with a <code>20 ns</code> hit latency; main memory access takes <code>100 ns</code>. Write the equation and compute the effective time for <b>translating an address</b> (excluding the time for accessing data).</p>",
+    "hint": "Use the course's <b>cumulative</b> 2-level TLB formula: <code>h₁·t₁ + (1−h₁)·h₂·(t₁+t₂) + (1−h₁)(1−h₂)·(t₁+t₂+t_mem)</code>.",
+    "short_answer": "<b>10.60 ns</b><br>Equation: <code>0.98×10 + 0.02×0.90×(10+20) + 0.02×0.10×(10+20+100)</code>",
+    "explanation": "<p>Under the course's <strong>cumulative</strong> 2-level TLB convention (address translation only, excluding data access):</p><p><code>EAT = 0.98 × 10 + (1 − 0.98) × 0.90 × (10 + 20) + (1 − 0.98) × (1 − 0.90) × (10 + 20 + 100)</code><br><code>= 9.80 + 0.018 × 30 + 0.002 × 130 = 9.80 + 0.54 + 0.26 = <strong>10.60 ns</strong></code></p><p><em>No-calculator shortcut:</em> <code>t₁ + (1 − h₁)t₂ + (1 − h₁)(1 − h₂)t_mem = 10 + 0.02(20) + 0.002(100) = 10.60 ns</code>.</p><p><strong>2026-04 variant (L2 hit rate = 96%):</strong> <code>0.98×10 + 0.02×0.96×(10+20) + 0.02×0.04×(10+20+100) = 9.80 + 0.576 + 0.104 = <strong>10.48 ns</strong></code> (shortcut: <code>10 + 0.02(20) + 0.0008(100) = 10.48 ns</code>).</p>",
+    "exam_trap": "Cumulative latency warning: a non-cumulative formula wrongly gives 10.36 ns (or 10.264 ns for the 96% variant). Always write out the full cumulative equation and exclude final data access when requested."
+  },
+  {
+    "id": "m2_049",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "2026-01",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::calculation",
+      "priority::must-know",
+      "topic::page-replacement"
+    ],
+    "question": "<p>In Demand Paging, assume the system starts with <b>5 free frames</b>. Given the reference string:<br><code>{9, 0, 1, 2, 0, 3, 0, 4, 4, 3, 0, 5, 0, 3, 9}</code><br>Run the <b>LRU</b> page replacement algorithm. List the page references that cause page faults in order of occurrence, and the total number of page faults.</p>",
+    "hint": "Track the LRU→MRU queue of 5 frames carefully, paying attention to what gets evicted at <code>4</code> and at <code>5</code>.",
+    "short_answer": "<b>8 page faults:</b> <code>[9, 0, 1, 2, 3, 4, 5, 9]</code>",
+    "explanation": "<p>Step-by-step LRU trace (5 frames, order shown as LRU → MRU):</p><ul><li><code>9, 0, 1, 2</code> → <b>4 faults</b>: <code>[9, 0, 1, 2]</code></li><li><code>0</code> → hit: <code>[9, 1, 2, 0]</code></li><li><code>3</code> → <b>fault (5)</b>: <code>[9, 1, 2, 0, 3]</code></li><li><code>0</code> → hit: <code>[9, 1, 2, 3, 0]</code></li><li><code>4</code> → <b>fault (6)</b>, evict <code>9</code>: <code>[1, 2, 3, 0, 4]</code></li><li><code>4, 3, 0</code> → hit, hit, hit: <code>[1, 2, 4, 3, 0]</code></li><li><code>5</code> → <b>fault (7)</b>, evict <code>1</code>: <code>[2, 4, 3, 0, 5]</code></li><li><code>0, 3</code> → hit, hit: <code>[2, 4, 5, 0, 3]</code></li><li><code>9</code> → <b>fault (8)</b>, evict <code>2</code>: <code>[4, 5, 0, 3, 9]</code></li></ul><p>Total: <b>8 page faults</b> → <code>[9, 0, 1, 2, 3, 4, 5, 9]</code>.</p>",
+    "exam_trap": "Always update recency on a <b>hit</b> as well (for example, hitting <code>0</code> moves it to MRU, exposing <code>9</code> as LRU when <code>4</code> arrives)."
+  },
+  {
+    "id": "m2_050",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "2026-01 · 2026-04",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::calculation",
+      "priority::must-know",
+      "topic::address-translation"
+    ],
+    "question": "<p>Given the following Page Table and Physical Memory (page size = <strong>4</strong>), write down the <strong>content (value)</strong> stored at:<br>(1) <strong>logical address 15</strong><br>(2) <strong>logical address 12</strong></p><table style=\"display:inline-table;width:auto;vertical-align:top;margin:8px 18px 8px 0;\"><thead><tr><th colspan=\"2\">Page Table</th></tr><tr><th>Page</th><th>Frame</th></tr></thead><tbody><tr><td>0</td><td>6</td></tr><tr><td>1</td><td>3</td></tr><tr><td>2</td><td>0</td></tr><tr><td>3</td><td>1</td></tr></tbody></table><table style=\"display:inline-table;width:auto;vertical-align:top;margin:8px 18px 8px 0;\"><thead><tr><th colspan=\"5\">Physical Memory (Page Size = 4)</th></tr><tr><th>Frame (Base)</th><th>+0</th><th>+1</th><th>+2</th><th>+3</th></tr></thead><tbody><tr><td>0 (addr 0)</td><td>a</td><td>b</td><td>c</td><td>d</td></tr><tr><td>1 (addr 4)</td><td>e</td><td>f</td><td>g</td><td>h</td></tr><tr><td>2 (addr 8)</td><td>I</td><td>J</td><td>K</td><td>L</td></tr><tr><td>3 (addr 12)</td><td>M</td><td>N</td><td>o</td><td>p</td></tr></tbody></table>",
+    "hint": "Translate each logical address to its physical address first (p = ⌊LA / 4⌋, d = LA mod 4, PA = PT[p] × 4 + d), then read the stored character.",
+    "short_answer": "(1) LA 15 → <strong><code>h</code></strong> (page 3 → frame 1, offset 3 → PA 7 → <code>h</code>)<br>(2) LA 12 → <strong><code>e</code></strong> (page 3 → frame 1, offset 0 → PA 4 → <code>e</code>)",
+    "explanation": "<p>With page size <code>S = 4</code>, both addresses belong to Page 3, which maps to Frame 1 (base physical address 4):</p><ul><li><strong>(1) LA 15:</strong> <code>p = ⌊15 / 4⌋ = 3</code>, <code>d = 15 mod 4 = 3</code> → Frame 1 → <code>PA = 1 × 4 + 3 = 7</code> → content is <strong><code>h</code></strong>.</li><li><strong>(2) LA 12:</strong> <code>p = ⌊12 / 4⌋ = 3</code>, <code>d = 12 mod 4 = 0</code> → Frame 1 → <code>PA = 1 × 4 + 0 = 4</code> → content is <strong><code>e</code></strong>.</li></ul>",
+    "exam_trap": "Check whether the prompt asks for the physical address (7 or 4) or the stored content (h or e), and watch for off-by-one errors: PA 4 is offset +0 of Frame 1 (e), not offset +3 of Frame 0 (d)."
+  },
+  {
+    "id": "m2_051",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Reasoning",
+    "source": "2026-01 · 2026-04",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::reasoning",
+      "priority::must-know",
+      "topic::page-replacement"
+    ],
+    "question": "<p>The <b>Clock (Second-Chance)</b> algorithm used in page replacement is described as an approximate algorithm.<br>(1) What algorithm is it approximating?<br>(2) Describe a scenario where it may not make the best decision because it misses key information.<br>(3) Propose one solution to this problem.</p>",
+    "hint": "Think about what a single <b>1-bit reference bit</b> fails to capture about recency, access frequency, and whether a page is dirty.",
+    "short_answer": "<b>(1)</b> Approximates <b>LRU</b>.<br><b>(2)</b> With only a 1-bit reference bit, Clock cannot distinguish <i>when</i> or <i>how frequently</i> pages were accessed (nor whether they are dirty): a cold page accessed once just before the hand sweeps has <code>ref=1</code>, looking identical to a hot page used continuously — or if all pages have <code>ref=1</code>, Clock clears them all and degenerates to FIFO.<br><b>(3)</b> Use <b>Linux's Active / Inactive two-list scheme</b> (promoting pages only on repeated access and reclaiming victims from the tail of the Inactive list), check the <b>dirty (modify) bit</b> to prefer evicting clean pages over dirty pages (avoiding disk writeback), or track multi-step recency / idle time via periodic scans or timestamps.",
+    "explanation": "<ul><li><b>What it approximates:</b> <b>LRU (Least Recently Used)</b>, because exact LRU requires costly per-reference hardware timestamps or stack updates.</li><li><b>Failure scenario:</b> A 1-bit reference flag collapses all recent accesses into a binary <code>0/1</code>. Example: Page A was accessed 1,000 times recently, while Page B was accessed once just before the clock sweep; both have <code>ref = 1</code>, so on the next pass Clock may evict hot Page A before cold Page B. Similarly, if all frames have <code>ref = 1</code>, Clock wipes every bit in one full loop and degrades to FIFO, ignoring recency and ignoring whether evicting a dirty page costs an expensive disk write.</li><li><b>Solutions:</b> (a) <b>Linux's Active / Inactive two-list scheme</b> (promoting pages to Active only on repeated access and reclaiming victims from the tail of the Inactive list); (b) checking the <b>dirty (modify) bit</b> to prefer evicting clean pages over dirty pages to avoid disk writeback; or (c) tracking multi-step recency / idle time via periodic scans or timestamps.</li></ul>",
+    "exam_trap": "Some exam variants ask for all three parts (approximated algorithm, failure scenario, and solution), while shorter variants focus solely on the failure scenario. For Part (3), lead with <b>Linux's Active / Inactive two-list scheme</b>, checking the <b>dirty (modify) bit</b> to prefer clean victims, or periodic idle-time / timestamp recency tracking."
+  },
+  {
+    "id": "m2_053",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "2026-04",
+    "tags": [
+      "mod::2",
+      "source::past-exam",
+      "type::calculation",
+      "priority::must-know",
+      "topic::page-replacement"
+    ],
+    "question": "<p>In Demand Paging, assume the system starts with <b>6 free frames</b>. Given the reference string:<br><code>{6, 9, 0, 1, 2, 0, 3, 0, 4, 4, 3, 0, 5, 0, 3, 7}</code><br>Run the <b>LRU</b> page replacement algorithm. List the total number of page faults and the page references that cause page faults in order of occurrence.</p>",
+    "hint": "Track the 6-frame LRU→MRU queue step by step and check whether any evicted page is referenced again.",
+    "short_answer": "<b>9 page faults:</b> <code>[6, 9, 0, 1, 2, 3, 4, 5, 7]</code>",
+    "explanation": "<p>Step-by-step LRU trace (6 frames, LRU → MRU):</p><ul><li><code>6, 9, 0, 1, 2</code> → <b>5 faults</b>: <code>[6, 9, 0, 1, 2]</code></li><li><code>0</code> → hit: <code>[6, 9, 1, 2, 0]</code></li><li><code>3</code> → <b>fault (6)</b>: <code>[6, 9, 1, 2, 0, 3]</code></li><li><code>0</code> → hit: <code>[6, 9, 1, 2, 3, 0]</code></li><li><code>4</code> → <b>fault (7)</b>, evict <code>6</code>: <code>[9, 1, 2, 3, 0, 4]</code></li><li><code>4, 3, 0</code> → hit, hit, hit: <code>[9, 1, 2, 4, 3, 0]</code></li><li><code>5</code> → <b>fault (8)</b>, evict <code>9</code>: <code>[1, 2, 4, 3, 0, 5]</code></li><li><code>0, 3</code> → hit, hit: <code>[1, 2, 4, 5, 0, 3]</code></li><li><code>7</code> → <b>fault (9)</b>, evict <code>1</code>: <code>[2, 4, 5, 0, 3, 7]</code></li></ul><p>Every single fault is a compulsory (first-time) miss on each of the 9 unique pages → <b>9 page faults</b>: <code>[6, 9, 0, 1, 2, 3, 4, 5, 7]</code>.</p>",
+    "exam_trap": "With 6 frames and a final access to a brand-new page <code>7</code>, none of the evicted pages are referenced again, so only the 9 distinct pages cause compulsory faults."
+  },
+  {
+    "id": "m2_055",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Select ALL That Apply",
+    "source": "Midterm · Q7",
+    "tags": [
+      "mod::2",
+      "source::midterm",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::tlb"
+    ],
+    "question": "<p>Paging and TLB are important for Virtual Memory. Choose ALL correct answer(s):</p>",
+    "options": {
+      "A": "The TLB caches recent page-to-frame translations.",
+      "B": "On a TLB miss, the MMU walks the in-memory page table at extra cost.",
+      "C": "For a <code>2<sup>n</sup></code>-byte page, the low <em>n</em> bits of a logical address are the offset.",
+      "D": "A TLB hit still needs one extra main-memory access to the page table.",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<ul><li><b>A (True):</b> The TLB is a fast hardware cache holding recent <code>(page → frame)</code> mappings.</li><li><b>B (True):</b> On a TLB miss, the page table in main memory must be walked at main-memory latency cost.</li><li><b>C (True):</b> For a <code>2<sup>n</sup></code>-byte page, the low <code>n</code> bits give the offset <code>d</code>, copied unchanged to the physical address.</li><li><b>D (False):</b> The purpose of a TLB hit is <b>eliminating</b> the in-memory page table access (leaving only the data access itself).</li></ul>",
+    "exam_trap": "Under strict all-or-nothing grading, verify option D carefully: a TLB hit requires <b>zero</b> page-table accesses in main memory."
+  },
+  {
+    "id": "m2_056",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Select ALL That Apply",
+    "source": "Midterm · Q8",
+    "tags": [
+      "mod::2",
+      "source::midterm",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::page-tables"
+    ],
+    "question": "<p>Different page-table structures (hierarchical, hashed, inverted) can be used. Choose ALL correct answer(s):</p>",
+    "options": {
+      "A": "Multi-level page tables can avoid allocating entries for unused regions.",
+      "B": "Inverted tables save memory but need a search to look up.",
+      "C": "Hashed page tables suit sparse, large address spaces.",
+      "D": "A single-level page table is practical for 64-bit spaces with 4 KB pages.",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<ul><li><b>A (True):</b> Hierarchical page tables only allocate inner sub-tables for active virtual regions.</li><li><b>B (True):</b> One global inverted page table (one entry per physical frame) saves substantial memory, at the cost of searching for <code>&lt;pid, p&gt;</code> on lookup.</li><li><b>C (True):</b> Hashed (and clustered) page tables handle large (&gt;32-bit), sparse address spaces efficiently.</li><li><b>D (False):</b> A 64-bit space with 4 KB (<code>2<sup>12</sup></code>) pages has <code>2<sup>52</sup></code> entries — petabytes per process, which is impractical.</li></ul>",
+    "exam_trap": "Verify the numbers for D: <code>2<sup>64</sup> / 2<sup>12</sup> = 2<sup>52</sup></code> PTEs per process — even with 4-byte PTEs that is <code>2<sup>54</sup> B = 16 PiB</code> per process."
+  },
+  {
+    "id": "m2_057",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Select ALL That Apply",
+    "source": "Midterm · Q9",
+    "tags": [
+      "mod::2",
+      "source::midterm",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::page-replacement"
+    ],
+    "question": "<p>Choose ALL correct answer(s) for <b>page-replacement algorithms</b>:</p>",
+    "options": {
+      "A": "OPT evicts the page not used for the longest time in the future.",
+      "B": "LRU, being a stack algorithm, can still suffer Belady's anomaly.",
+      "C": "FIFO can also exhibit Belady's anomaly.",
+      "D": "The clock algorithm approximates LRU via a reference bit.",
+      "E": ""
+    },
+    "correct": "A,C,D",
+    "explanation": "<ul><li><b>A (True):</b> Definition of Belady's optimal algorithm.</li><li><b>B (False):</b> Because LRU is a <b>stack algorithm</b> (satisfying the inclusion property: pages in <i>N</i> frames ⊆ pages in <i>N+1</i> frames), LRU can <b>never</b> suffer from Belady's anomaly.</li><li><b>C (True):</b> FIFO is non-stack and exhibits Belady's anomaly (e.g., <code>1 2 3 4 1 2 5 1 2 3 4 5</code>: 3 frames = 9 faults, 4 frames = 10 faults).</li><li><b>D (True):</b> Clock / Second-Chance approximates LRU using a 1-bit hardware reference bit.</li></ul>",
+    "exam_trap": "Watch for the misleading phrasing in B (<i>'being a stack algorithm, can still suffer...'</i>): satisfying the stack (inclusion) property is precisely the mathematical reason that LRU and OPT can <b>never</b> suffer Belady's anomaly."
+  },
+  {
+    "id": "m2_058",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Select ALL That Apply",
+    "source": "Midterm · Q10",
+    "tags": [
+      "mod::2",
+      "source::midterm",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::thrashing"
+    ],
+    "question": "<p>Which option(s) are correct about <b>demand paging and thrashing</b>?</p>",
+    "options": {
+      "A": "If the summed working sets exceed available frames, thrashing is likely.",
+      "B": "A fault on a valid non-resident page fetches it and restarts the instruction.",
+      "C": "Thrashing is high CPU utilization with low paging activity.",
+      "D": "The working-set model estimates active pages over a window Δ.",
+      "E": ""
+    },
+    "correct": "A,B,D",
+    "explanation": "<ul><li><b>A (True):</b> When <code>Σ WSS<sub>i</sub> &gt; available frames</code>, processes constantly steal and evict active pages, leading to thrashing.</li><li><b>B (True):</b> Page-fault handling reads the page from disk, updates the PTE, and restarts the interrupted instruction.</li><li><b>C (False):</b> Thrashing is the opposite — <b>low CPU utilization</b> with <b>high disk/paging activity</b>.</li><li><b>D (True):</b> Working set <code>W(t, Δ)</code> is the set of distinct pages referenced in the last <code>Δ</code> references.</li></ul>",
+    "exam_trap": "Thrashing is characterized by <b>low CPU utilization and high paging/disk I/O</b>. Never confuse heavy paging activity with high CPU utilization."
+  },
+  {
+    "id": "m2_059",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "Midterm · Q12",
+    "tags": [
+      "mod::2",
+      "source::midterm",
+      "type::calculation",
+      "priority::must-know",
+      "topic::address-translation"
+    ],
+    "question": "<p>A system uses <b>16 KB</b> pages and a single-level page table. The CPU issues the decimal logical address <b><code>1,200,000</code></b>. Determine the <b>page number <code>p</code></b>, the <b>offset <code>d</code></b>, and the <b>physical address formula</b> in terms of <code>PFN[p]</code>.</p>",
+    "hint": "First convert <code>16 KB</code> to bytes (<code>16 × 1024 = 16,384 = 2<sup>14</sup></code>), then compute integer division and modulo on <code>1,200,000</code>.",
+    "short_answer": "<b>p = 73</b>, <b>d = 3,968</b><br><b>PA = PFN[73] × 16,384 + 3,968</b>",
+    "explanation": "<p>1. Page size = <code>16 KB = 16 × 1,024 = 16,384 bytes (2<sup>14</sup> B)</code>.<br>2. Page number: <code>p = ⌊1,200,000 / 16,384⌋ = <b>73</b></code><br>Check: <code>73 × 16,384 = 1,196,032</code>.<br>3. Page offset: <code>d = 1,200,000 − 1,196,032 = <b>3,968</b></code>.<br>4. Physical address: <code>PA = PFN[73] × 16,384 + 3,968</code>.</p>",
+    "exam_trap": "Always convert binary kilobytes using <code>16 × 1,024 = 16,384</code> (not decimal <code>16,000</code>) when deriving <code>(p = 73, d = 3,968)</code>, then substitute the given <code>PFN[73]</code> from the page table."
+  },
+  {
+    "id": "m2_060",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "Midterm · Q14",
+    "tags": [
+      "mod::2",
+      "source::midterm",
+      "type::calculation",
+      "priority::must-know",
+      "topic::tlb"
+    ],
+    "question": "<p><b>EAT with a two-level TLB:</b> The L1 TLB has a <b>90%</b> hit rate and a <code>10 ns</code> lookup. The L2 TLB has an <b>85%</b> hit rate and a <code>30 ns</code> lookup. Reading from a single-level page table in memory adds <code>100 ns</code>. Compute the <b>Effective Access Time</b> without the data access.</p>",
+    "hint": "Use the course's <b>cumulative</b> 2-level TLB formula: <code>h₁·t₁ + (1−h₁)·h₂·(t₁+t₂) + (1−h₁)(1−h₂)·(t₁+t₂+t_mem)</code>.",
+    "short_answer": "<b>14.5 ns</b>",
+    "explanation": "<p>Under the course's <b>cumulative</b> 2-level TLB convention (address translation only, excluding final data access):<br><code>EAT = 0.90 × 10 + (1 − 0.90) × 0.85 × (10 + 30) + (1 − 0.90) × (1 − 0.85) × (10 + 30 + 100)</code><br><code>= 9.0 + 0.085 × 40 + 0.015 × 140</code><br><code>= 9.0 + 3.4 + 2.1 = <b>14.5 ns</b></code><br><i>(Equivalent shortcut: <code>10 + 0.10(30) + 0.015(100) = 14.5 ns</code>.)</i></p>",
+    "exam_trap": "<b>Cumulative latency warning:</b> The phrasing <i>'adds 100 ns'</i> reflects serial, cumulative lookups. Dropping the prior L1/L2 lookup latencies yields an incorrect non-cumulative result of <code>13.05 ns</code>."
+  },
+  {
+    "id": "m2_061",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "Midterm · Q15",
+    "tags": [
+      "mod::2",
+      "source::midterm",
+      "type::calculation",
+      "priority::must-know",
+      "topic::demand-paging"
+    ],
+    "question": "<p><b>Cost of demand paging:</b> A memory access takes <code>100 ns</code>, while servicing a page fault takes <code>5 ms</code>.<br>(a) Compute the EAT at a fault rate of <code>p = 0.0002</code>.<br>(b) What is the largest <code>p</code> that keeps the EAT at or below <code>110 ns</code>?</p>",
+    "hint": "Convert <code>5 ms</code> to nanoseconds first (<code>5,000,000 ns</code>), then use <code>EAT = (1 − p)·T_mem + p·T_fault</code>.",
+    "short_answer": "<b>(a) 1,099.98 ns</b><br><b>(b) <code>p ≤ 10 / 4,999,900 = 1 / 499,990 ≈ 2.00 × 10<sup>−6</sup></code></b>",
+    "explanation": "<p>Convert units: <code>T_mem = 100 ns</code>, <code>T_fault = 5 ms = 5,000,000 ns</code>.<br><b>(a)</b> At <code>p = 0.0002</code>:<br><code>EAT = (1 − 0.0002) × 100 + 0.0002 × 5,000,000</code><br><code>= 99.98 + 1,000 = <b>1,099.98 ns</b></code> (~11× slowdown).<br><b>(b)</b> Solve <code>(1 − p)·100 + p·5,000,000 ≤ 110</code>:<br><code>100 + p·(4,999,900) ≤ 110</code><br><code>p ≤ 10 / 4,999,900 = 1 / 499,990 ≈ <b>2.00004 × 10<sup>−6</sup></b></code> (at most ~1 fault per 500,000 accesses).</p>",
+    "exam_trap": "<b>Unit conversion pitfall:</b> <code>1 ms = 10<sup>6</sup> ns</code> (not <code>10<sup>3</sup> ns</code>, which is one microsecond). Also keep the <code>(1 − p)</code> factor in part (a): <code>0.9998 × 100 = 99.98</code>, giving <code>1,099.98 ns</code> rather than <code>1,100 ns</code>."
+  },
+  {
+    "id": "m2_062",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "Midterm · Q16",
+    "tags": [
+      "mod::2",
+      "source::midterm",
+      "type::calculation",
+      "priority::must-know",
+      "topic::page-replacement"
+    ],
+    "question": "<p>The page reference string is <code>1 2 3 4 1 2 5 1 2 3 4 5</code>. The system has <b>3 frames</b>, and all frames start empty. For <b>LRU</b>, write the <b>number of page faults</b> and the <b>references that cause page faults</b> (in order).</p>",
+    "hint": "Track the 3-element LRU→MRU queue at every step; only steps 8 and 9 (<code>1, 2</code> after <code>5</code>) are hits.",
+    "short_answer": "<b>10 page faults:</b> <code>1, 2, 3, 4, 1, 2, 5, 3, 4, 5</code>",
+    "explanation": "<p>Step-by-step LRU trace (3 frames, shown as LRU → MRU):</p><ol><li><code>1</code> → <b>fault</b> <code>[1]</code></li><li><code>2</code> → <b>fault</b> <code>[1, 2]</code></li><li><code>3</code> → <b>fault</b> <code>[1, 2, 3]</code></li><li><code>4</code> → <b>fault</b> (evict 1) <code>[2, 3, 4]</code></li><li><code>1</code> → <b>fault</b> (evict 2) <code>[3, 4, 1]</code></li><li><code>2</code> → <b>fault</b> (evict 3) <code>[4, 1, 2]</code></li><li><code>5</code> → <b>fault</b> (evict 4) <code>[1, 2, 5]</code></li><li><code>1</code> → hit <code>[2, 5, 1]</code></li><li><code>2</code> → hit <code>[5, 1, 2]</code></li><li><code>3</code> → <b>fault</b> (evict 5) <code>[1, 2, 3]</code></li><li><code>4</code> → <b>fault</b> (evict 1) <code>[2, 3, 4]</code></li><li><code>5</code> → <b>fault</b> (evict 2) <code>[3, 4, 5]</code></li></ol><p>Total = <b>10 faults</b>: <code>1, 2, 3, 4, 1, 2, 5, 3, 4, 5</code>.</p>",
+    "exam_trap": "<b>Belady string pitfall:</b> This is the classic Belady's anomaly string (<code>1 2 3 4 1 2 5 1 2 3 4 5</code>), where <i>FIFO</i> with 3 frames produces <b>9</b> faults. Do not write 9 by reflex: under <b>LRU</b> with 3 frames, steps 8 and 9 update recency so that <code>5</code> is evicted at step 10, producing <b>10 faults</b>."
+  },
+  {
+    "id": "m2_063",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Single Choice",
+    "source": "Quiz 5",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::page-tables"
+    ],
+    "question": "<p>What is the <b>primary purpose of the page table</b> in a virtual memory system?</p>",
+    "options": {
+      "A": "To map virtual addresses (pages) to physical addresses (frames)",
+      "B": "To allocate contiguous memory blocks",
+      "C": "To map physical addresses to virtual addresses",
+      "D": "To swap pages in and out of memory",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>A page table maps each logical/virtual page number <code>p</code> to its corresponding physical frame number (PFN) in main memory, along with metadata bits (present/valid, dirty, permissions).</p>",
+    "exam_trap": "Do not pick C — standard page tables map <b>virtual → physical</b> (even inverted page tables exist to serve virtual→physical lookups by searching <code>&lt;pid, p&gt;</code>)."
+  },
+  {
+    "id": "m2_064",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Single Choice",
+    "source": "Quiz 5",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::linux-tools"
+    ],
+    "question": "<p>Which Linux command is useful for checking <b>page faults, swap usage, and memory allocation</b> information?</p>",
+    "options": {
+      "A": "df",
+      "B": "ps",
+      "C": "vmstat",
+      "D": "du",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><b><code>vmstat</code></b> reports virtual memory statistics including free/buff/cache RAM, swap usage (<code>swpd</code>, <code>si</code>, <code>so</code>), I/O, and CPU stats. (<code>df</code> and <code>du</code> inspect disk/filesystem space; <code>ps</code> lists processes.)</p>",
+    "exam_trap": "Distinguish Linux monitoring utilities: <code>vmstat</code> reports system-wide memory, swap, and paging statistics (alongside <code>perf</code> and <code>time</code> for measuring process page faults), whereas <code>df</code> and <code>du</code> inspect disk space and <code>ps</code> lists processes."
+  },
+  {
+    "id": "m2_065",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Single Choice",
+    "source": "Quiz 5",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::kernel-allocators"
+    ],
+    "question": "<p>Which memory allocation algorithm is used by the <b>Linux kernel</b> as its <b>physical frame allocator</b>?</p>",
+    "options": {
+      "A": "Buddy system",
+      "B": "Best Fit",
+      "C": "First Fit",
+      "D": "Optimal",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>The Linux kernel uses the <b>Buddy system</b> to manage physical page frames in power-of-2 sizes (<code>4 KB, 8 KB, 16 KB, ...</code>), supporting fast splitting and buddy coalescing. The SLAB allocator sits on top of Buddy for small kernel objects.</p>",
+    "exam_trap": "Remember the Linux allocator stack: <b>Buddy system</b> (physical frames, powers of 2) → <b>SLAB allocator</b> (fixed-size kernel objects) vs. user-space <b><code>ptmalloc</code></b> (<code>brk</code>/<code>mmap</code>)."
+  },
+  {
+    "id": "m2_066",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Single Choice",
+    "source": "Quiz 5",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::demand-paging"
+    ],
+    "question": "<p>Memory access time is <code>100 ns</code>, page fault service time is <code>8 ms</code>, and the page fault probability is <b><code>0.1%</code></b>. What is the <b>Effective Access Time (EAT)</b>?</p>",
+    "options": {
+      "A": "8 ms",
+      "B": "800 ns",
+      "C": "8099.9 ns",
+      "D": "100 ns",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>Convert units: <code>8 ms = 8,000,000 ns</code>; <code>p = 0.1% = 0.001</code>.<br><code>EAT = (1 − 0.001) × 100 + 0.001 × 8,000,000 = 99.9 + 8,000 = <b>8,099.9 ns</b></code> (~81× slowdown).</p>",
+    "exam_trap": "<b>Two common arithmetic errors:</b> (1) <code>0.1% = 0.001</code>, not <code>0.1</code>; (2) <code>8 ms = 8 × 10<sup>6</sup> ns</code>, not <code>8,000 ns</code>."
+  },
+  {
+    "id": "m2_067",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 5",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::address-translation"
+    ],
+    "question": "<p>Which statement(s) about the <b>page offset <code>d</code></b> are true?</p>",
+    "options": {
+      "A": "The offset indexes the page table.",
+      "B": "For a <code>2<sup>n</sup></code>-byte page, the offset is the low <em>n</em> bits.",
+      "C": "The offset is copied to the physical address unchanged.",
+      "D": "The offset selects the frame.",
+      "E": ""
+    },
+    "correct": "B,C",
+    "explanation": "<p>In an <i>m</i>-bit virtual address with a <code>2<sup>n</sup></code>-byte page, the <b>high <code>m − n</code> bits</b> form the page number <code>p</code> (which indexes the page table to select the frame), while the <b>low <code>n</code> bits</b> form the page offset <code>d</code> (B), which is copied unchanged into the physical address (C).</p>",
+    "exam_trap": "Never confuse <code>p</code> (high bits → indexes page table → selects frame) with <code>d</code> (low bits → byte offset inside the frame, copied unchanged)."
+  },
+  {
+    "id": "m2_068",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Single Choice",
+    "source": "Quiz 5",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::tlb"
+    ],
+    "question": "<p>What is a <b>Translation Lookaside Buffer (TLB)</b> used for in memory management?</p>",
+    "options": {
+      "A": "To cache page table entries for faster memory address translation",
+      "B": "To store kernel logs for reference",
+      "C": "To allocate virtual memory dynamically",
+      "D": "To speed up access to disk storage",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>The TLB is a small, fast associative hardware cache inside or beside the MMU that caches recent page table entries (<code>p → frame</code>) so address translation avoids an extra main-memory access on every TLB hit.</p>",
+    "exam_trap": "Remember that the TLB caches <b>address translations (PTEs)</b> — not actual program data (which resides in the CPU L1/L2/L3 cache) and not disk blocks (which reside in the page cache)."
+  },
+  {
+    "id": "m2_069",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 5",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::demand-paging"
+    ],
+    "question": "<p>On a <b>page fault to a valid but non-resident page</b>, which of the following occur?</p>",
+    "options": {
+      "A": "The process is terminated immediately.",
+      "B": "The reference is discarded and the program continues.",
+      "C": "The OS finds a free frame (or selects a victim frame).",
+      "D": "The page is read from disk and the faulting instruction is restarted.",
+      "E": ""
+    },
+    "correct": "C,D",
+    "explanation": "<p>In demand paging, accessing a valid page whose present/valid bit is <code>i</code> (0) traps to the OS kernel (a normal <strong>page fault</strong>, not a crash or segmentation fault). Once the OS verifies the reference is valid, it locates a free frame or selects a victim frame (C), schedules a disk read to load the page from backing store, updates the PTE valid bit and frame number, and restarts the interrupted instruction transparently (D). Process termination (A) occurs only for an <em>invalid</em> memory reference or permission violation.</p>",
+    "exam_trap": "Distinguish the two invalid-PTE cases: an illegal address or permission violation terminates the process (SIGSEGV), whereas a valid non-resident page is routine demand paging — the kernel fetches the page from backing store and restarts the instruction."
+  },
+  {
+    "id": "m2_071",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Single Choice",
+    "source": "Quiz 5",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::page-replacement"
+    ],
+    "question": "<p>Which page-table bit avoids writing an <b>unmodified victim page</b> back to disk during page replacement?</p>",
+    "options": {
+      "A": "Reference bit",
+      "B": "Dirty (modify) bit",
+      "C": "Present bit",
+      "D": "Access bit",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>The hardware sets the <b>dirty (modify) bit</b> whenever a page is written to. On eviction, only pages with <code>dirty = 1</code> need to be written back to backing store; clean pages (<code>dirty = 0</code>) still match disk and are simply discarded, cutting disk I/O in half on average.</p>",
+    "exam_trap": "Don't confuse the 3 PTE bits: <b>Present/Valid bit</b> = in RAM?; <b>Reference/Access bit</b> = used recently (for Clock/LRU)?; <b>Dirty/Modify bit</b> = written to (must write back on eviction)?"
+  },
+  {
+    "id": "m2_072",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Single Choice",
+    "source": "Quiz 5",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::kernel-allocators"
+    ],
+    "question": "<p>In Linux, the <b>SLAB allocator</b> tracks each slab's status. Which of the following is <b>NOT</b> a valid slab status?</p>",
+    "options": {
+      "A": "Partial",
+      "B": "Empty",
+      "C": "Available",
+      "D": "Full",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>A Linux slab exists in exactly one of three states: <b>Full</b> (all objects allocated), <b>Partial</b> (some allocated, some free), or <b>Empty</b> (all objects free). <b><code>Available</code></b> is not a valid slab status.</p>",
+    "exam_trap": "Memorize both the 3 states (<code>Full</code>, <code>Partial</code>, <code>Empty</code>) and the allocation search order: <b>Partial → Empty → allocate new slab from Buddy</b>."
+  },
+  {
+    "id": "m2_073",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::kernel-allocators"
+    ],
+    "question": "<p>When the Linux <b>SLAB allocator</b> receives a request for a new kernel object (e.g., an <code>inode</code>), in what order does it search for a free slot in the object's slab cache?</p>",
+    "options": {
+      "A": "Empty slab → Partial slab → Allocate new slab from Buddy",
+      "B": "Partial slab → Empty slab → Allocate new slab from Buddy",
+      "C": "Full slab → Partial slab → Empty slab",
+      "D": "Buddy system directly → Partial slab → Empty slab",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>SLAB always tries a <b>Partial</b> slab first (to pack active slabs tightly and keep empty slabs reclaimable), falls back to an <b>Empty</b> slab if no partial slab exists, and only requests a <b>new slab</b> from the Buddy allocator if neither exists.</p>",
+    "exam_trap": "Do not pick A (Empty first). Filling <b>Partial</b> slabs first avoids splitting unused Empty slabs so Empty slabs can be returned to the Buddy system under memory pressure."
+  },
+  {
+    "id": "m2_074",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::vm-syscalls"
+    ],
+    "question": "<p>Which Linux virtual-memory system call reports whether pages of the calling process's virtual address space are currently <b>resident in physical RAM</b>?</p>",
+    "options": {
+      "A": "msync()",
+      "B": "mprotect()",
+      "C": "mincore()",
+      "D": "sbrk()",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>• <b><code>mincore(addr, len, vec)</code>:</b> fills <code>vec</code> indicating whether each page is resident in core (RAM).<br>• <code>msync()</code>: flushes dirty <code>mmap</code>-ed file pages to backing store.<br>• <code>mprotect()</code>: changes page protection flags (<code>PROT_*</code>).<br>• <code>sbrk()</code>: increments the heap breakpoint.</p>",
+    "exam_trap": "Mnemonic: <code>m-in-core</code> stands for 'memory <b>in core</b> (physical RAM)'."
+  },
+  {
+    "id": "m2_076",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::huge-pages"
+    ],
+    "question": "<p>Select ALL true statements about <b>Huge Pages</b> in Linux:</p>",
+    "options": {
+      "A": "Huge pages reduce TLB misses and page-table walks for large-footprint applications (e.g., databases, HPC, ML).",
+      "B": "Transparent Huge Pages (THP) allow the kernel to automatically promote or collapse pages and can be hinted with <code>madvise(MADV_HUGEPAGE)</code>.",
+      "C": "<code>hugetlbfs</code> requires explicit reservation of a huge-page pool and is requested via <code>mmap(..., MAP_HUGETLB, ...)</code>.",
+      "D": "Huge pages completely eliminate internal fragmentation.",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<ul><li><b>A (True):</b> Fewer pages cover the same footprint, yielding dramatically higher TLB reach and fewer page walks.</li><li><b>B (True):</b> THP works transparently (configured via <code>/sys/.../transparent_hugepage</code> or <code>madvise(MADV_HUGEPAGE)</code>).</li><li><b>C (True):</b> Explicit <code>hugetlbfs</code> reserves a fixed pool (inspect <code>HugePages_Total</code> / <code>HugePages_Free</code> in <code>/proc/meminfo</code>) and allocates via <code>mmap(..., MAP_HUGETLB, ...)</code>.</li><li><b>D (False):</b> Larger pages <b>increase</b> internal fragmentation, memory bloat, and page-fault/zeroing cost.</li></ul>",
+    "exam_trap": "<b><code>/proc/meminfo</code> diagnostic:</b> If <code>HugePages_Total: 0</code> and <code>HugePages_Free: 0</code>, explicit <code>mmap(..., MAP_HUGETLB)</code> requests will <b>fail</b> until an administrator pre-allocates huge pages."
+  },
+  {
+    "id": "m2_077",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::multi-select",
+      "priority::high-yield",
+      "topic::page-tables"
+    ],
+    "question": "<p>Select ALL true statements about <b>modern page table designs and ARMv8</b>:</p>",
+    "options": {
+      "A": "On ARMv8, a 4-level page table for 4 KiB pages uses a 12-bit offset and four 9-bit page-table indices (48-bit VA).",
+      "B": "In an ARMv8 TLB entry, <code>XN</code> stands for Execute Never and <code>nG</code> decides whether the entry is global or process-specific.",
+      "C": "Clustered page tables modify hashed page tables by storing a cluster of PTEs for contiguous pages per entry, suiting sparse address spaces.",
+      "D": "Inverted page tables allocate one page table per running process.",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<ul><li><b>A (True):</b> A 4 KiB page has a 12-bit offset; with 8-byte (64-bit) PTEs, <code>4096/8 = 512 = 2<sup>9</sup></code> entries per table, yielding <code>9|9|9|9|12 = 48 bits</code>.</li><li><b>B (True):</b> ARMv8 TLB entry attributes include upper flags <code>XN</code> (Execute Never) and <code>PXN</code> (Privileged XN), and lower flags <code>AF</code> (Access Flag), <code>AP</code> (Access Permissions), and <code>nG</code> (non-Global).</li><li><b>C (True):</b> Clustered page tables (Talluri et al.) pack multiple contiguous PTEs per hash-table entry for sparse address spaces.</li><li><b>D (False):</b> Inverted page tables use only <b>one system-wide page table</b>.</li></ul>",
+    "exam_trap": "ARMv8 TLB entry attributes: <code>XN</code> (Execute Never), <code>PXN</code> (Privileged Execute Never), <code>AF</code> (Access Flag), <code>AP</code> (Access Permissions), and <code>nG</code> (non-Global, distinguishing process-specific from global entries)."
+  },
+  {
+    "id": "m2_078",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::multi-select",
+      "priority::high-yield",
+      "topic::linux-vm"
+    ],
+    "question": "<p>Select ALL true statements about <b>Linux page reclamation, frame allocation, and user-space allocators</b>:</p>",
+    "options": {
+      "A": "In Linux's active/inactive list scheme, newly referenced pages have their access bit set to 1 and are placed at the rear of the active list.",
+      "B": "Global page replacement generally performs better and is more common than local replacement, though a process's performance depends on other processes.",
+      "C": "In user-space <code>malloc</code> (e.g., glibc <code>ptmalloc</code>), small requests come from the heap (<code>brk</code>/<code>sbrk</code>), while large requests (&gt; ~128 KB) use a fresh <code>mmap</code> returned to the OS on <code>free</code>.",
+      "D": "Equal and proportional frame allocation automatically account for process priority and actual working-set usage.",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<ul><li><b>A (True):</b> Under Linux's Active/Inactive lists, new or referenced pages get <code>access bit = 1</code> and join the rear of the active list; periodically access bits clear and pages at the front migrate to the inactive list for reclamation.</li><li><b>B (True):</b> Global replacement allows stealing frames across processes, yielding higher overall throughput.</li><li><b>C (True):</b> glibc <code>ptmalloc</code> serves small allocations from segregated heap bins (<code>brk</code>/<code>sbrk</code>, per-thread arenas) and large allocations (&gt; ~128 KB) via <code>mmap</code>.</li><li><b>D (False):</b> Equal and proportional allocation ignore both <b>actual runtime usage</b> and <b>process priority</b>.</li></ul>",
+    "exam_trap": "Watch out for the direction in Linux's Active list (A): newly referenced pages enter at the <b>rear</b>, and aging pages exit from the <b>front</b> to the inactive list."
+  },
+  {
+    "id": "m2_082",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::calculation",
+      "priority::high-yield",
+      "topic::kernel-allocators"
+    ],
+    "question": "<p>A Linux kernel <strong>Buddy allocator</strong> starts with a single free <code>256 KB</code> block and receives a <code>20 KB</code> allocation request. What block size is allocated, what is the <strong>internal fragmentation</strong> (in KB), and what <strong>free buddy blocks</strong> remain?</p>",
+    "hint": "Repeatedly halve 256 KB until reaching the smallest power of 2 that is ≥ 20 KB.",
+    "short_answer": "Allocated: <strong>32 KB</strong>; Internal fragmentation: <strong>12 KB</strong>; Remaining free buddies: <strong>{32 KB, 64 KB, 128 KB}</strong>.",
+    "explanation": "<p><strong>Buddy System Splitting:</strong></p><p><code>256 KB → (128, 128) → (64, 64, 128) → (32, 32, 64, 128)</code></p><ul><li>Smallest power of 2 ≥ 20 KB is <strong><code>32 KB</code></strong> (since 16 KB &lt; 20 KB).</li><li>Internal fragmentation = <code>32 − 20 = <strong>12 KB</strong></code>.</li><li>Remaining free buddy blocks = <strong><code>{32 KB, 64 KB, 128 KB}</code></strong>.</li></ul><p>Sanity check: <code>32 + 32 + 64 + 128 = 256 KB</code>.</p>",
+    "exam_trap": "Always verify that the allocated block plus all remaining free buddy blocks sum to the original block size (32 + 32 + 64 + 128 = 256 KB)."
+  },
+  {
+    "id": "m2_083",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::reasoning",
+      "priority::must-know",
+      "topic::vm-syscalls"
+    ],
+    "question": "<p>Explain how a user-space program on Linux can intercept memory accesses (exposing page faults to user space) using <code>mprotect()</code> and <code>sigaction()</code>. Give <b>two</b> distinct use cases for this mechanism.</p>",
+    "hint": "How do you intentionally trigger a <code>SIGSEGV</code> on a memory region, and how does the process catch and handle it without crashing?",
+    "short_answer": "Call <b><code>mprotect()</code></b> to remove read/write permissions on target pages so accesses trap with <code>SIGSEGV</code>, and register a custom handler via <b><code>sigaction(SIGSEGV, ...)</code></b> to catch the fault, service it, restore permissions, and resume.<br><b>Common use cases (any 2 of 4):</b> (1) Object-oriented databases (demand-loading/dirty-tracking objects); (2) Snapshot processes (Copy-on-Write); (3) Tracing page usage; (4) Emulating new instructions.",
+    "explanation": "<ul><li><b>Mechanism:</b> Use <code>mprotect(addr, len, PROT_NONE / PROT_READ)</code> to mark pages inaccessible (or read-only). When the program touches the region, the MMU triggers a protection fault, and the kernel delivers <code>SIGSEGV</code> to the handler installed via <code>sigaction()</code> (<code>&lt;signal.h&gt;</code>). The handler performs custom logic, adjusts protections via <code>mprotect()</code>, and returns to replay the faulting instruction.</li><li><b>Four canonical use cases:</b><br>1. <b>Object-oriented databases:</b> fetch objects on demand, track dirty objects, use RAM as cache for larger DB.<br>2. <b>Snapshot processes (Copy-on-Write):</b> trap writes to snapshot pages before copying.<br>3. <b>Trace page usage:</b> profile memory access patterns.<br>4. <b>Emulate new instructions:</b> trap and emulate behavior in user space.</li></ul>",
+    "exam_trap": "Do not assume user space can never handle page faults: Linux exposes protection faults to user space through <code>mprotect()</code> combined with <code>sigaction(SIGSEGV)</code>."
+  },
+  {
+    "id": "m2_084",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::reasoning",
+      "priority::must-know",
+      "topic::thrashing"
+    ],
+    "question": "<p>(a) Define <b>thrashing</b> and describe its symptoms on CPU and disk utilization.<br>(b) Explain how an OS can <b>approximate the working set</b> of a process using each page's hardware access bit and an <b>idle-time</b> counter.</p>",
+    "hint": "Part (a): Compare working-set demand vs available frames. Part (b): What happens on periodic scans when <code>access bit == 1</code> vs <code>access bit == 0</code>?",
+    "short_answer": "<b>(a) Thrashing:</b> Combined active working sets exceed physical RAM → pages are evicted and immediately faulted back in → processes spend almost all time waiting on disk paging (<b>very low CPU utilization, very high disk utilization</b>).<br><b>(b) Working-Set Approximation:</b> Maintain an <code>idle_time</code> per resident page and scan periodically:<br>• If <code>access_bit == 1</code> → clear access bit AND reset <code>idle_time = 0</code>.<br>• If <code>access_bit == 0</code> → add CPU time since last scan to <code>idle_time</code>.<br>• Working set = all pages with <b><code>idle_time &lt; T</code></b>.",
+    "explanation": "<ul><li><b>Causes of thrashing:</b> poor temporal locality, hot data larger than RAM, or degree of multiprogramming too high (<code>Σ WSS<sub>i</sub> &gt; total frames</code>).</li><li><b>Working-set definition:</b> <code>W(t, Δ)</code> = distinct pages referenced in the last <code>Δ</code> memory references (changes across execution phases).</li><li><b>Approximation:</b> Tracking exact references on every instruction is too expensive, so the OS periodically scans resident pages, resetting <code>idle_time = 0</code> whenever <code>access_bit == 1</code> and accumulating elapsed CPU time whenever <code>access_bit == 0</code>. Pages with <code>idle_time &lt; T</code> belong to the working set.</li><li><b>Prevention:</b> Allocate each active process enough frames for its working set, or suspend processes to <b>reduce the degree of multiprogramming</b>.</li></ul>",
+    "exam_trap": "On periodic working-set scans, remember both actions when <code>access_bit == 1</code>: clear the access bit <b>and</b> reset <code>idle_time = 0</code>. When <code>access_bit == 0</code>, add elapsed CPU time to <code>idle_time</code>; pages with <code>idle_time &lt; T</code> remain in the working set."
+  },
+  {
+    "id": "m2_085",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::2",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::tlb"
+    ],
+    "question": "<p>State the exact <strong>1-level</strong> and <strong>2-level TLB Effective Access Time (EAT)</strong> formulas (address translation only) under the cumulative convention, give the <strong>no-calculator shortcut</strong>, and verify the reference case (<code>h₁ = 90%, t₁ = 10 ns; h₂ = 80%, t₂ = 30 ns; t_mem = 100 ns</code>).</p>",
+    "hint": "Remember two course conventions: (1) address translation only (excluding data access), and (2) cumulative serial lookup latencies.",
+    "short_answer": "<strong>1-level TLB:</strong> <code>EAT = h₁·t₁ + (1 − h₁)·(t₁ + t_mem)</code><br><strong>2-level TLB:</strong> <code>EAT = h₁·t₁ + (1 − h₁)h₂·(t₁ + t₂) + (1 − h₁)(1 − h₂)·(t₁ + t₂ + t_mem)</code><br><strong>No-calculator shortcut:</strong> <code>t₁ + (1 − h₁)t₂ + (1 − h₁)(1 − h₂)t_mem</code><br><strong>Reference check:</strong> <code>10 + 0.10(30) + 0.02(100) = <strong>15.0 ns</strong></code>.",
+    "explanation": "<p><strong>Two Core Course Conventions:</strong></p><ul><li><strong>Address translation only:</strong> Excludes the final data access in main memory (do not add an extra <code>+ t_mem</code>).</li><li><strong>Cumulative serial lookup:</strong> L2 hit pays <code>t₁ + t₂</code>; L2 miss pays <code>t₁ + t₂ + t_mem</code>.</li></ul><p><strong>Worked 2-Level TLB Benchmarks (Cumulative Convention):</strong></p><ul><li>Reference case (<code>90%/10, 80%/30, 100</code>) → <strong>15.0 ns</strong></li><li>Midterm Q14 (<code>90%/10, 85%/30, 100</code>) → <strong>14.5 ns</strong></li><li>Mock Exam (<code>99%/10, 85%/20, 100</code>) → <strong>10.35 ns</strong></li><li>2025-01 / 2025-04 (<code>90%/10, 90%/20, 100</code>) → <strong>13.0 ns</strong></li><li>2026-01 (<code>98%/10, 90%/20, 100</code>) → <strong>10.60 ns</strong></li><li>2026-04 (<code>98%/10, 96%/20, 100</code>) → <strong>10.48 ns</strong></li></ul>",
+    "exam_trap": "<b>Two common pitfalls:</b> (1) Do not add an extra <code>+ t_mem</code> for data access when the question specifies address translation only (unlike some textbooks). (2) Do not use a non-cumulative formula; always include <code>t₁</code> on an L2 hit and <code>t₁+t₂</code> on an L2 miss."
+  },
+  {
+    "id": "m2_086",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::2",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::multi-level-paging"
+    ],
+    "question": "<p>Give the 4-step recipe for computing a <b>3-level hierarchical page table bit split</b> (<code>| P1 | P2 | P3 | d |</code>) so every table fits in 1 page, plus the <b>4-level ARMv8 / x86-64</b> 4 KiB split.</p>",
+    "hint": "Use <code>d = log₂(page_size)</code>, <code>e = log₂(PTE_size)</code>, and max bits per table <code>= d − e</code>.",
+    "short_answer": "<b>4-Step Recipe (m-bit VA, page = 2<sup>d</sup> B, PTE = 2<sup>e</sup> B):</b><br>1. Offset bits = <b><code>d</code></b>; remaining VPN bits = <code>m − d</code>.<br>2. Entries/table = <code>2<sup>d</sup> / 2<sup>e</sup> = 2<sup>d−e</sup></code> → max bits/level = <b><code>d − e</code></b>.<br>3. Fill inner levels first: <b><code>P3 = d − e</code></b>, <b><code>P2 = d − e</code></b>.<br>4. Outer level = remainder: <b><code>P1 = (m − d) − 2(d − e)</code></b> (verify <code>P1 ≤ d − e</code>).<br><b>ARMv8 / x86-64 (48-bit VA, 4 KiB page, 8 B PTE):</b> <code>9 | 9 | 9 | 9 | 12</code>.",
+    "explanation": "<p><b>Worked Examples (48-bit VA):</b></p><ul><li>128 KB page, 4 B PTE: <code>d=17, e=2, max=15</code> → <b><code>1 | 15 | 15 | 17</code></b></li><li>128 KB page, 16 B PTE (Mock Exam): <code>d=17, e=4, max=13</code> → <b><code>5 | 13 | 13 | 17</code></b></li><li>64 KB page, 16 B PTE (2025-01/04): <code>d=16, e=4, max=12</code> → <b><code>8 | 12 | 12 | 16</code></b></li><li>32 KB page, 8 B PTE (Practice): <code>d=15, e=3, max=12</code> → <b><code>9 | 12 | 12 | 15</code></b></li></ul><p><b>Flat PT size formula:</b> <code>(2<sup>m</sup> / 2<sup>d</sup>) × PTE_size</code> (e.g., 1 TB RAM, 4 KB page, 4 B PTE → <code>2<sup>28</sup> × 4 B = 1 GB</code>).</p>",
+    "exam_trap": "Quick powers-of-2 reference: <code>4 KB = 2<sup>12</sup></code>, <code>16 KB = 2<sup>14</sup></code>, <code>32 KB = 2<sup>15</sup></code>, <code>64 KB = 2<sup>16</sup></code>, <code>128 KB = 2<sup>17</sup></code>; PTEs: <code>4 B = 2<sup>2</sup></code>, <code>8 B = 2<sup>3</sup></code>, <code>16 B = 2<sup>4</sup></code>."
+  },
+  {
+    "id": "m2_088",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::2",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::demand-paging"
+    ],
+    "question": "<p>State the <strong>Demand Paging Effective Access Time (EAT)</strong> formula and the formula for the <strong>maximum page-fault rate <code>p</code></strong> that satisfies a slowdown cap (<code>EAT ≤ EAT_max</code>).</p>",
+    "hint": "Weight normal memory access by (1 − p) and fault service time by p, converting ms to ns (1 ms = 10⁶ ns).",
+    "short_answer": "<strong>EAT:</strong> <code>EAT = (1 − p)·T_mem + p·T_fault</code><br><strong>Max fault rate <code>p</code> for <code>EAT ≤ EAT_max</code>:</strong> <code>p ≤ (EAT_max − T_mem) / (T_fault − T_mem)</code>",
+    "explanation": "<p>Always convert milliseconds to nanoseconds first (<code>1 ms = 10<sup>6</sup> ns</code>) before plugging in values:</p><ul><li><strong><code>100 ns</code> memory, <code>8 ms (8×10<sup>6</sup> ns)</code> fault:</strong> at <code>p = 0.1% = 0.001</code> → <code>EAT = 0.999(100) + 0.001(8×10<sup>6</sup>) = <strong>8,099.9 ns</strong></code> (~81× slowdown); for ≤ 10% slowdown (<code>EAT ≤ 110 ns</code>) → <code>p ≤ 10 / 7,999,900 ≈ <strong>1.25 × 10<sup>−6</sup></strong></code> (&lt; 1 fault per ~800k accesses).</li><li><strong><code>100 ns</code> memory, <code>5 ms (5×10<sup>6</sup> ns)</code> fault (Midterm Q15):</strong> at <code>p = 0.0002</code> → <code><strong>1,099.98 ns</strong></code>; for ≤ 10% slowdown → <code>p ≤ 10 / 4,999,900 ≈ <strong>2.00 × 10<sup>−6</sup></strong></code>.</li></ul>",
+    "exam_trap": "Do not confuse Demand Paging EAT (<code>(1 − p) × T_mem + p × T_fault</code>) with 2-Level TLB EAT (cumulative <code>t₁</code>, <code>t₁ + t₂</code>, <code>t₁ + t₂ + t_mem</code>), and keep the <code>(1 − p)</code> factor exact."
+  },
+  {
+    "id": "m2_089",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::2",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::page-replacement"
+    ],
+    "question": "<p>Compare the two exact <strong>LRU implementations</strong> (Counter vs. Stack) and contrast <strong>LFU</strong> vs. <strong>MFU</strong> counting-based page replacement policies and their limitations.</p>",
+    "hint": "Contrast per-reference update cost vs. eviction search cost for Counter vs. Stack, and recall why LFU keeps stale pages.",
+    "short_answer": "<strong>LRU Counter:</strong> Copy logical clock into PTE counter on every access; evict smallest counter (requires linear page-table scan on eviction).<br><strong>LRU Stack:</strong> Keep a stack of page numbers, move each referenced page to the top, and evict from the bottom (no eviction search, but requires special hardware and is still slow).<br><strong>LFU vs. MFU:</strong> LFU evicts smallest reference count (retains stale formerly hot pages); MFU evicts largest count (assumes low-count pages just arrived). Both have high overhead and poorly approximate OPT.",
+    "explanation": "<p><strong>Exact LRU Implementations:</strong></p><ul><li><strong>Counter implementation:</strong> On each memory reference, copy a logical clock into the PTE's counter; on replacement, scan all entries to find the smallest counter. <em>Drawback:</em> linear search overhead on eviction plus memory writes on every access.</li><li><strong>Stack implementation:</strong> Keep a stack of page numbers; whenever a page is referenced, move it to the top of the stack and evict from the bottom. <em>Pro:</em> no search on eviction; <em>Con:</em> requires special hardware and is still slow on every memory reference.</li></ul><p><strong>Counting-Based Policies:</strong></p><ul><li><strong>LFU (Least Frequently Used):</strong> Evicts the page with the smallest access count; suffers when a page heavily used early remains stuck in memory after becoming cold.</li><li><strong>MFU (Most Frequently Used):</strong> Evicts the page with the largest count, based on the argument that a low-count page was probably just brought in and has yet to be used.</li><li>Both incur high overhead and approximate OPT poorly. <em>(Classic 3-frame benchmark <code>7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1</code>: OPT = 9, LRU = 12, FIFO = 15.)</em></li></ul>",
+    "exam_trap": "Because exact LRU (Counter or Stack) requires special hardware and remains costly, real OSes approximate LRU using Clock (Second-Chance) or Linux's Active/Inactive lists."
+  },
+  {
+    "id": "m2_090",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Short Answer",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::short-answer",
+      "priority::must-know",
+      "topic::huge-pages"
+    ],
+    "question": "<p>Inspect the excerpt from <code>cat /proc/meminfo</code> below:</p><pre><code>MemTotal:       2012328 kB\nMemFree:        1339388 kB\nMemAvailable:   1785792 kB\nHugePages_Total:      0\nHugePages_Free:       0\nHugepagesize:      2048 kB</code></pre><p>An application calls <code>mmap(..., MAP_HUGETLB, ...)</code> to allocate explicit huge pages. What problem will occur on this system, and why?</p>",
+    "hint": "Check HugePages_Total and HugePages_Free vs. explicit hugetlbfs requirements.",
+    "short_answer": "<strong>Allocation fails (<code>MAP_FAILED</code> / <code>ENOMEM</code>)</strong> because <code>HugePages_Total = 0</code> — no explicit huge-page pool has been reserved by root.",
+    "explanation": "<p>Explicit huge pages via <code>hugetlbfs</code> / <code>MAP_HUGETLB</code> require root to explicitly pre-reserve the huge-page pool before <code>mmap(MAP_HUGETLB)</code> can succeed. Even though 1.7 GB of normal RAM is available, <code>HugePages_Total: 0</code> means zero 2 MB huge pages are reserved in the pool. By contrast, Transparent Huge Pages (THP) promote regular pages automatically without a pre-reserved pool.</p>",
+    "exam_trap": "Do not confuse MemAvailable (regular 4 KB pages) with HugePages_Free (the reserved explicit huge-page pool)."
+  },
+  {
+    "id": "m2_091",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::2",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::page-replacement"
+    ],
+    "question": "<p>Define <strong>Belady's Anomaly</strong> and the <strong>Inclusion (Stack) Property</strong>. Which page replacement algorithms are stack algorithms, and what is the classic counterexample demonstrating Belady's anomaly?</p>",
+    "hint": "Compare the resident page set in N frames vs. N+1 frames, and recall FIFO on 1 2 3 4 1 2 5 1 2 3 4 5.",
+    "short_answer": "<strong>Belady's Anomaly:</strong> Allocating <em>more</em> physical frames causes <em>more</em> page faults.<br><strong>Inclusion Property (Stack Algorithms):</strong> Pages resident with <em>N</em> frames are always a subset of pages resident with <em>N+1</em> frames.<br><strong>Stack algorithms (immune):</strong> <strong>OPT</strong> and <strong>LRU</strong>.<br><strong>Non-stack (vulnerable):</strong> <strong>FIFO</strong> — on <code>1 2 3 4 1 2 5 1 2 3 4 5</code>, FIFO has <strong>9 faults</strong> (3 frames) vs. <strong>10 faults</strong> (4 frames).",
+    "explanation": "<p><strong>Why Stack Algorithms Are Immune to Belady's Anomaly:</strong></p><ul><li>At every reference step <em>t</em>, a stack algorithm guarantees that the set of pages held in <em>N</em> frames is a subset of the set held in <em>N+1</em> frames.</li><li>Consequently, every hit with <em>N</em> frames is also a hit with <em>N+1</em> frames, so adding frames can never increase total page faults.</li><li><strong>OPT</strong> and <strong>LRU</strong> satisfy the inclusion property; <strong>FIFO</strong> violates it.</li></ul><p><strong>Classic Counterexample (<code>1 2 3 4 1 2 5 1 2 3 4 5</code>):</strong></p><ul><li><strong>FIFO (3 frames):</strong> 9 faults → <strong>FIFO (4 frames):</strong> 10 faults (Belady's anomaly).</li><li><strong>LRU (3 frames):</strong> 10 faults → <strong>LRU (4 frames):</strong> 8 faults (monotonically non-increasing).</li></ul>",
+    "exam_trap": "On the Belady string 1 2 3 4 1 2 5 1 2 3 4 5 with 3 frames, FIFO gives 9 faults while LRU gives 10 faults — do not mix up the two numbers."
+  },
+  {
+    "id": "m2_092",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::2",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::user-allocators"
+    ],
+    "question": "<p>How does user-space <strong><code>malloc()</code></strong> (e.g., glibc <code>ptmalloc</code>) satisfy <strong>small</strong> vs. <strong>large (&gt; ~128 KB)</strong> allocations, and how does it manage free blocks and multithreaded contention?</p>",
+    "hint": "Contrast growing the heap breakpoint with allocating a fresh anonymous memory-mapped region.",
+    "short_answer": "<strong>Small requests:</strong> Carved from the process heap grown via <code>brk()</code> / <code>sbrk()</code>, managed via size-segregated <strong>bins</strong> (fast, small, large) and <strong>per-thread arenas</strong> to reduce lock contention.<br><strong>Large requests (&gt; ~128 KB):</strong> Served via a fresh anonymous <strong><code>mmap()</code></strong> region between heap and stack, returned directly to the OS via <code>munmap()</code> on <code>free()</code>.",
+    "explanation": "<ul><li><strong>Heap breakpoint (<code>brk</code> / <code>sbrk</code>):</strong> The breakpoint marks the top of the heap; addresses between the breakpoint and the stack are invalid and fault on access. <code>brk(addr)</code> sets the breakpoint and <code>sbrk(incr)</code> increments it.</li><li><strong>glibc <code>ptmalloc</code>:</strong> Serves as the user-space counterpart to Buddy + SLAB, storing freed small blocks in size-segregated <strong>bins</strong> and using <strong>multiple per-thread arenas</strong> to avoid global heap lock contention.</li><li><strong>Large allocations (&gt; ~128 KB):</strong> Handled via fresh anonymous <code>mmap()</code> mappings so calling <code>free()</code> releases the pages immediately back to the OS rather than fragmenting the heap.</li></ul>",
+    "exam_trap": "Freed small heap blocks are typically kept in malloc's bins for future reuse rather than shrinking brk immediately, whereas large mmap-backed allocations (> ~128 KB) are unmapped back to the OS on free."
+  },
+  {
+    "id": "m2_093",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::2",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::demand-paging"
+    ],
+    "question": "<p>List the <strong>6 steps of page-fault handling</strong> in demand paging, and name the two Linux tools used to <strong>measure page faults</strong> for a program.</p>",
+    "hint": "Trace from invalid PTE trap → validity check → frame allocation → disk read → PTE update → restart.",
+    "short_answer": "<ol><li>Trap to the OS on accessing a PTE marked invalid (<code>i</code>).</li><li>Check the process's page table and permissions (if invalid reference → terminate process).</li><li>Find a free physical frame (or evict a victim frame; write victim to disk only if dirty).</li><li>Schedule a disk read to fetch the page from backing store into the allocated frame.</li><li>Update the page table (set valid bit <code>v</code> and physical frame number).</li><li>Restart the interrupted instruction.</li></ol><strong>Linux measurement tools:</strong> <code>perf</code> and <code>time</code>.",
+    "explanation": "<p>When an instruction references a page with valid-invalid bit <code>i</code>, hardware traps to the OS kernel. For an illegal address, the kernel terminates the process; for a valid non-resident page, the kernel allocates a frame (writing back an evicted victim only if its dirty bit is 1), reads the page from disk, updates the PTE to valid, and transparently replays the interrupted instruction.</p><p><strong>Measuring page faults in Linux:</strong> Use <code>perf</code> (e.g., <code>perf stat</code>) and the <code>time</code> utility to measure minor and major page faults for a command, alongside <code>vmstat</code> for system-wide memory and swap activity.</p>",
+    "exam_trap": "After loading the page and updating the PTE, the OS restarts the exact faulting instruction rather than advancing to the next instruction."
+  },
+  {
+    "id": "m2_094",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::reasoning",
+      "priority::must-know",
+      "topic::kernel-allocators"
+    ],
+    "question": "<p>Why does the Linux kernel run the <strong>SLAB allocator</strong> on top of the <strong>Buddy system</strong> instead of using the Buddy allocator alone for all kernel memory allocations?</p>",
+    "hint": "Compare the Buddy system's minimum allocation unit (1 physical page) with typical small kernel data structures.",
+    "short_answer": "The Buddy system allocates power-of-2 physical frames (minimum 1 page = 4 KB), which causes severe <strong>internal fragmentation</strong> for small kernel structs (e.g., <code>task_struct</code>, inodes, file descriptors). SLAB carves Buddy pages into fixed-size per-type object caches, nearly eliminating internal fragmentation and speeding up reuse.",
+    "explanation": "<p>Because Buddy manages contiguous physical frames in powers of 2 (<code>4 KB, 8 KB, 16 KB, ...</code>), allocating a small kernel object such as a 256-byte file descriptor directly from Buddy would waste over 93% of a 4 KB page (and non-power-of-2 multi-page requests waste up to ~50%).</p><p>The <strong>SLAB allocator</strong> sits on top of Buddy, creates dedicated slab caches for each frequently used kernel object type (<code>task_struct</code>, inodes, semaphores, file descriptors), packs objects tightly with minimal internal fragmentation, and keeps freed objects initialized and ready for fast reuse.</p>",
+    "exam_trap": "Do not claim that the Buddy system eliminates internal fragmentation — Buddy causes internal fragmentation via power-of-2 rounding, which is why SLAB sits on top of it."
+  },
+  {
+    "id": "m2_096",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::calculation",
+      "priority::high-yield",
+      "topic::frame-allocation"
+    ],
+    "question": "<p>Suppose <code>N = 64</code> physical frames are distributed among 3 processes with virtual memory sizes <code>S₁ = 10</code>, <code>S₂ = 30</code>, and <code>S₃ = 120</code> pages. How many frames does each process receive under <strong>proportional allocation</strong>?</p>",
+    "hint": "Compute <code>S_total = S₁ + S₂ + S₃</code>, then assign <code>N × (Sᵢ / S_total)</code> to each process.",
+    "short_answer": "<strong><code>P₁ = 4</code>, <code>P₂ = 12</code>, <code>P₃ = 48</code></strong> frames.",
+    "explanation": "<p>Under proportional frame allocation, each process <em>i</em> receives <code>aᵢ = N × (Sᵢ / S_total)</code> frames:</p><ul><li>Total virtual size: <code>S_total = 10 + 30 + 120 = 160</code> pages.</li><li><code>P₁</code>: <code>64 × (10 / 160) = <strong>4 frames</strong></code></li><li><code>P₂</code>: <code>64 × (30 / 160) = <strong>12 frames</strong></code></li><li><code>P₃</code>: <code>64 × (120 / 160) = <strong>48 frames</strong></code></li></ul><p>Check: <code>4 + 12 + 48 = 64</code> frames. <em>(Note: Both equal and proportional allocation ignore actual runtime working-set usage and process priority.)</em></p>",
+    "exam_trap": "Do not confuse proportional allocation (<code>N × Sᵢ / S_total</code>) with equal allocation (<code>⌊N / M⌋ = 21</code> frames each), and remember both ignore process priority and runtime working-set usage."
+  },
+  {
+    "id": "m2_100",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Short Answer",
+    "source": "Practice",
+    "tags": [
+      "mod::2",
+      "source::predicted",
+      "type::short-answer",
+      "priority::must-know",
+      "topic::demand-paging"
+    ],
+    "question": "<p>What is the OS <strong>free-frame list</strong>, what is <strong>zero-fill-on-demand</strong>, and what occurs during a page fault if the free-frame list is empty?</p>",
+    "hint": "Consider how the OS tracks unused physical frames, prevents cross-process data leaks, and handles over-allocation.",
+    "short_answer": "The <strong>free-frame list</strong> is a linked list of unused physical memory frames. <strong>Zero-fill-on-demand</strong> zeroes out a frame's previous contents before allocating it to a process (preventing data leaks). If the free-frame list is empty on a page fault, the OS invokes <strong>page replacement</strong> to evict a victim frame.",
+    "explanation": "<p>The OS maintains a <strong>free-frame list</strong> (a linked list of free physical frames) so it can satisfy demand-paging faults and new allocations without scanning all of RAM. Before handing a frame to a process, the kernel applies <strong>zero-fill-on-demand</strong> — erasing any previous process's contents lazily when the frame is allocated.</p><p>Because demand paging permits memory over-allocation (e.g., 6 processes × 10 pages sharing 40 frames while each actively uses 5), if all free frames are eventually consumed and the free-frame list becomes empty, the next page fault triggers <strong>page replacement</strong>.</p>",
+    "exam_trap": "Zero-fill-on-demand happens lazily when a page is first touched/faulted in rather than eagerly at malloc(), which also explains why Linux NUMA placement follows first-touch."
+  },
+  {
+    "id": "m2_101",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::04 Main Memory & NUMA",
+    "topic": "04 · Main Memory & NUMA",
+    "qtype": "Short Answer",
+    "source": "Practice Quiz · Q10",
+    "tags": [
+      "mod::2",
+      "source::canvas-quiz",
+      "type::short-answer",
+      "priority::must-know",
+      "topic::fragmentation"
+    ],
+    "question": "<p><strong>Compaction</strong> addresses which type of memory fragmentation?</p>",
+    "hint": "Compaction shuffles allocated blocks together to coalesce scattered free holes into one large contiguous block.",
+    "short_answer": "<strong>External fragmentation</strong>",
+    "explanation": "<p><strong>Compaction</strong> shuffles allocated memory contents together so that scattered free holes merge into one large contiguous block, solving <strong>external fragmentation</strong>. It requires dynamic (<strong>execution-time</strong>) relocation and incurs significant copying overhead; it does <em>not</em> eliminate internal fragmentation.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m2_102",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::05 Virtual Memory & Demand Paging",
+    "topic": "05 · Virtual Memory & Demand Paging",
+    "qtype": "Calculation",
+    "source": "Midterm Practice · Q12",
+    "tags": [
+      "mod::2",
+      "source::midterm",
+      "type::calculation",
+      "priority::must-know",
+      "topic::paging"
+    ],
+    "question": "<p><strong>Address translation:</strong> A system uses <strong>4 KB (4,096-byte)</strong> pages and a single-level page table. The CPU issues the decimal logical address <code>61441</code>. Specify the <strong>physical address</strong> in decimal.</p><table><thead><tr><th>Page #</th><th>Frame #</th></tr></thead><tbody><tr><td>10</td><td>0</td></tr><tr><td>15</td><td>2</td></tr><tr><td>20</td><td>4</td></tr></tbody></table>",
+    "hint": "Compute p = ⌊61441 / 4096⌋ and d = 61441 mod 4096, look up Frame # for page p, then compute PA = Frame × 4096 + d.",
+    "short_answer": "<strong><code>8193</code></strong> (Page <code>15</code> → Frame <code>2</code>, offset <code>1</code> → <code>2 × 4,096 + 1 = 8,193</code>)",
+    "explanation": "<ol><li><strong>Page number:</strong> <code>p = ⌊61,441 / 4,096⌋ = 15</code> (since <code>15 × 4,096 = 15 × 4,000 + 15 × 96 = 60,000 + 1,440 = 61,440</code>).</li><li><strong>Page offset:</strong> <code>d = 61,441 − 61,440 = 1</code>.</li><li><strong>Page table lookup:</strong> Page <code>15</code> maps to <strong>Frame <code>2</code></strong>.</li><li><strong>Physical address:</strong> <code>PA = Frame × Page Size + d = 2 × 4,096 + 1 = 8,192 + 1 = <strong>8,193</strong></code>.</li></ol>",
+    "exam_trap": ""
+  }
+]

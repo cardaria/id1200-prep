@@ -1,0 +1,16 @@
+# Python / virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Build scratch & previews
+build/
+anki_previews/
+guide/combined.typ
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~

@@ -1,0 +1,2158 @@
+[
+  {
+    "id": "m4_001",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Select ALL That Apply",
+    "source": "2023-01 · Q20",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::past-exam",
+      "type::multi-select",
+      "topic::dma",
+      "topic::io-subsystem"
+    ],
+    "question": "<p>Which of the following statement(s) is/are correct about host-device interaction?</p>",
+    "options": {
+      "A": "Using interrupts is not efficient in host-device interaction",
+      "B": "Polling has a busy-waiting problem",
+      "C": "We cannot transfer big data using polling",
+      "D": "DMA bypasses the CPU to transfer data",
+      "E": ""
+    },
+    "correct": "B,D",
+    "explanation": "<p><b>B is correct:</b> In polling (programmed I/O), the host repeatedly spins on the Status Register's Busy/Ready bit until it clears, wasting CPU cycles.</p><p><b>D is correct:</b> Direct Memory Access (DMA) transfers bulk data directly between the I/O device and main memory via the DMA controller, bypassing the CPU data path and sending only one interrupt on completion.</p><p><b>A is false:</b> Interrupts are efficient for moderate-rate devices because the CPU executes other work instead of busy-waiting. <b>C is false:</b> Polling <em>can</em> transfer large data — it is simply CPU-inefficient on slow devices.</p>",
+    "exam_trap": "Do not confuse <b>inefficient</b> with <b>impossible</b>: polling <em>can</em> transfer big data, it simply wastes CPU cycles doing so."
+  },
+  {
+    "id": "m4_002",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Single Choice",
+    "source": "Mock Exam · 2025-01 · 2025-04 · 2026-01 · 2026-04",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::io-subsystem"
+    ],
+    "question": "<p>Which one is <b>NOT</b> a main kernel service for I/O management?</p>",
+    "options": {
+      "A": "Scheduling",
+      "B": "Buffering",
+      "C": "Error Handling",
+      "D": "Context switching",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p>The four main services provided by the kernel I/O subsystem are:</p><ul><li><b>Scheduling</b> (ordering requests in per-device queues)</li><li><b>Buffering</b> (bridging speed and transfer-size mismatches and enforcing copy semantics)</li><li><b>Caching</b> (holding copies in a faster storage tier, such as the page cache)</li><li><b>Error handling &amp; I/O protection</b></li></ul><p><b>Context switching</b> belongs to CPU/process scheduling, not the I/O subsystem.</p>",
+    "exam_trap": "This question has appeared on five consecutive exams (Mock Exam, 2025-01, 2025-04, 2026-01, 2026-04). Keep the four kernel I/O services distinct from CPU scheduling: <b>Scheduling, Buffering, Caching, and Error Handling (&amp; Protection)</b>."
+  },
+  {
+    "id": "m4_004",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Single Choice",
+    "source": "2024-01 · Q18",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::past-exam",
+      "type::single-choice",
+      "topic::disk-scheduling"
+    ],
+    "question": "<p>There are 200 tracks on a disk platter (<code>0–199</code>) and pending requests arrive in the order: <code>36, 69, 167, 76, 42, 51, 126, 12, 199</code>.</p><p>Assume the disk arm is at track <code>100</code> and moving toward track <code>200</code>. If the service sequence is <code>126, 167, 199, 12, 36, 42, 51, 69, 76</code>, which disk scheduling policy is used?</p>",
+    "options": {
+      "A": "SCAN",
+      "B": "Shortest Seek Time First (SSTF)",
+      "C": "C-SCAN",
+      "D": "First-Come, First-Served (FCFS)",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>Starting at <code>100</code> moving upward, the head serves <code>126 → 167 → 199</code>, then immediately jumps back to the lowest end and continues sweeping upward: <code>12 → 36 → 42 → 51 → 69 → 76</code>.</p><p>Servicing in <b>only one direction</b> and jumping back to the start without servicing on the return trip is the defining behavior of <b>C-SCAN</b> (Circular SCAN).</p>",
+    "exam_trap": "Distinguish <b>SCAN</b> vs. <b>C-SCAN</b> by the order after hitting <code>199</code>: <b>SCAN</b> reverses and serves downward (<code>76, 69, 51, 42, 36, 12</code>); <b>C-SCAN</b> jumps to <code>0</code> and serves upward again (<code>12, 36, 42, 51, 69, 76</code>)."
+  },
+  {
+    "id": "m4_005",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Select ALL That Apply",
+    "source": "Mock Exam · Sec 1 Q7",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::past-exam",
+      "type::multi-select",
+      "topic::nvm-ssd"
+    ],
+    "question": "<p>What are the priority considerations when scheduling for <b>NVM (SSD)</b> devices, which differ from scheduling an HDD?</p>",
+    "options": {
+      "A": "Reduce the total seek time",
+      "B": "Reduce the total rotation time",
+      "C": "Improve lifespan via wear leveling",
+      "D": "Improve write performance",
+      "E": ""
+    },
+    "correct": "C,D",
+    "explanation": "<p>NVM/NAND flash devices have <b>no mechanical moving parts</b>, so seek time (A) and rotational latency (B) do not exist.</p><p>Because reads are fast and uniform while erases wear out flash blocks and trigger slow garbage collection, NVM scheduling and controller optimization prioritize <b>write performance (D)</b> and <b>lifespan via wear leveling (C)</b>.</p>",
+    "exam_trap": "For NVM reads, FCFS is often sufficient because read latency is uniform. Major NVM scheduling optimizations focus on <b>writes</b> and <b>wear leveling</b>, and most occur inside the <b>device controller</b>."
+  },
+  {
+    "id": "m4_006",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Single Choice",
+    "source": "2025-01 · Sec 1 Q7",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::past-exam",
+      "type::single-choice",
+      "topic::nvm-ssd"
+    ],
+    "question": "<p>Comparing Hard Disk Drives (HDD) with Non-volatile Memory (NVM) devices, which of the following is <b>NOT</b> true?</p>",
+    "options": {
+      "A": "HDD scheduling prioritizes reducing seek time",
+      "B": "NVM is more expensive in terms of byte/$",
+      "C": "HDD often has smaller capacity than NVM",
+      "D": "NVM is faster than HDD",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>Compared to HDDs, NVM devices are <b>faster</b> (D), <b>more expensive per byte</b> (B), <b>more reliable</b> (no moving parts), have a <b>shorter lifespan</b> (limited erase cycles), and offer <b>smaller capacity</b>.</p><p>Therefore, <b>C is false</b>: HDDs typically offer <em>larger</em> capacity (at lower cost per byte) than NVM/SSDs.</p>",
+    "exam_trap": "Pay close attention to the <b>NOT</b> negation and comparison direction. Past assessments test both capacity (HDDs typically have larger capacity than NVM) and reliability (NVM is more reliable than HDDs due to having no moving parts)."
+  },
+  {
+    "id": "m4_007",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Select ALL That Apply",
+    "source": "2025-01 · Sec 2 Q1",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::raid"
+    ],
+    "question": "<p>RAID improves disk reliability via redundancy. I/O performance can be improved if multiple disks can be accessed in parallel. Select all options below that can achieve <b>I/O parallelism</b>.</p>",
+    "options": {
+      "A": "Data striping",
+      "B": "Data mirroring",
+      "C": "RAID Level 4",
+      "D": "RAID Level 0",
+      "E": ""
+    },
+    "correct": "A,C,D",
+    "explanation": "<ul><li><b>A (Data striping):</b> Improves disk performance via <b>I/O parallelism</b> by splitting bits or blocks across multiple disks.</li><li><b>C (RAID Level 4):</b> Uses <b>block-level striping</b> (with a dedicated parity disk).</li><li><b>D (RAID Level 0):</b> Uses <b>block-level striping</b> (without redundancy).</li><li><b>B (Data mirroring) is excluded:</b> Mirroring is classified strictly under <b>redundancy and reliability</b>, not I/O parallelism.</li></ul>",
+    "exam_trap": "Do not select <code>Data mirroring</code> for I/O parallelism questions. Although some real RAID 1 controllers serve concurrent reads, in this course <b>striping</b> achieves I/O parallelism whereas <b>mirroring</b> provides redundancy and reliability."
+  },
+  {
+    "id": "m4_008",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Calculation",
+    "source": "2025-01 · 2025-04 · 2026-01 · 2026-04",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::calculation",
+      "priority::must-know",
+      "topic::disk-scheduling"
+    ],
+    "question": "<p>A hard disk drive has <b>3000 cylinders (<code>0–2999</code>)</b>. The disk arm is currently serving a request at cylinder <b><code>1000</code></b>, and immediately before that it served cylinder <b><code>800</code></b>.</p><p>Given the pending request queue: <code>{1900, 300, 400, 200, 2200, 2800, 2900, 1400}</code></p><p>Illustrate the head movement order and calculate the <b>total head movement</b> (in cylinders) for:<br><b>(a) SCAN</b><br><b>(b) Shortest Seek Time First (SSTF)</b></p>",
+    "hint": "<p>First determine direction from <code>800 → 1000</code> (moving upward toward <code>2999</code>). Note that <b>SCAN</b> travels all the way to the disk endpoint <code>2999</code> before reversing, whereas <b>SSTF</b> reverses at the last request <code>2900</code>.</p>",
+    "short_answer": "<p><b>(a) SCAN:</b> <b><code>4798</code> cylinders</b> (hits endpoint <code>2999</code>)<br><b>(b) SSTF:</b> <b><code>4600</code> cylinders</b> (reverses at <code>2900</code>)</p>",
+    "explanation": "<p><b>Direction:</b> Previous head = <code>800</code>, current head = <code>1000</code> → moving <b>upward toward <code>2999</code></b>.</p><p><b>(a) SCAN (Elevator):</b><br>Order: <code>1000 → 1400 → 1900 → 2200 → 2800 → 2900 → 2999 → 400 → 300 → 200</code><br>Total movement = <code>(2999 − 1000) + (2999 − 200) = 1999 + 2799 = <b>4798 cylinders</b></code>.</p><p><b>(b) SSTF:</b><br>At <code>1000</code>, closest is <code>1400</code> (400 &lt; |1000−400|=600), then <code>1900</code> (500), <code>2200</code> (300), <code>2800</code> (600), <code>2900</code> (100), then turns directly back to <code>400</code> (2500), <code>300</code> (100), <code>200</code> (100).<br>Order: <code>1000 → 1400 → 1900 → 2200 → 2800 → 2900 → 400 → 300 → 200</code><br>Total movement = <code>(2900 − 1000) + (2900 − 200) = 1900 + 2700 = <b>4600 cylinders</b></code>.</p><p><em>2026-01 &amp; 2026-04 Sec 3 Q10 variant:</em> Same <code>0–2999</code> disk, head at <code>1000</code> (previous <code>800</code> or <code>990</code>, still moving up) with queue <code>{300, 400, 200, 2200, 2800, 1400}</code>. Removing intermediate requests <code>1900</code> and <code>2900</code> does <b>not</b> change SCAN's total: it still sweeps to endpoint <code>2999</code> and reverses to <code>200</code>, yielding the exact same <b><code>4798</code> cylinders</b> (whereas LOOK would reverse at <code>2800</code> for <code>4400</code> cylinders).</p>",
+    "exam_trap": "Two common pitfalls: (1) forgetting that <b>SCAN must travel all the way to cylinder <code>2999</code></b> before reversing (reversing at the highest request is <b>LOOK</b>), and (2) using <code>3000</code> instead of <code>2999</code> — 3000 cylinders are indexed <code>0–2999</code>."
+  },
+  {
+    "id": "m4_009",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Single Choice",
+    "source": "2026-01 · Sec 1 Q8 · Quiz 8",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::nvm-ssd"
+    ],
+    "question": "<p>Which description is <b>NOT</b> true about NVM garbage collection?</p>",
+    "options": {
+      "A": "It tries to improve the life span of NVM",
+      "B": "It may result in more page reads",
+      "C": "It aims to minimize write amplification",
+      "D": "It is more energy consuming than read",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><b>C is false:</b> Garbage collection (GC) does <em>not</em> minimize write amplification; rather, GC <b>causes and increases write amplification</b> because reclaiming a partially valid block forces the controller to read valid pages, copy them to staging space, erase the block, and copy them back before performing the new write.</p><p><b>A, B, and D are true:</b> GC enables block reclamation and wear leveling to improve lifespan (A), triggers extra internal page reads and writes (B), and consumes significantly more time and energy than reads (D).</p>",
+    "exam_trap": "Keep the causal direction clear: <b>garbage collection causes and increases write amplification</b>; it does not minimize it."
+  },
+  {
+    "id": "m4_010",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Single Choice",
+    "source": "2026-01 · 2026-04 · Sec 1 Q9",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::raid"
+    ],
+    "question": "<p>Which description is <b>true</b> about RAID?</p>",
+    "options": {
+      "A": "It uses more disks to increase mean time to failure",
+      "B": "Data striping is the fastest option for reconstruction",
+      "C": "It leverages disk redundancy to improve reliability",
+      "D": "Data mirroring improves I/O parallelism",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><b>C is true:</b> RAID (Redundant Array of Independent Disks) stores redundant data (mirroring or parity) across multiple drives to tolerate disk failures and improve reliability and effective MTTF.</p><p><b>A is false:</b> Adding more disks <em>without</em> redundancy reduces MTTF (<code>MTTF / N</code>); it is <em>redundancy</em>, not merely adding disks, that increases MTTF.</p><p><b>B is false:</b> <b>RAID 1 (mirroring)</b> is the fastest option for reconstruction via simple copy; pure striping (RAID 0) has no redundancy to reconstruct.</p><p><b>D is false (and the 2026-04 variant distractor):</b> In this course, <b>striping</b> achieves I/O parallelism, whereas <b>mirroring</b> provides redundancy and reliability. On 2026-04, option D instead read <em>\"Using more disks reduces the mean time to failure\"</em> — that applies only to a <em>non-redundant</em> array (such as RAID 0), not redundant RAID overall.</p>",
+    "exam_trap": "Watch both exam distractors for this question: (1) <em>\"data mirroring improves I/O parallelism\"</em> is false here (striping provides parallelism; mirroring provides redundancy), and (2) <em>\"using more disks reduces MTTF\"</em> applies only to non-redundant arrays (<code>MTTF / N</code>), not redundant RAID overall."
+  },
+  {
+    "id": "m4_012",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Select ALL That Apply",
+    "source": "2026-01 · Sec 2 Q8",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::raid"
+    ],
+    "question": "<p>Select all options below that can improve <b>I/O parallelism</b>.</p>",
+    "options": {
+      "A": "Block-level striping",
+      "B": "Data mirroring",
+      "C": "Bit-level striping",
+      "D": "ECC encoding",
+      "E": ""
+    },
+    "correct": "A,C",
+    "explanation": "<p>Data striping improves disk performance via <b>I/O parallelism</b> in two forms: <b>bit-level striping (C)</b> and <b>block-level striping (A)</b>.</p><p><b>B (Data mirroring) is excluded:</b> Mirroring is classified strictly under redundancy and reliability rather than I/O parallelism.</p><p><b>D (ECC encoding) is excluded:</b> ECC detects and corrects bit errors (reliability), not parallelism.</p>",
+    "exam_trap": "Do not select <code>Data mirroring</code> here: in this course, <b>striping (bit-level or block-level) achieves I/O parallelism</b>, whereas <b>mirroring provides redundancy and reliability</b>."
+  },
+  {
+    "id": "m4_013",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Select ALL That Apply",
+    "source": "2026-04 · Sec 2 Q8",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::io-subsystem",
+      "topic::raid"
+    ],
+    "question": "<p>Select all option(s) below that can improve <b>I/O bandwidth</b>.</p>",
+    "options": {
+      "A": "Block-level striping",
+      "B": "ECC encoding",
+      "C": "Bit-level striping",
+      "D": "Buffering",
+      "E": ""
+    },
+    "correct": "A,C",
+    "explanation": "<p><b>A &amp; C are correct:</b> Both <b>block-level striping</b> and <b>bit-level striping</b> spread data across multiple disks accessed in parallel, directly increasing aggregate I/O bandwidth.</p><p><b>B (ECC encoding) is false:</b> ECC is for error detection and correction.</p><p><b>D (Buffering) is excluded:</b> Buffering stores data in RAM during transfers to handle (1) device speed mismatch, (2) transfer size mismatch, and (3) copy semantics; it does <b>not</b> increase raw device I/O bandwidth.</p>",
+    "exam_trap": "Do not select <code>Buffering</code> as a bandwidth multiplier. Keep <b>Buffering</b> (handles speed/size mismatches and copy semantics), <b>Caching</b> (speeds access via a faster storage tier), and <b>Striping</b> (increases parallel I/O bandwidth) clearly separated."
+  },
+  {
+    "id": "m4_015",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Reasoning",
+    "source": "2026-04 · Sec 4 Q5",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::past-exam",
+      "type::reasoning",
+      "priority::must-know",
+      "topic::nvm-ssd"
+    ],
+    "question": "<p>SSDs based on <b>NAND flash memory</b> have fundamentally different physical characteristics compared to traditional hard disk drives (HDD). Explain what the <b>FTL (Flash Translation Layer)</b> is and describe its <b>main functions</b>.</p>",
+    "hint": "<p>Cover: (1) what FTL abstracts &amp; where it lives, (2) NAND physical constraints (page vs. block granularity, no in-place overwrite, limited erase endurance), (3) the 4 page states, and (4) the 4 core functions: L2P mapping, Garbage Collection (staging space), Wear Leveling, and bad-block management (+ Write Amplification).</p>",
+    "short_answer": "<p><b>FTL</b> is a controller/firmware layer (device-side or host-side) that hides NAND flash physical limits and exposes the SSD as a standard block device. Main functions: <b>(1) Logical-to-physical (L2P) mapping</b>, <b>(2) Garbage Collection</b> (using staging space), <b>(3) Wear Leveling</b>, and <b>(4) Bad-block management</b>.</p>",
+    "explanation": "<p><b>Why FTL Is Needed (NAND Flash Physical Constraints):</b></p><ul><li><b>Asymmetric granularity:</b> Reads and writes occur at <b>page</b> granularity (e.g., <code>4–16 KB</code>), whereas erases occur at much coarser <b>block</b> granularity (e.g., <code>512</code> pages/block).</li><li><b>No in-place overwrite:</b> A page cannot be overwritten directly — its containing block must be erased first.</li><li><b>Limited endurance:</b> Each erase wears out the block until it can no longer retain data.</li></ul><p><b>What FTL Tracks — 4 Page States:</b></p><ul><li><b>Empty (erased):</b> Ready to be written immediately.</li><li><b>Valid:</b> Contains the current version of data.</li><li><b>Invalid:</b> Out-of-date data (old page marked invalid when updated data is written to a new empty page).</li><li><b>Bad:</b> Worn-out or defective block excluded from use.</li></ul><p><b>Main Functions of FTL:</b></p><ol><li><b>Logical-to-Physical (L2P) Address Mapping:</b> Maps logical block addresses seen by the OS to physical flash pages/blocks; updates redirect writes to empty pages and mark old pages invalid.</li><li><b>Garbage Collection (GC):</b> When free pages run out, merges partially valid/invalid blocks by copying valid pages to a reserved <b>staging space</b>, erasing the freed block, and copying valid pages back. <em>Note:</em> GC causes <b>Write Amplification</b> (1 logical write triggers multiple internal reads/writes plus an erase).</li><li><b>Wear Leveling:</b> Spreads writes and erases evenly across physical blocks so no single block wears out prematurely, extending SSD lifespan.</li><li><b>Bad-Block Management:</b> Detects worn-out or failing blocks (with per-page ECC) and marks them <code>bad</code> so they are retired from allocation.</li></ol>",
+    "exam_trap": "A complete FTL answer should cover: (a) page read/write versus block erase granularity, (b) the four page states (<code>empty, valid, invalid, bad</code>), (c) the role of the <b>staging space</b> during garbage collection, and (d) that the FTL can be implemented either <b>host-side or device-side</b>."
+  },
+  {
+    "id": "m4_016",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Single Choice",
+    "source": "Quiz 8 · Q1",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "topic::io-subsystem"
+    ],
+    "question": "<p>How does a <b>character device</b> differ from a <b>block device</b>?</p>",
+    "options": {
+      "A": "They are identical; the names are interchangeable",
+      "B": "A character device transfers one byte at a time; a block device transfers fixed-size blocks",
+      "C": "A character device is always faster than a block device",
+      "D": "A block device transfers one byte at a time; a character device transfers blocks",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>A <b>character device</b> transfers data one byte at a time (e.g., keyboard, mouse, serial port), whereas a <b>block device</b> transfers data in fixed-size blocks (e.g., HDD in sectors, NVM in pages). The third category is <b>network devices</b> (sockets).</p>",
+    "exam_trap": "Keep the three standard I/O device categories clear: <b>Character</b> (byte-at-a-time), <b>Block</b> (fixed-size blocks: HDD sectors or NVM pages), and <b>Network</b> (sockets)."
+  },
+  {
+    "id": "m4_017",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Single Choice",
+    "source": "Quiz 8 · Q2",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "topic::io-subsystem"
+    ],
+    "question": "<p>Which kernel I/O service keeps a copy of data in a faster tier to speed up slow disks?</p>",
+    "options": {
+      "A": "Polling",
+      "B": "Eviction",
+      "C": "Caching",
+      "D": "Swap",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><b>Caching</b> holds a copy of data in a faster storage tier (such as the Linux <b>page cache</b> in RAM, viewable via <code>free -b</code>) and is key to bringing high performance to slow disks.</p>",
+    "exam_trap": "Do not confuse <b>Caching</b> (holds a <em>copy</em> in a faster tier for performance) with <b>Buffering</b> (holds data temporarily during transfer for speed mismatch, transfer size mismatch, and copy semantics)."
+  },
+  {
+    "id": "m4_018",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Single Choice",
+    "source": "Quiz 8 · Q3",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "topic::dma",
+      "topic::io-subsystem"
+    ],
+    "question": "<p>Which host-device interaction method is most appropriate for a <b>bulk disk transfer</b>, to keep the CPU free for computation?</p>",
+    "options": {
+      "A": "DMA",
+      "B": "Polling",
+      "C": "Busy-waiting",
+      "D": "Interrupt-per-byte",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p><b>DMA (Direct Memory Access)</b> offloads bulk data movement directly to the DMA controller between the device and RAM, keeping the CPU free for computation and interrupting it only once upon completion.</p>",
+    "exam_trap": "Match device profile to interaction mechanism: <b>very fast devices → Polling</b>; <b>moderate-rate devices → Interrupts</b>; <b>bulk transfers (disk, network) → DMA</b>."
+  },
+  {
+    "id": "m4_019",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 8 · Q4",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::multi-select",
+      "topic::hdd"
+    ],
+    "question": "<p>Which components make up an <b>HDD's access time</b>?</p>",
+    "options": {
+      "A": "Rotational latency",
+      "B": "Garbage-collection time",
+      "C": "Seek time",
+      "D": "TLB misses",
+      "E": ""
+    },
+    "correct": "A,C",
+    "explanation": "<p>HDD access time is determined by <b>seek time</b> (moving the read/write head to the target cylinder) and <b>rotational latency</b> (rotating the target sector under the head), plus data transfer time.</p><p>Garbage-collection time applies to NAND flash SSDs rather than HDDs; TLB misses belong to virtual memory address translation.</p>",
+    "exam_trap": "Contrast access components: an HDD requires <b>seek time + rotational latency + transfer time</b>, whereas NVM has no moving parts (<b>data transfer only</b> for reads)."
+  },
+  {
+    "id": "m4_020",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 8 · Q5",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::multi-select",
+      "topic::nvm-ssd"
+    ],
+    "question": "<p>Which statements about <b>NAND flash (NVM)</b> are true?</p>",
+    "options": {
+      "A": "Erase happens at page granularity",
+      "B": "Read and write latencies are the same",
+      "C": "A page cannot be overwritten in place",
+      "D": "Garbage collection can make one logical write cause several page reads/writes",
+      "E": ""
+    },
+    "correct": "C,D",
+    "explanation": "<p><b>C is true:</b> NAND flash cannot overwrite a page in place; its containing block must be erased first.</p><p><b>D is true:</b> This is <b>Write Amplification</b> — garbage collection copies valid pages out, erases the block, and copies them back.</p><p><b>A is false:</b> Reads and writes occur at <b>page</b> granularity (<code>4–16 KB</code>), whereas erases occur at coarser <b>block</b> granularity (e.g., <code>512</code> pages).</p><p><b>B is false:</b> Write latency is slower and far more variable than read latency, depending on drive fullness and wear.</p>",
+    "exam_trap": "Never mix up NAND granularities: <b>Read / Write = Page</b>, <b>Erase = Block</b>."
+  },
+  {
+    "id": "m4_021",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Single Choice",
+    "source": "Quiz 8 · Q7",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "topic::nvm-ssd"
+    ],
+    "question": "<p>Which is <b>NOT</b> true about NVM when compared with HDD?</p>",
+    "options": {
+      "A": "It is more expensive",
+      "B": "It is faster",
+      "C": "It is often smaller",
+      "D": "It is less reliable",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p>NVM is <b>more reliable</b> than an HDD because it has no moving or rotating mechanical parts. Thus <b>D is false</b>.</p><p>A, B, and C are all true: NVM is more expensive (higher cost per byte), faster, and typically smaller in capacity than HDDs, while having a shorter lifespan due to erase wear.</p>",
+    "exam_trap": "Distinguish reliability from lifespan: NVM is <b>more reliable</b> (no mechanical moving parts), yet has a <b>shorter lifespan</b> (limited erase cycles)."
+  },
+  {
+    "id": "m4_022",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Single Choice",
+    "source": "Quiz 8 · Q8",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "topic::disk-scheduling"
+    ],
+    "question": "<p>Which HDD scheduling algorithm is most suitable for <b>fast response on a system with light load</b>?</p>",
+    "options": {
+      "A": "SSTF",
+      "B": "C-SCAN",
+      "C": "C-LOOK",
+      "D": "SCAN",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p><b>SSTF (Shortest Seek Time First)</b> minimizes seek time and is well suited for fast response under light load, where the risk of starvation is low.</p><p>By contrast, <b>SCAN</b> and <b>C-SCAN</b> perform better under <b>heavy disk load</b> because they prevent starvation and provide greater fairness.</p>",
+    "exam_trap": "Match algorithm to workload: <b>light load / minimize seek time → SSTF</b>; <b>heavy load / bounded wait and fairness → SCAN or C-SCAN</b>."
+  },
+  {
+    "id": "m4_023",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 8 · Q9",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::multi-select",
+      "topic::io-subsystem"
+    ],
+    "question": "<p>Which of the following are services provided by the <b>kernel I/O subsystem</b>?</p>",
+    "options": {
+      "A": "Buffering",
+      "B": "Assigning IP addresses",
+      "C": "Caching",
+      "D": "Compiling device drivers",
+      "E": ""
+    },
+    "correct": "A,C",
+    "explanation": "<p>The kernel I/O subsystem provides four core services: <b>Scheduling</b>, <b>Buffering (A)</b>, <b>Caching (C)</b>, and <b>Error handling &amp; I/O protection</b>.</p><p>Assigning IP addresses is network configuration (DHCP), and compiling drivers is a build-time user-space task.</p>",
+    "exam_trap": "Know all four kernel I/O services so you can handle both positive (\"which are services?\") and negative (\"which is not a service?\") exam questions."
+  },
+  {
+    "id": "m4_024",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 8 · Q10",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::multi-select",
+      "topic::raid"
+    ],
+    "question": "<p>Which RAID levels use <b>block-level striping with parity distributed across all disks</b>?</p>",
+    "options": {
+      "A": "RAID 0",
+      "B": "RAID 1",
+      "C": "RAID 6",
+      "D": "RAID 5",
+      "E": ""
+    },
+    "correct": "C,D",
+    "explanation": "<ul><li><b>RAID 5 (D):</b> Block-level striping with <b>1 distributed parity block</b> per stripe across all disks (minimum 3 disks; tolerates 1 failure).</li><li><b>RAID 6 (C):</b> Block-level striping with <b>2 distributed parity blocks</b> per stripe across all disks (minimum 4 disks; tolerates 2 simultaneous failures).</li></ul><p><b>RAID 0</b> has no parity or redundancy; <b>RAID 1</b> uses mirroring; <b>RAID 4</b> stores parity on a <em>single dedicated</em> disk rather than distributing it.</p>",
+    "exam_trap": "Watch for <b>RAID 4</b> as a distractor: RAID 4 uses a <b>single dedicated parity disk</b> (creating a write bottleneck), whereas <b>RAID 5</b> and <b>RAID 6</b> <b>distribute</b> parity across all disks."
+  },
+  {
+    "id": "m4_025",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::single-choice",
+      "topic::dma",
+      "topic::io-subsystem"
+    ],
+    "question": "<p>Which host-device interaction mechanism frees the CPU while waiting for a moderate-rate device, yet still relies on the CPU to copy each word of data inside a handler?</p>",
+    "options": {
+      "A": "Polling",
+      "B": "Interrupt-driven I/O",
+      "C": "Direct Memory Access (DMA)",
+      "D": "Memory-mapped I/O",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>Progressively removing the CPU from the I/O data path:</p><ul><li><b>Polling:</b> CPU busy-waits and moves data.</li><li><b>Interrupt-driven I/O (B):</b> CPU is free while waiting, but <b>still copies data in the interrupt handler</b> (one interrupt per event; best for moderate-rate devices).</li><li><b>DMA:</b> CPU is free and the <b>DMA controller</b> moves data (one interrupt at completion; best for bulk transfers).</li></ul>",
+    "exam_trap": "Do not confuse <b>Memory-mapped I/O (MMIO)</b> with an interaction protocol: MMIO is an addressing method for controller registers (using standard memory instructions rather than dedicated I/O port instructions)."
+  },
+  {
+    "id": "m4_026",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::raid"
+    ],
+    "question": "<p>Consider a 4-disk <b>RAID 0+1</b> (stripe then mirror) array versus a 4-disk <b>RAID 1+0</b> (mirror then stripe) array. Suppose 1 disk has already failed. If a <b>second</b> random disk among the 3 remaining disks fails, which statement is true?</p>",
+    "options": {
+      "A": "Both RAID 0+1 and RAID 1+0 have the exact same probability of surviving the second failure",
+      "B": "RAID 1+0 has a higher probability of surviving (2/3) than RAID 0+1 (1/3)",
+      "C": "RAID 0+1 has a higher probability of surviving (2/3) than RAID 1+0 (1/3)",
+      "D": "Neither array can survive a second disk failure",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<ul><li><b>RAID 0+1 (stripe first, then mirror):</b> The first failed disk disables its entire 2-disk stripe. Among the 3 surviving disks, losing either of the 2 disks in the healthy mirror causes total data loss — only the 1 remaining disk in the already-failed stripe can fail safely, giving a survival probability of <b>1/3</b>.</li><li><b>RAID 1+0 (mirror first, then stripe):</b> The first failed disk degrades only its own mirror pair. Among the 3 surviving disks, only losing its exact mirror partner causes data loss; either of the 2 disks in the other mirror pair can fail safely, giving a survival probability of <b>2/3</b>.</li></ul>",
+    "exam_trap": "When one disk fails and a second random disk fails, <b>RAID 1+0 (mirror first, then stripe)</b> survives with probability <code>2/3</code> versus <code>1/3</code> for RAID 0+1, making RAID 1+0 strictly more resilient and practical."
+  },
+  {
+    "id": "m4_027",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::multi-select",
+      "topic::async-io",
+      "topic::io-subsystem"
+    ],
+    "question": "<p>Which statements correctly distinguish <b>blocking</b>, <b>nonblocking</b>, and <b>asynchronous I/O</b>?</p>",
+    "options": {
+      "A": "In blocking I/O (e.g., standard <code>read()</code>), the calling process suspends until the I/O operation finishes",
+      "B": "In nonblocking I/O, system calls like <code>select()</code>, <code>poll()</code>, or <code>epoll()</code> are used to test whether data is ready across multiple descriptors",
+      "C": "In asynchronous I/O, the process continues executing while the OS completes the I/O in the background and notifies the process at completion",
+      "D": "Nonblocking I/O and asynchronous I/O are identical because neither requires the application to issue a <code>read()</code> call",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<ul><li><b>A (Blocking):</b> The calling process suspends until the I/O operation completes.</li><li><b>B (Nonblocking):</b> The process does not block waiting, but must test readiness (<code>select</code>/<code>poll</code>/<code>epoll</code>) and then invoke <code>read()</code> to transfer data.</li><li><b>C (Asynchronous):</b> The process continues running while the OS executes the entire transfer in the background and notifies the process upon completion.</li><li><b>D is false:</b> Nonblocking I/O still requires the application to check readiness and perform the transfer itself, unlike asynchronous I/O.</li></ul>",
+    "exam_trap": "Key distinction between nonblocking and asynchronous I/O: in <b>asynchronous I/O</b>, the OS completes the data transfer in the background and notifies the caller upon completion."
+  },
+  {
+    "id": "m4_028",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::calculation",
+      "topic::disk-scheduling"
+    ],
+    "question": "<p>A hard disk has <b>200 cylinders (<code>0–199</code>)</b>. The disk head is currently at cylinder <b><code>60</code></b>, having just served cylinder <b><code>40</code></b> (moving toward <code>199</code>).</p><p>Pending request queue: <code>{15, 180, 45, 110, 85, 190, 25}</code></p><p>Calculate the service order and total head movement (in cylinders) for:<br><b>1. SCAN</b><br><b>2. C-SCAN</b><br><b>3. C-LOOK</b></p>",
+    "hint": "<p>Sort requests first: <code>15, 25, 45 | 60 | 85, 110, 180, 190</code>. Moving upward: SCAN goes to <code>199</code> then reverses; C-SCAN goes to <code>199 → 0</code> then up; C-LOOK stops at <code>190 → 15</code> then up.</p>",
+    "short_answer": "<p><b>1. SCAN:</b> <code>323</code> cylinders<br><b>2. C-SCAN:</b> <code>383</code> cylinders (including <code>199→0</code> return sweep; <code>184</code> excluding return)<br><b>3. C-LOOK:</b> <code>335</code> cylinders (including <code>190→15</code> return jump; <code>160</code> excluding return)</p>",
+    "explanation": "<p>Sorted requests: <code>15, 25, 45, 85, 110, 180, 190</code>; starting at <code>60</code> moving upward (<code>40 → 60</code>):</p><ol><li><b>SCAN:</b> <code>60 → 85 → 110 → 180 → 190 → 199 → 45 → 25 → 15</code><br>Total = <code>(199 − 60) + (199 − 15) = 139 + 184 = <b>323</b></code> cylinders.</li><li><b>C-SCAN:</b> <code>60 → 85 → 110 → 180 → 190 → 199 → 0 → 15 → 25 → 45</code><br>Total (standard textbook convention, counting return sweep <code>199 → 0</code>) = <code>(199 − 60) + (199 − 0) + (45 − 0) = 139 + 199 + 45 = <b>383</b></code> cylinders.<br><em>(If return jump is excluded: <code>139 + 45 = 184</code>.)</em></li><li><b>C-LOOK:</b> <code>60 → 85 → 110 → 180 → 190 → 15 → 25 → 45</code><br>Total (counting return jump <code>190 → 15</code>) = <code>(190 − 60) + (190 − 15) + (45 − 15) = 130 + 175 + 30 = <b>335</b></code> cylinders.<br><em>(If return jump is excluded: <code>130 + 30 = 160</code>.)</em></li></ol>",
+    "exam_trap": "Always show your exact formula on the exam and state whether the C-SCAN/C-LOOK return sweep is included (the standard textbook convention counts it; showing both lines guarantees full credit)."
+  },
+  {
+    "id": "m4_029",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::calculation",
+      "topic::raid"
+    ],
+    "question": "<p>You have <b>6 identical 4 TB disks</b>, each with a single-disk MTTF of <b>200,000 hours</b>.</p><p><b>1.</b> Find the <b>usable storage capacity (TB)</b> and <b>guaranteed simultaneous disk failures tolerated</b> for <b>RAID 0</b>, <b>RAID 5</b>, <b>RAID 6</b>, and <b>RAID 1+0</b>.<br><b>2.</b> If <b>50</b> of these disks are combined with <b>no redundancy</b>, what is the array's MTTF in hours?</p>",
+    "hint": "<p>Usable capacities for <i>N</i> disks: RAID 0 = <i>N</i>, RAID 5 = <i>N−1</i>, RAID 6 = <i>N−2</i>, RAID 1+0 = <i>N/2</i>. Non-redundant array MTTF = <code>MTTF_single / N</code>.</p>",
+    "short_answer": "<p><b>1.</b> RAID 0: <code>24 TB</code> (0 failures) | RAID 5: <code>20 TB</code> (1 failure) | RAID 6: <code>16 TB</code> (2 failures) | RAID 1+0: <code>12 TB</code> (1 guaranteed, up to 3 across distinct mirror pairs).<br><b>2.</b> <code>200,000 / 50 = <b>4,000 hours</b></code> (≈ 166.7 days).</p>",
+    "explanation": "<table><thead><tr><th>RAID Level</th><th>Usable Formula</th><th>Usable Capacity (6 × 4 TB)</th><th>Guaranteed Fault Tolerance</th></tr></thead><tbody><tr><td><b>RAID 0</b></td><td><i>N</i> × cap</td><td>6 × 4 = <b>24 TB</b></td><td><b>0</b> disks</td></tr><tr><td><b>RAID 5</b></td><td>(<i>N</i> − 1) × cap</td><td>5 × 4 = <b>20 TB</b></td><td><b>1</b> disk</td></tr><tr><td><b>RAID 6</b></td><td>(<i>N</i> − 2) × cap</td><td>4 × 4 = <b>16 TB</b></td><td><b>2</b> disks</td></tr><tr><td><b>RAID 1+0</b></td><td>(<i>N</i> / 2) × cap</td><td>3 × 4 = <b>12 TB</b></td><td><b>1</b> guaranteed (up to 3 if ≤1 per mirror pair)</td></tr></tbody></table><p><b>Part 2 (Non-Redundant MTTF):</b><br><code>MTTF<sub>array</sub> = 200,000 / 50 = <b>4,000 hours</b></code> (≈ 166.7 days).</p>",
+    "exam_trap": "Be careful with RAID 1+0 fault tolerance wording: it <b>guarantees</b> surviving only <b>1</b> arbitrary failure (since a 2nd failure in the <em>same</em> mirror pair loses data), even though it can survive up to <code>N/2</code> failures if at most one disk dies per pair."
+  },
+  {
+    "id": "m4_030",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Code Output",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::code",
+      "topic::async-io",
+      "topic::io-subsystem"
+    ],
+    "question": "<p>Examine this blocking socket loop:</p><pre><code>for (int i = 0; i &lt; num_sockets; i++) {\n    read(sockets[i], buffer, sizeof(buffer));\n}</code></pre><p>What performance problem occurs if <code>sockets[0]</code> receives data last while <code>sockets[1..N-1]</code> already have data ready? How does replacing this with <code>select()</code> fix it?</p>",
+    "hint": "<p>Think head-of-line blocking with blocking <code>read()</code> vs. readiness multiplexing with <code>select()</code>.</p>",
+    "short_answer": "<p>Blocking <code>read()</code> stalls on <code>sockets[0]</code> even while other sockets have ready data (head-of-line blocking); <code>select()</code> monitors all descriptors and returns only ready ones so they are read immediately.</p>",
+    "explanation": "<p>Because standard <code>read()</code> is <b>blocking</b>, the loop stalls indefinitely waiting for data on <code>sockets[0]</code> even though <code>sockets[1..N-1]</code> already have data available (head-of-line blocking).</p><p>Replacing the loop with <b><code>select()</code></b> (or <code>poll()</code> / <code>epoll()</code>) monitors all sockets concurrently and returns only the subset of descriptors currently ready for I/O, allowing the process to read ready sockets immediately without stalling on idle ones.</p>",
+    "exam_trap": "Note that <code>select()</code> / <code>poll()</code> / <code>epoll()</code> belong to <b>nonblocking I/O</b> (the application tests readiness and still executes <code>read()</code> itself), rather than asynchronous I/O."
+  },
+  {
+    "id": "m4_032",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::reasoning",
+      "topic::dma",
+      "topic::io-subsystem"
+    ],
+    "question": "<p><b>1.</b> Trace the <b>5 steps</b> of a <b>DMA (Direct Memory Access)</b> transfer from the device driver to completion.</p><p><b>2.</b> Explain why operating systems enforce <b>I/O Protection</b> and how it applies to both I/O instructions and <b>memory-mapped I/O (MMIO)</b>.</p>",
+    "hint": "<p>Step through driver → controller → DMA initiation → direct RAM transfer → single completion interrupt; then connect system calls and page-table protection for MMIO.</p>",
+    "short_answer": "<p><b>1. 5 DMA Steps:</b> Driver instructed → Driver commands controller → Controller initiates DMA → DMA transfers directly to/from RAM → DMA interrupts CPU once.<br><b>2. I/O Protection:</b> Users cannot execute I/O instructions directly (must use syscalls); kernel protects both I/O port addresses and MMIO memory pages from user-space access.</p>",
+    "explanation": "<p><b>1. Five-Step DMA Workflow:</b></p><ol><li>Device driver is instructed to transfer data to memory address <code>x</code>.</li><li>Device driver instructs the device controller.</li><li>Device controller initiates the DMA transfer.</li><li>DMA controller transfers data directly between the device and main memory (bypassing the CPU data path).</li><li>DMA controller <b>interrupts the CPU once</b> to signal transfer completion.</li></ol><p><b>2. I/O Protection:</b> User processes could accidentally or maliciously corrupt devices or other processes' data via direct I/O. Therefore, users <b>cannot issue I/O instructions directly</b> (all I/O must go through <b>system calls</b>), and the kernel protects both <b>I/O port addresses</b> and <b>memory-mapped I/O (MMIO)</b> regions from user-space access.</p>",
+    "exam_trap": "Because <b>MMIO</b> uses ordinary load and store CPU instructions rather than special privileged I/O instructions, hardware memory/page-table protection is required to prevent user processes from accessing MMIO regions directly."
+  },
+  {
+    "id": "m4_033",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::dma",
+      "topic::io-subsystem"
+    ],
+    "question": "<p><b>Comparison Table:</b> Compare <b>Polling</b>, <b>Interrupt</b>, and <b>DMA</b> (<em>\"Gradually removing the CPU from the data path\"</em>) across four dimensions:<br>(1) CPU while waiting, (2) Who moves data, (3) Cost, and (4) Best for.</p>",
+    "hint": "<p>Compare CPU busy-waiting vs. availability, who performs the data copy, interrupt overhead, and ideal device speeds.</p>",
+    "short_answer": "<p><b>Polling:</b> busy-waits / CPU / wastes CPU / very fast devices.<br><b>Interrupt:</b> free / CPU in handler / 1 interrupt per event + handler / moderate-rate.<br><b>DMA:</b> free / DMA controller / setup + 1 interrupt at end / bulk transfers (disk, network).</p>",
+    "explanation": "<table><thead><tr><th>Feature</th><th>Polling</th><th>Interrupt</th><th>DMA</th></tr></thead><tbody><tr><td><b>CPU while waiting</b></td><td>Busy-waits (spins on SR Busy bit)</td><td>Free</td><td>Free</td></tr><tr><td><b>Who moves data</b></td><td>CPU</td><td>CPU (in interrupt handler)</td><td>DMA controller</td></tr><tr><td><b>Cost</b></td><td>Wastes CPU cycles</td><td>1 interrupt/event + handler overhead</td><td>Setup cost + 1 interrupt at end</td></tr><tr><td><b>Best for</b></td><td>Very fast devices</td><td>Moderate-rate devices</td><td>Bulk transfers (disk, network)</td></tr></tbody></table><p><b>Polling Handshake:</b> Host polls SR Busy bit until <code>0</code> → sets CR Command bit (+ writes Data-out Reg on write) → sets Command Ready bit → Controller sets Busy bit = <code>1</code> and executes → clears Busy &amp; Command Ready bits when done.</p>",
+    "exam_trap": "In <b>interrupt-driven I/O</b>, the CPU checks for interrupts <b>between instructions</b> and dispatches through the interrupt vector, but the <b>CPU still copies the data</b> inside the handler."
+  },
+  {
+    "id": "m4_034",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "topic::async-io",
+      "topic::io-subsystem"
+    ],
+    "question": "<p>Compare <b>Blocking I/O</b>, <b>Nonblocking I/O</b>, and <b>Asynchronous I/O</b>. Also state which kernel table tracks pending asynchronous I/O requests and what <code>%iowait</code> in <code>iostat</code> measures.</p>",
+    "hint": "<p>Compare system calls (<code>read</code> vs. <code>select/poll/epoll</code> vs. background OS notification), the device-status table with wait queues, and CPU idle time during outstanding disk I/O.</p>",
+    "short_answer": "<p><b>Blocking:</b> stalls until done (<code>read/write</code>). <b>Nonblocking:</b> tests readiness (<code>select/poll/epoll</code>) then transfers. <b>Async:</b> OS finishes in background &amp; signals caller.<br><b>Kernel table:</b> Device-status table + per-device wait queue. <b><code>%iowait</code>:</b> % time CPUs idle with an outstanding disk I/O request.</p>",
+    "explanation": "<ul><li><b>Blocking I/O:</b> Process suspends until the operation finishes (e.g., standard <code>read()</code>, <code>write()</code>).</li><li><b>Nonblocking I/O:</b> Process does not block waiting for completion, but must check readiness (<code>select()</code>, <code>poll()</code>, <code>epoll()</code>) and issue the transfer itself.</li><li><b>Asynchronous I/O:</b> Process continues running while the OS executes the entire I/O in the background and notifies/signals the process when done.</li><li><b>Kernel Async Scheduling:</b> The OS maintains a <b>device-status table</b> (one entry per device recording active request type and parameters) with an attached <b>wait queue</b> of pending requests when the device is busy.</li><li><b><code>iostat</code> → <code>%iowait</code>:</b> Percentage of time CPUs are idle while there is an outstanding disk I/O request.</li></ul>",
+    "exam_trap": "Do not misread <code>%iowait</code> as \"disk utilization\" — it specifically measures <b>CPU idle time</b> while waiting on an outstanding disk I/O request."
+  },
+  {
+    "id": "m4_035",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "topic::io-subsystem"
+    ],
+    "question": "<p>Summarize the <b>I/O Hardware components</b>: the <b>4 I/O port registers</b>, the <b>2 ways the CPU communicates with controller registers</b>, the <b>2 main bus types</b>, and the role of <b>device drivers</b>.</p>",
+    "hint": "<p>Recall SR/CR/Data-in/Data-out, port-addressed I/O vs. MMIO, PCIe vs. expansion bus, and uniform kernel interfaces.</p>",
+    "short_answer": "<p><b>4 Port Registers:</b> Status (SR), Control (CR), Data-in, Data-out.<br><b>2 Register Methods:</b> Specific I/O port address (special CPU I/O instructions) vs. Memory-mapped I/O (normal memory load/store instructions).<br><b>2 Buses:</b> PCIe (fast devices) vs. Expansion bus (slow devices).<br><b>Device drivers:</b> Hide controller differences behind a uniform kernel interface.</p>",
+    "explanation": "<ul><li><b>I/O Port (4 registers):</b> Connection point for a device with <b>Status Register (SR)</b>, <b>Control Register (CR)</b>, <b>Data-in</b>, and <b>Data-out</b> registers.</li><li><b>CPU ↔ Controller Communication:</b> (1) <b>Specific I/O port address</b> using special CPU I/O instructions, or (2) <b>Memory-mapped I/O (MMIO)</b> mapping controller registers into the memory address space so standard memory load/store instructions access them.</li><li><b>Buses:</b> <b>PCIe</b> (Peripheral Component Interconnect Express) connects the memory subsystem to <b>fast devices</b>; the <b>Expansion bus</b> connects <b>relatively slow devices</b>.</li><li><b>Controllers &amp; Device Drivers:</b> Host-side and device-side controllers manage ports/buses/drives; kernel <b>device drivers</b> encapsulate hardware-specific details and present a uniform interface to the kernel.</li></ul>",
+    "exam_trap": "Do not confuse <b>MMIO</b> (an addressing method for controller registers) with host-device interaction protocols (<b>Polling, Interrupts, DMA</b>)."
+  },
+  {
+    "id": "m4_090",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::io-subsystem"
+    ],
+    "question": "<p>List the <b>4 main Kernel I/O Subsystem services</b>, including the <b>3 specific reasons for Buffering</b> and how Buffering differs from <b>Caching</b>.</p>",
+    "hint": "<p>Recall Scheduling, Buffering (speed, size, copy semantics), Caching (faster tier copy), and Error Handling (&amp; I/O Protection).</p>",
+    "short_answer": "<p><b>1. Scheduling:</b> order per-device queues.<br><b>2. Buffering:</b> handle (a) speed mismatch, (b) transfer size mismatch, (c) copy semantics.<br><b>3. Caching:</b> hold a copy in a faster tier (e.g., Linux page cache, <code>free -b</code>).<br><b>4. Error Handling &amp; I/O Protection:</b> retry, track error rates, UNIX <code>errno</code>, logs; enforce syscalls &amp; protect ports/MMIO.</p>",
+    "explanation": "<ol><li><b>Scheduling:</b> Orders I/O requests via per-device queues for timeliness and fairness.</li><li><b>Buffering:</b> Stores data in RAM while transferring between devices to handle (a) <b>device speed mismatch</b>, (b) <b>device transfer size mismatch</b> (fragmentation/reassembly), and (c) <b>copy semantics</b> (snapshotting a user buffer at <code>write()</code> time).</li><li><b>Caching:</b> Holds a <em>copy</em> of data in a faster storage tier (such as the Linux <b>page cache</b> in RAM, viewable via <code>free -b</code>) to accelerate slow disks.</li><li><b>Error Handling &amp; I/O Protection:</b> Recovers from transient failures via retry, tracks error frequency to retire failing devices, returns error codes (UNIX <code>errno</code>), logs errors, and restricts all I/O to kernel system calls.</li></ol>",
+    "exam_trap": "Buffering handles speed/size mismatches and copy semantics — it does <b>not</b> multiply raw device bandwidth. Also remember <b>Context switching</b> is a CPU scheduling function, not a kernel I/O service."
+  },
+  {
+    "id": "m4_036",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "topic::nvm-ssd"
+    ],
+    "question": "<p><b>Comparison Table:</b> Compare <b>HDD</b> vs. <b>NVM (NAND Flash SSD)</b> across addressing unit, access time components, IOPS, cost (<code>byte/$</code>), capacity, reliability, lifespan, and typical connection bus.</p>",
+    "hint": "<p>Recall the byte-addressable vs. block-addressable boundary, mechanical vs. flash characteristics, and typical SATA vs. PCIe interfaces.</p>",
+    "short_answer": "<p>Both are <b>Block-Addressable</b>. <b>HDD:</b> sectors (512 B/4 KB), seek + rotation + transfer, 100s IOPS, cheaper/larger, less reliable (moving parts), longer lifespan, SATA.<br><b>NVM/SSD:</b> pages (4–16 KB) &amp; blocks (erase), uniform reads / dynamic slow writes, 100,000s IOPS, costlier/smaller, more reliable, shorter lifespan (erase wear), PCIe (NVMe).</p>",
+    "explanation": "<table><thead><tr><th>Dimension</th><th>HDD (Hard Disk Drive)</th><th>NVM / NAND Flash SSD</th></tr></thead><tbody><tr><td><b>Hierarchy tier</b></td><td>Block-addressable secondary storage</td><td>Block-addressable secondary storage <em>(Persistent Memory / byte-addressable NVM: 3D-Xpoint, MRAM, emerging ReRAM, PCM)</em></td></tr><tr><td><b>Transfer unit</b></td><td>Sector (<code>512 B</code> or <code>4 KB</code>)</td><td>Page R/W (<code>4–16 KB</code>); Block erase (e.g., <code>512</code> pages)</td></tr><tr><td><b>Access time</b></td><td><b>Seek time + Rotational latency</b> (+ transfer); depends on RPM</td><td>No moving parts: uniform reads; <b>dynamic, slower writes</b> (GC/wear)</td></tr><tr><td><b>Random IOPS</b></td><td><code>100s</code> IOPS</td><td><code>100,000s</code> IOPS (FCFS sufficient for reads)</td></tr><tr><td><b>Capacity &amp; <code>$/byte</code></b></td><td>Larger capacity (TB), lower cost per byte (higher <code>byte/$</code>)</td><td>Less capacity, higher cost per byte (lower <code>byte/$</code>)</td></tr><tr><td><b>Reliability vs. Lifespan</b></td><td><b>Less reliable</b> (mechanical parts); longer write lifespan</td><td><b>More reliable</b> (no moving parts); <b>shorter lifespan</b> (erase wear)</td></tr><tr><td><b>Typical Bus</b></td><td><b>SATA</b></td><td><b>PCIe</b> (NVMe SSD)</td></tr></tbody></table>",
+    "exam_trap": "Keep the memory–storage hierarchy boundary clear: <b>byte-addressable</b> storage covers CPU registers, caches, <b>DRAM (volatile memory)</b>, and <b>Persistent Memory / byte-addressable NVM</b> (<code>3D-Xpoint, MRAM</code>, emerging <code>ReRAM, PCM</code>), whereas <b>block-addressable</b> storage covers <b>SSDs (NAND flash)</b>, <b>HDDs</b>, and <b>Tape</b>. Do not lump all NVM under block-addressable."
+  },
+  {
+    "id": "m4_037",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::disk-scheduling"
+    ],
+    "question": "<p><b>Comparison Table:</b> Compare all <b>6 HDD scheduling algorithms</b> (<b>FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK</b>) by behavior, pros/cons, and best workload, and state the <b>Disk Bandwidth</b> formula.</p>",
+    "hint": "<p>Compare fairness, starvation, endpoint travel vs. last-request reversal, light load vs. heavy load, and Bytes / Time.</p>",
+    "short_answer": "<p><b>FCFS:</b> fair, poor seek. <b>SSTF:</b> min seek, best for <b>light load</b>, can starve. <b>SCAN:</b> sweeps to disk end, good for <b>heavy load</b>. <b>C-SCAN:</b> one-way sweep + jump, <b>more uniform wait</b>. <b>LOOK / C-LOOK:</b> practical variants reversing/jumping at <b>last pending request</b>.<br><b>Disk Bandwidth</b> = <code>Total Bytes Transferred / Total Time</code>.</p>",
+    "explanation": "<table><thead><tr><th>Algorithm</th><th>Behavior</th><th>Trade-offs &amp; Best Use</th></tr></thead><tbody><tr><td><b>FCFS</b></td><td>Serves in arrival order</td><td>Fair, no starvation; poor total seek time</td></tr><tr><td><b>SSTF</b></td><td>Always picks closest track (SJF)</td><td>Minimizes seek, <b>best for light load</b>; <b>may cause starvation</b></td></tr><tr><td><b>SCAN</b></td><td>Sweeps to disk end (<code>0</code> or max), reverses</td><td>Good under <b>heavy load</b> (no starvation); non-uniform wait after reversal</td></tr><tr><td><b>C-SCAN</b></td><td>Sweeps one direction to end, jumps back without servicing</td><td><b>More uniform wait time</b> than SCAN; good for heavy load</td></tr><tr><td><b>LOOK</b></td><td>Like SCAN, reverses at <b>last pending request</b></td><td>Practical — avoids wasted movement to empty disk ends</td></tr><tr><td><b>C-LOOK</b></td><td>Like C-SCAN, jumps from highest req to lowest req</td><td>Practical C-SCAN — uniform wait without hitting disk ends</td></tr></tbody></table><p><b>Disk Bandwidth Formula:</b> <code>Disk Bandwidth = Total Bytes Transferred / Total Time</code> (interval from the first request to completion of the last transfer).</p>",
+    "exam_trap": "Match workload to policy cleanly: <b>light load / fast response → SSTF</b>; <b>heavy load / bounded wait → SCAN or C-SCAN</b>; <b>practical variants avoiding disk ends → LOOK / C-LOOK</b>."
+  },
+  {
+    "id": "m4_091",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::calculation",
+      "topic::disk-scheduling"
+    ],
+    "question": "<p>Consider a disk with <b>200 cylinders (<code>0–199</code>)</b>, head initially at <b><code>53</code></b>, and pending queue <code>{98, 183, 37, 122, 14, 124, 65, 67}</code>.</p><p>Calculate total head movement (in cylinders) for:<br><b>1. FCFS</b><br><b>2. SSTF</b><br><b>3. SCAN moving toward <code>0</code></b> vs. <b>SCAN moving toward <code>199</code></b></p>",
+    "hint": "<p>Sort requests for SSTF/SCAN: <code>14, 37 | 53 | 65, 67, 98, 122, 124, 183</code>. Remember SCAN must touch endpoint <code>0</code> or <code>199</code> before reversing.</p>",
+    "short_answer": "<p><b>1. FCFS:</b> <code>640</code> | <b>2. SSTF:</b> <code>236</code> | <b>3. SCAN (→0):</b> <code>236</code> | <b>SCAN (→199):</b> <code>331</code> cylinders.</p>",
+    "explanation": "<ol><li><b>FCFS:</b> <code>53 → 98 → 183 → 37 → 122 → 14 → 124 → 65 → 67</code><br>Movement = <code>45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = <b>640 cylinders</b></code>.</li><li><b>SSTF:</b> <code>53 → 65 → 67 → 37 → 14 → 98 → 122 → 124 → 183</code><br>Movement = <code>(67 − 53) + (67 − 14) + (183 − 14) = 14 + 53 + 169 = <b>236 cylinders</b></code>.</li><li><b>SCAN moving toward <code>0</code>:</b> <code>53 → 37 → 14 → 0 → 65 → 67 → 98 → 122 → 124 → 183</code><br>Movement = <code>(53 − 0) + (183 − 0) = 53 + 183 = <b>236 cylinders</b></code>.</li><li><b>SCAN moving toward <code>199</code>:</b> <code>53 → 65 → 67 → 98 → 122 → 124 → 183 → 199 → 37 → 14</code><br>Movement = <code>(199 − 53) + (199 − 14) = 146 + 185 = <b>331 cylinders</b></code>.</li></ol>",
+    "exam_trap": "Initial direction strongly affects SCAN total movement: on this queue, sweeping toward <code>0</code> yields <code>236</code> cylinders whereas sweeping toward <code>199</code> yields <code>331</code> cylinders."
+  },
+  {
+    "id": "m4_038",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::calculation",
+      "priority::must-know",
+      "topic::nvm-ssd"
+    ],
+    "question": "<p><b>NAND Flash GC Worked Latency Formula:</b><br>An SSD processes the sequence <code>{Read, Read, Write, Write, Read, Write} + Write</code>. On the final <b>Write</b>, the drive is full with no empty pages or all-invalid blocks, so Garbage Collection triggers on <b>Block 2</b> (which contains <b>6 valid pages</b> and 6 invalid pages). Assuming an infinite staging buffer, write the exact latency breakdown for that final <b>Write</b>, and list the <b>4 FTL page states</b>.</p>",
+    "hint": "<p>Count each internal step: copy 6 valid pages to staging → erase Block 2 → copy 6 valid pages back → write the new page.</p>",
+    "short_answer": "<p><b>Final Write Latency:</b> <code>6 × copy_latency</code> (to staging) + <code>erasure_latency</code> + <code>6 × copy_latency</code> (back to Block 2) + <code>write_latency</code>.<br><b>4 FTL Page States:</b> <code>empty</code>, <code>valid</code>, <code>invalid</code>, <code>bad</code>.</p>",
+    "explanation": "<p><b>Latency of the first 6 operations:</b> <code>3 × Read + 3 × Write</code> (served directly using remaining empty pages).</p><p><b>Latency of the 7th operation (triggering GC on Block 2 with 6 valid pages):</b></p><ol><li><b>Copy 6 valid pages</b> from Block 2 into staging space: <code>6 × copy_latency</code></li><li><b>Erase Block 2</b> (now all remaining data is invalid/relocated): <code>erasure_latency</code></li><li><b>Copy 6 valid pages back</b> from staging space into Block 2: <code>6 × copy_latency</code></li><li><b>Write the new page</b> into an erased page in Block 2: <code>write_latency</code></li></ol><p><b>Total GC Write Latency</b> = <code>12 × copy_latency + erasure_latency + write_latency</code>, illustrating <b>Write Amplification</b>.</p><p><b>4 FTL Page States:</b> <b>Empty</b> (erased, writable), <b>Valid</b> (current data), <b>Invalid</b> (stale/out-of-date), and <b>Bad</b> (worn-out/defective).</p>",
+    "exam_trap": "A block can only be erased cleanly once <b>all pages in the block are invalid</b> (or all valid pages have been copied out first). Notice that copying valid pages happens <b>twice</b> in the staging-buffer GC model (out to staging, then back into Block 2)."
+  },
+  {
+    "id": "m4_039",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "topic::mass-storage"
+    ],
+    "question": "<p>Summarize (1) the <b>3 Disk Attachment methods</b> (<code>SATA</code>/<code>SCSI</code>, <code>NAS</code>, <code>SAN</code>) and (2) <b>Parity Bit vs. ECC (Hamming codes)</b> for error detection and correction.</p>",
+    "hint": "<p>Recall local buses (SATA ≤2, SCSI ≤16), NAS protocols (FTP/NFS/SMB), SAN topology, single-bit detection vs. Hamming correction (8 ECC bits per 64 data bits).</p>",
+    "short_answer": "<p><b>1. Disk Attachment:</b> Host-attached (SATA ≤2, SCSI ≤16), NAS (network FS: FTP/NFS/SMB), SAN (multiple hosts ↔ multiple storage arrays).<br><b>2. Parity vs. ECC:</b> Parity detects odd/single-bit flips only (cannot detect even flips or correct); ECC (Hamming, ~8 bits per 64 data bits) detects <em>and corrects</em> (per-sector HDD, per-page Flash).</p>",
+    "explanation": "<p><b>1. Three Disk Attachment Methods:</b></p><ul><li><b>Host-attached:</b> Local I/O ports/buses — <b>SATA</b> (max <code>2</code> drives/bus), <b>SCSI</b> (up to <code>16</code> devices/cable).</li><li><b>NAS (Network-Attached Storage):</b> Storage shared over a network and remotely attached to file systems; protocols: <b>FTP, NFS, SMB</b>.</li><li><b>SAN (Storage-Area Network):</b> Large storage network connecting <b>multiple hosts to multiple storage arrays</b>.</li></ul><p><b>2. Error Detection &amp; Correction:</b></p><ul><li><b>Parity Bit:</b> 1 bit per byte; detects any <b>single-bit (odd) error</b>, <b>cannot detect an even number of bit flips</b>, and cannot correct errors.</li><li><b>ECC (Error-Correction Code):</b> Detects <b>and repairs</b> errors (e.g., <b>Hamming codes</b>, typically <code>8</code> ECC bits per <code>64</code> data bits). HDDs use <b>per-sector ECC</b>; Flash uses <b>per-page ECC</b>. Both require extra storage space.</li></ul>",
+    "exam_trap": "Distinguish <b>NAS</b> (file-system level over a network via FTP/NFS/SMB) from <b>SAN</b> (dedicated storage network connecting multiple hosts to multiple storage arrays)."
+  },
+  {
+    "id": "m4_092",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "topic::raid"
+    ],
+    "question": "<p>Compare <b>RAID 4</b> (dedicated parity) versus <b>RAID 5</b> (distributed parity), and show how a failed data block <code>A<sub>3</sub></code> is reconstructed using <b>XOR parity</b>.</p>",
+    "hint": "<p>Think parity-disk write bottleneck in RAID 4 vs. distributed parity rotation in RAID 5, and the XOR equation <code>A<sub>p</sub> = A<sub>1</sub> ⊕ A<sub>2</sub> ⊕ A<sub>3</sub></code>.</p>",
+    "short_answer": "<p><b>RAID 4:</b> block striping + 1 <b>dedicated</b> parity disk (write bottleneck). <b>RAID 5:</b> block striping + parity <b>distributed</b> across all disks (eliminates bottleneck; both use min 3 disks, <code>N−1</code> usable, tolerate 1 failure).<br><b>XOR Reconstruction:</b> <code>A<sub>3</sub> = A<sub>p</sub> ⊕ A<sub>1</sub> ⊕ A<sub>2</sub></code>.</p>",
+    "explanation": "<ul><li><b>RAID 4 (Dedicated Parity):</b> Block-level striping across data disks with all parity blocks stored on a <b>single dedicated parity disk</b>. Every write must update that parity disk, creating a severe <b>write bottleneck</b>.</li><li><b>RAID 5 (Distributed Parity):</b> Block-level striping with 1 parity block per stripe <b>rotated across all disks</b>, eliminating the single-disk parity bottleneck while keeping the same capacity (<code>N − 1</code> usable disks, min 3 disks, tolerates 1 disk failure).</li><li><b>XOR Reconstruction:</b> If parity is stored as <code>A<sub>p</sub> = A<sub>1</sub> ⊕ A<sub>2</sub> ⊕ A<sub>3</sub></code> and disk 3 fails, the lost block is recovered by XORing parity with the surviving blocks: <code>A<sub>3</sub> = A<sub>p</sub> ⊕ A<sub>1</sub> ⊕ A<sub>2</sub></code>. (Rebuild is slower than RAID 1 simple copy because every surviving disk must be read and XORed.)</li></ul>",
+    "exam_trap": "RAID parity can <b>correct</b> a failed disk whereas a memory parity bit can only <b>detect</b> a bit flip because the storage controller knows <em>which physical disk failed</em> (an erasure at a known position)."
+  },
+  {
+    "id": "m4_040",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::08 I/O Subsystem & Mass Storage",
+    "topic": "08 · I/O Subsystem & Mass Storage",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::raid"
+    ],
+    "question": "<p><b>Comparison Table:</b> Compare <b>RAID 0, 1, 4, 5, 6, 0+1, and 1+0</b> by technique, minimum disks, usable capacity (of <i>N</i> disks), fault tolerance, and rebuild speed.</p>",
+    "hint": "<p>Recall: RAID 0 = speed/no safety; RAID 1 = mirror (100% overhead, fastest rebuild); RAID 4 = dedicated parity; RAID 5 = 1 distributed parity; RAID 6 = 2 distributed parities (min 4 disks); RAID 10 > RAID 01.</p>",
+    "short_answer": "<p><b>RAID 0:</b> stripe, min 2, <i>N</i>, 0 fail. <b>RAID 1:</b> mirror, min 2, <i>N/2</i>, 1/pair, fastest rebuild. <b>RAID 4:</b> stripe + 1 dedicated parity, min 3, <i>N−1</i>, 1 fail. <b>RAID 5:</b> stripe + 1 distributed parity, min 3, <i>N−1</i>, 1 fail, slow rebuild. <b>RAID 6:</b> stripe + 2 distributed parities, min 4, <i>N−2</i>, 2 fails. <b>RAID 01/10:</b> min 4, <i>N/2</i>, RAID 10 more resilient.</p>",
+    "explanation": "<table><thead><tr><th>Level</th><th>Technique</th><th>Min Disks</th><th>Usable (<i>N</i> disks)</th><th>Fault Tolerance</th><th>Key Trade-off</th></tr></thead><tbody><tr><td><b>RAID 0</b></td><td>Block striping, no redundancy</td><td>2</td><td><i>N</i> (0% ovh)</td><td>0 disks</td><td>Best speed, zero safety</td></tr><tr><td><b>RAID 1</b></td><td>Mirroring</td><td>2</td><td><i>N</i>/2 (100% ovh)</td><td>1 per mirror pair</td><td><b>Fastest rebuild</b> (simple copy); expensive</td></tr><tr><td><b>RAID 4</b></td><td>Block striping + <b>1 dedicated parity</b></td><td>3</td><td><i>N</i>−1 (1/<i>N</i> ovh)</td><td>1 disk</td><td>Dedicated parity disk bottleneck</td></tr><tr><td><b>RAID 5</b></td><td>Block striping + <b>1 distributed parity</b></td><td>3</td><td><i>N</i>−1 (1/<i>N</i> ovh)</td><td>1 disk</td><td>No parity bottleneck; <b>slow rebuild</b> (XOR)</td></tr><tr><td><b>RAID 6</b></td><td>Block striping + <b>2 distributed parities</b></td><td><b>4</b></td><td><i>N</i>−2 (2/<i>N</i> ovh)</td><td><b>2 disks</b></td><td>Guards against simultaneous dual failures</td></tr><tr><td><b>RAID 0+1</b></td><td>Stripe first, then mirror</td><td>4</td><td><i>N</i>/2 (100% ovh)</td><td>1 disk (1/3 survive 2nd)</td><td>1 failure kills whole stripe</td></tr><tr><td><b>RAID 1+0</b></td><td>Mirror first, then stripe</td><td>4</td><td><i>N</i>/2 (100% ovh)</td><td>1/pair (2/3 survive 2nd)</td><td>More practical &amp; resilient than 0+1</td></tr></tbody></table>",
+    "exam_trap": "RAID 2 and RAID 3 are rarely used in practice (and definitions of bit-level vs. byte-level parity/ECC vary across references). Focus primarily on <b>RAID 0, 1, 4, 5, 6, 0+1, and 1+0</b>."
+  },
+  {
+    "id": "m4_042",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Select ALL That Apply",
+    "source": "2023-01 · Q19",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::past-exam",
+      "type::multi-select",
+      "topic::allocation"
+    ],
+    "question": "<p>Which statement(s) about file system allocation methods is/are correct?</p>",
+    "options": {
+      "A": "Contiguous allocation provides the best performance in reading files",
+      "B": "The problem of indexed allocation is storing large files",
+      "C": "Linked allocation does not have external fragmentation",
+      "D": "Contiguous allocation does not need the file size for allocation",
+      "E": ""
+    },
+    "correct": "A,C",
+    "explanation": "<p><b>A is correct:</b> Contiguous allocation places all blocks sequentially on disk, yielding minimal head movement and the best read performance for both sequential and direct access.</p><p><b>C is correct:</b> Linked allocation can place each block anywhere on disk, eliminating external fragmentation and the need for compaction.</p><p><b>B is false:</b> Indexed allocation is <em>well-suited for large files</em> (via linked, multi-level, or combined indirect blocks); its main drawback is index-block overhead for tiny files (up to 100% for a 1-block file).</p><p><b>D is false:</b> Contiguous allocation <em>must</em> know file size a priori and makes file growth difficult.</p>",
+    "exam_trap": "Do not confuse small-file overhead with large-file support: indexed allocation's weakness is <b>small-file overhead</b> (a 1-block file wastes an entire index block unless using Unix's combined direct pointers), not storing large files."
+  },
+  {
+    "id": "m4_044",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "2024-01 · Q20",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::past-exam",
+      "type::single-choice",
+      "topic::fs-interface"
+    ],
+    "question": "<p>A file is made up of fixed-length logical records that allow programs to read and write records rapidly in no particular order. Which file access method is this?</p>",
+    "options": {
+      "A": "Direct access methods",
+      "B": "Sequential access methods",
+      "C": "Logical access methods",
+      "D": "All of the above",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p><b>Direct Access</b> (random access) treats a file as fixed-length logical records or blocks accessed via <code>read(n)</code> / <code>write(n)</code> using a relative block number <code>n</code> in arbitrary order (widely used by databases).</p><p>By contrast, <b>Sequential Access</b> follows a tape model: <code>read_next()</code> and <code>write_next()</code> advance linearly through the file.</p>",
+    "exam_trap": "Keyword trigger: <b>\"fixed-length logical records\" + \"in no particular order\" + \"databases\" → Direct Access</b>; <b>\"tape model\" + <code>read_next()</code> → Sequential Access</b>."
+  },
+  {
+    "id": "m4_045",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Select ALL That Apply",
+    "source": "Mock Exam · 2025-01 · Sec 1 Q8",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::swap-space"
+    ],
+    "question": "<p>Which of the following are commonly used for <b>swap space</b> to extend main memory?</p>",
+    "options": {
+      "A": "A large external memory",
+      "B": "A flash drive",
+      "C": "A large file",
+      "D": "A raw partition on storage",
+      "E": ""
+    },
+    "correct": "C,D",
+    "explanation": "<p>There are two standard types of swap space:</p><ul><li><b>A raw partition on storage (D):</b> Dedicated disk partition exclusively for swapping — faster, but <b>inflexible (fixed size)</b>.</li><li><b>A large file in a normal file system (C):</b> More flexible because it <b>can grow</b> dynamically.</li></ul>",
+    "exam_trap": "Keep the swap trade-off in mind: a <b>raw partition is faster but fixed in size</b>, whereas a <b>swap file is flexible and can grow</b>. Note also that Linux swap stores only <b>anonymous memory</b>."
+  },
+  {
+    "id": "m4_046",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Select ALL That Apply",
+    "source": "Mock Exam · 2025-01 · 2025-04",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::fs-implementation"
+    ],
+    "question": "<p>When implementing a file system, what are the main tasks that a file system needs to perform efficiently?</p>",
+    "options": {
+      "A": "Allocate disk space",
+      "B": "Track free space",
+      "C": "Track file data blocks",
+      "D": "Organize files",
+      "E": ""
+    },
+    "correct": "A,B,C,D",
+    "explanation": "<p><b>All four are correct.</b> A file system's five core tasks are: (1) organize files, (2) allocate disk space, (3) recover and track free space, (4) track the locations of file data blocks, and (5) interface other parts of the OS to secondary storage.</p>",
+    "exam_trap": "Multi-select questions can have all four options correct — do not hesitate to select <b>A, B, C, and D</b> when every option describes a core file system responsibility."
+  },
+  {
+    "id": "m4_047",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Select ALL That Apply",
+    "source": "Mock Exam · 2025-01",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::fs-structures"
+    ],
+    "question": "<p>Select all options that are <b>NOT on-disk structures</b> in file system implementation:</p>",
+    "options": {
+      "A": "Inode list",
+      "B": "Boot block",
+      "C": "Super block",
+      "D": "System-wide open-file table",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p><b>D (System-wide open-file table)</b> is an <b>in-memory</b> structure in RAM holding cached FCB copies and open/reference counts for currently open files.</p><p><b>Note on 2025-01 Sec 3 Q1:</b> The 2025-01 exam asked the same stem with <b>Per-process open-file table</b> in place of System-wide open-file table. <b>Both</b> levels of the open-file table (system-wide and per-process) reside strictly in <b>main memory (RAM)</b>.</p><p><b>Inode list</b> (FCB table), <b>boot block</b> (boot control block), and <b>super block</b> (volume control block) are all persistent <b>on-disk</b> structures.</p>",
+    "exam_trap": "A \"Select all that apply\" question can legitimately have only <b>one</b> correct answer. Remember that <b>both</b> the <b>system-wide</b> and <b>per-process</b> open-file tables are in-memory structures, never stored on disk."
+  },
+  {
+    "id": "m4_049",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Select ALL That Apply",
+    "source": "2025-04 · Sec 3 Q1",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::past-exam",
+      "type::multi-select",
+      "topic::fs-structures"
+    ],
+    "question": "<p>Select all option(s) below that can be an <b>in-memory</b> file system structure:</p>",
+    "options": {
+      "A": "Directory Structure cache",
+      "B": "Per-process open-file table",
+      "C": "System-wide open-file table",
+      "D": "None",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<p>The <b>in-memory</b> file system structures are:</p><ul><li><b>Mount table</b></li><li><b>Directory-structure cache (A)</b></li><li><b>Per-process open-file table (B)</b></li><li><b>System-wide open-file table (C)</b></li><li><b>Buffers / page cache</b></li></ul>",
+    "exam_trap": "Watch for the qualifier <b>\"cache\"</b>: the <em>directory structure</em> itself is <b>on-disk</b>, whereas the <em>directory-structure <b>cache</b></em> is <b>in-memory</b>."
+  },
+  {
+    "id": "m4_050",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "Mock Exam · Sec 3 Q4",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::past-exam",
+      "type::single-choice",
+      "topic::linux-fhs"
+    ],
+    "question": "<p>In the Linux File System, which directory below stores essential maintenance programs and files <b>executable only by root</b>?</p>",
+    "options": {
+      "A": "<code>/proc</code>",
+      "B": "<code>/bin</code>",
+      "C": "<code>/sbin</code>",
+      "D": "<code>/usr</code>",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><b><code>/sbin</code></b> holds essential system and maintenance binaries (<code>fsck</code>, <code>fdisk</code>, <code>mkfs</code>, <code>shutdown</code>, <code>init</code>) that are <b>executable only by root</b>.</p><p><b><code>/bin</code></b> holds common user executables; <b><code>/proc</code></b> is a kernel virtual filesystem for kernel and process information; <b><code>/usr</code></b> holds user programs and libraries.</p>",
+    "exam_trap": "Pair contrast: <code>/bin</code> = regular user binaries; <b><code>/sbin</code> = root-only system binaries</b> (\"s\" for superuser/system)."
+  },
+  {
+    "id": "m4_051",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "2025-01 · 2025-04 · 2026-01 · 2026-04",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::linux-fhs"
+    ],
+    "question": "<p>In the Linux File System, which directory below stores <b>special files representing hardware</b>?</p>",
+    "options": {
+      "A": "<code>/proc</code>",
+      "B": "<code>/bin</code>",
+      "C": "<code>/sbin</code>",
+      "D": "<code>/dev</code>",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p><b><code>/dev</code></b> contains special device files representing hardware devices (e.g., <code>/dev/hda1</code>, <code>/dev/ttyS0</code>, <code>/dev/mouse</code>, <code>/dev/fd0</code>, <code>/dev/loop2</code>).</p>",
+    "exam_trap": "Frequently tested across exams (2025-01, 2025-04, 2026-01, 2026-04). Do not confuse <code>/dev</code> (hardware device files) with <code>/proc</code> (kernel and process virtual information)."
+  },
+  {
+    "id": "m4_052",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Short Answer",
+    "source": "Mock Exam · 2025-01 · 2025-04 · Sec 4 Q4",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::short-answer",
+      "priority::must-know",
+      "topic::permissions"
+    ],
+    "question": "<p>File sharing is desirable on multi-user systems. On Linux systems, several classes of users are maintained for each file.</p><p><b>1.</b> List these user classes.<br><b>2.</b> What modes of access will be given to each class by running <code>chmod 713 file1</code>?</p>",
+    "hint": "<p>Three classes (Owner, Group, Universe/Others); octal weights: <code>r = 4</code>, <code>w = 2</code>, <code>x = 1</code>.</p>",
+    "short_answer": "<p><b>Classes:</b> Owner, Group, Others (Universe/Public).<br><b><code>chmod 713 file1</code>:</b> <b><code>rwx--x-wx</code></b> (Owner: <code>rwx</code>, Group: <code>--x</code>, Others: <code>-wx</code>).</p>",
+    "explanation": "<p><b>Three User Classes:</b></p><ol><li><b>Owner</b> (user who owns the file)</li><li><b>Group</b> (subset of users sharing access)</li><li><b>Others / Universe / Public</b> (all other users)</li></ol><p><b>Octal Breakdown of <code>713</code> (<code>r=4, w=2, x=1</code>):</b></p><ul><li><b>Owner = <code>7</code></b> = <code>4+2+1</code> (<code>111<sub>2</sub></code>) → <b><code>rwx</code></b> (read, write, execute)</li><li><b>Group = <code>1</code></b> = <code>0+0+1</code> (<code>001<sub>2</sub></code>) → <b><code>--x</code></b> (execute only)</li><li><b>Others = <code>3</code></b> = <code>0+2+1</code> (<code>011<sub>2</sub></code>) → <b><code>-wx</code></b> (write and execute)</li></ul><p>Combined mode string: <b><code>rwx--x-wx</code></b>.</p><p><em>Mock Exam variant (<code>chmod 731 file1</code>):</em> Transposes Group and Others to <b><code>rwx-wx--x</code></b> (Owner: <code>rwx</code>, Group: <code>-wx</code>, Others: <code>--x</code>).</p>",
+    "exam_trap": "Decode each octal digit independently rather than relying on pattern memory: <code>3 = 2+1 = -wx</code> (not <code>rw-</code> = <code>6</code> and not <code>r-x</code> = <code>5</code>), and note how 2025-01/2025-04 used <code>713</code> while the Mock Exam used <code>731</code>."
+  },
+  {
+    "id": "m4_054",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "2025-01 · 2025-04 · 2026-01 · 2026-04 · Quiz 9",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::directories"
+    ],
+    "question": "<p>File directory organization determines how files are organized. Which file directory structure supports <b>shared files</b> (and frequent updates visible to all sharing users)?</p>",
+    "options": {
+      "A": "Single-level Directory",
+      "B": "Two-level Directory",
+      "C": "Tree-structured Directory",
+      "D": "Acyclic-Graph Directory",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p>An <b>Acyclic-Graph Directory</b> supports shared files and subdirectories via <b>links</b> (hard or symbolic). Only <b>one actual file</b> exists on disk, so updates by one user are immediately visible to others without duplicating data.</p><p>Linux uses an acyclic-graph directory structure rooted at <code>/</code>.</p>",
+    "exam_trap": "Tree-structured directories allow subdirectories and hierarchical paths, but do <b>not</b> support shared files or directories; sharing requires an <b>acyclic-graph</b> directory."
+  },
+  {
+    "id": "m4_055",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Select ALL That Apply",
+    "source": "2025-01 · 2025-04 · 2026-01 · 2026-04",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::open-file-table"
+    ],
+    "question": "<p>Which option(s) below describe the <b>Open-file Table</b> correctly?</p>",
+    "options": {
+      "A": "The Open-file Table reduces file search time",
+      "B": "The per-process table tracks information such as current file pointer",
+      "C": "The system-level table tracks metadata of each open file, such as size",
+      "D": "Open-file tables are often kept on disk",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<ul><li><b>A is true:</b> Repeated directory searches on every read or write are expensive; <code>open()</code> searches the directory once and caches the entry in the Open-file Table so subsequent operations use the file descriptor directly. <em>(On 2025-01 &amp; 2025-04, option A instead stated \"OS often uses two-level tables to track open files\" — also true.)</em></li><li><b>B is true:</b> The <b>per-process</b> table tracks process-specific state: <b>current file pointer (offset)</b>, <b>access rights</b>, and a pointer to the system-wide entry.</li><li><b>C is true:</b> The <b>system-wide</b> table tracks process-independent metadata: <b>disk location</b>, <b>size</b>, and <b>open/reference count</b>.</li><li><b>D is false:</b> Open-file tables reside strictly in <b>main memory (RAM)</b>, never on disk.</li></ul>",
+    "exam_trap": "Keep both the structure and purpose of the open-file table clear: it is a <b>two-level in-memory</b> design (per-process = offset + access rights; system-wide = location + size + open count) that <b>reduces file search time</b>."
+  },
+  {
+    "id": "m4_057",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "2025-04 · Sec 1 Q7",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::past-exam",
+      "type::single-choice",
+      "topic::stdio"
+    ],
+    "question": "<p>In the C <code>stdio</code> library, which function below can be used for <b>reading formatted data</b> from a file?</p>",
+    "options": {
+      "A": "<code>getc</code>",
+      "B": "<code>fgets</code>",
+      "C": "<code>fscanf</code>",
+      "D": "<code>read</code>",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>The C <code>stdio</code> read/write families are:</p><ul><li><b>Character:</b> <code>getc</code> (read) / <code>putc</code> (write)</li><li><b>String:</b> <code>fgets</code> (read) / <code>fputs</code> (write)</li><li><b>Formatted data:</b> <b><code>fscanf</code></b> (read) / <code>fprintf</code> (write)</li></ul><p><code>read()</code> is a low-level POSIX syscall, not a <code>stdio</code> library function.</p>",
+    "exam_trap": "Watch out for the symmetric write question: writing formatted data = <code>fprintf</code>, string = <code>fputs</code>, single character = <code>putc</code>."
+  },
+  {
+    "id": "m4_058",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "2025-04 · 2026-04 · Sec 1 Q8",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::mmap"
+    ],
+    "question": "<p>When using <code>mmap</code> to memory-map a file into two processes' virtual address spaces so they share the same physical pages and see each other's updates, which flag shall be passed in?</p>",
+    "options": {
+      "A": "<code>MAP_SHARED</code>",
+      "B": "<code>MAP_PRIVATE</code>",
+      "C": "<code>MAP_ANONYMOUS</code>",
+      "D": "<code>msync</code>",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>Passing <b><code>MAP_SHARED</code></b> maps the same physical pages into multiple processes' address spaces so modifications are visible across processes and propagated back to the underlying file.</p><p><b><code>MAP_PRIVATE</code></b> creates a copy-on-write private mapping (changes are not visible to other processes or written back to the file). <b><code>MAP_ANONYMOUS</code></b> is not file-backed. <b><code>msync</code></b> is a separate syscall, not an <code>mmap</code> flag.</p>",
+    "exam_trap": "<code>MAP_SHARED</code> does not guarantee <em>when</em> dirty pages are flushed to disk; call <code>msync(..., MS_SYNC)</code> if immediate disk durability is required."
+  },
+  {
+    "id": "m4_059",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "2026-01 · 2026-04 · Sec 1 Q10 · Quiz 9",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::allocation"
+    ],
+    "question": "<p>Which file allocation method most likely uses <b>compaction</b> to remove external fragmentation?</p>",
+    "options": {
+      "A": "Only multi-level allocation schemes",
+      "B": "Linked allocation",
+      "C": "Contiguous allocation",
+      "D": "All indexed allocation schemes",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><b>Contiguous allocation</b> suffers from <b>external fragmentation</b> (analogous to contiguous RAM allocation) and resolves it via <b>compaction</b> — copying an entire file system onto another device and copying it back contiguously.</p><p>Neither <b>linked allocation</b> nor <b>indexed allocation</b> suffers from external fragmentation, because any free disk block can be allocated anywhere.</p>",
+    "exam_trap": "Among the three core allocation schemes, <b>external fragmentation and compaction apply exclusively to contiguous allocation</b>."
+  },
+  {
+    "id": "m4_060",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Short Answer",
+    "source": "2026-01 · 2026-04 · Sec 3 Q1",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::exam-repeat",
+      "source::past-exam",
+      "type::short-answer",
+      "priority::must-know",
+      "topic::fs-structures"
+    ],
+    "question": "<p><b>1.</b> Write down <b>two file system structures</b> kept in <b>main memory (RAM)</b>.<br><b>2.</b> Write down <b>two on-disk file system structures</b> (include their Unix/UFS names).</p>",
+    "hint": "<p>Recall the 5 volatile in-memory structures (mounting, dir cache, open-file tables, buffers) vs. the 5 persistent on-disk structures (boot block, superblock, directory, FCB/inode, data blocks).</p>",
+    "short_answer": "<p><b>In-Memory (any two):</b> Mount table, Directory-structure cache, System-wide open-file table, Per-process open-file table, Buffers / Page cache.<br><b>On-Disk (any two):</b> Boot control block (<em>boot block</em>), Volume control block (<em>superblock</em>), Directory structure, FCB (<em>inode</em> / Inode table), Data block list.</p>",
+    "explanation": "<table><thead><tr><th>On-Disk Structures (Persistent)</th><th>In-Memory Structures (Volatile RAM)</th></tr></thead><tbody><tr><td><b>Boot control block</b> (UFS: <em>boot block</em>; per volume, first block(s), boots OS)</td><td><b>Mount table</b> (metadata on each mounted volume)</td></tr><tr><td><b>Volume control block</b> (UFS: <em>superblock</em>; per volume: # blocks, block size, free blocks)</td><td><b>Directory-structure cache</b> (recently accessed directory entries)</td></tr><tr><td><b>Directory structure</b> (per FS; UFS: file names + inode numbers)</td><td><b>System-wide open-file table</b> (cached FCB copy + open/ref count)</td></tr><tr><td><b>File Control Block / FCB</b> (UFS: <em>inode</em> in Inode Table; metadata + block ptrs)</td><td><b>Per-process open-file table</b> (current offset, access rights, ptr to system-wide)</td></tr><tr><td><b>Block list</b> (actual file data blocks)</td><td><b>Buffers / Page cache</b> (FS blocks being read/written)</td></tr></tbody></table>",
+    "exam_trap": "Always include the word <b>\"cache\"</b> when naming the in-memory <code>Directory-structure cache</code>: the bare <em>directory structure</em> is <b>on-disk</b>. Also do not forget that the <b>boot control block</b> is an <b>on-disk</b> structure."
+  },
+  {
+    "id": "m4_062",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Calculation",
+    "source": "Quiz 9 · Q1, Q5",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::calculation",
+      "topic::allocation"
+    ],
+    "question": "<p>With <b>4 KB (4096-byte) blocks</b> and <b>4-byte pointers</b>:</p><p><b>1.</b> How many pointers fit in one index block (<i>k</i>)?<br><b>2.</b> How many data blocks can a <b>single-indirect block</b> address?<br><b>3.</b> How many data blocks and what maximum file size can a <b>two-level index</b> support?</p>",
+    "hint": "<p>Compute <code>k = block_size / pointer_size</code>. A single-indirect block addresses <code>k</code> data blocks; a two-level index addresses <code>k<sup>2</sup></code> data blocks.</p>",
+    "short_answer": "<p><b>1.</b> <code>1,024</code> pointers/block<br><b>2.</b> <code>1,024</code> data blocks (= <code>4 MB</code>)<br><b>3.</b> <code>1,024<sup>2</sup> = 1,048,576</code> data blocks → <b><code>4 GB</code></b> max file size.</p>",
+    "explanation": "<p><b>Step 1 — Pointers per index block (<i>k</i>):</b><br><code>k = 4 KB / 4 B = 4096 / 4 = <b>1,024</b></code> (<code>2<sup>10</sup></code>) pointers per index block.</p><p><b>Step 2 — Single-indirect block:</b><br>Points directly to <code>k = <b>1,024</b></code> data blocks → <code>1,024 × 4 KB = <b>4 MB</b></code>.</p><p><b>Step 3 — Two-level index:</b><br>The first-level index points to <code>1,024</code> second-level index blocks, each pointing to <code>1,024</code> data blocks:<br>Data blocks = <code>1,024 × 1,024 = <b>1,048,576</b></code> (<code>2<sup>20</sup></code>)<br>Max file size = <code>2<sup>20</sup> × 4 KB = 2<sup>20</sup> × 2<sup>12</sup> B = 2<sup>32</sup> B = <b>4 GB</b></code>.</p>",
+    "exam_trap": "Check whether the question asks for the <b>number of data blocks</b> (<code>1,024</code> or <code>1,048,576</code>) versus the <b>file size in bytes/MB/GB</b> (which requires multiplying by <code>block_size</code>)."
+  },
+  {
+    "id": "m4_063",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "Quiz 9 · Q2",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "topic::stdio"
+    ],
+    "question": "<p>Which option below is the <b>most efficient</b> for writing a single character <code>'c'</code> into a file?</p>",
+    "options": {
+      "A": "<code>read()</code>",
+      "B": "<code>write()</code>",
+      "C": "<code>putc()</code>",
+      "D": "<code>fputs()</code>",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><b><code>putc()</code></b> is the <code>stdio</code> library function specifically designed for writing a single character to a buffered <code>FILE *</code> stream.</p><p><b><code>write()</code></b> incurs an unbuffered OS system call for 1 byte; <b><code>fputs()</code></b> writes null-terminated strings (extra overhead for a single character); <b><code>read()</code></b> reads rather than writes.</p>",
+    "exam_trap": "Remember why <code>stdio</code> (<code>putc</code>, <code>fputs</code>, <code>fprintf</code>) beats raw POSIX <code>write()</code> for small writes: <code>stdio</code> performs <b>user-space buffering</b> to amortize syscall overhead."
+  },
+  {
+    "id": "m4_064",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "Quiz 9 · Q3",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "topic::directories"
+    ],
+    "question": "<p>Which file directory organization <b>cannot support fast file search for multiple users</b>?</p>",
+    "options": {
+      "A": "Tree directory",
+      "B": "Three-level directory",
+      "C": "Acyclic-graph directory",
+      "D": "Single-level directory",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p>In a <b>single-level directory</b>, all files from all users reside in one flat directory: it is <b>not scalable</b> as file count grows (slow linear search) and causes <b>naming collisions</b> between users.</p><p>Starting with <b>two-level directories</b> (MFD → per-user UFD), search is confined to a specific user's directory and becomes much faster.</p>",
+    "exam_trap": "Compare the first two directory organizations: <b>single-level</b> suffers from name collisions and poor multi-user search, whereas <b>two-level (MFD + UFD)</b> isolates users and speeds up search, though it still lacks subdirectories and sharing."
+  },
+  {
+    "id": "m4_065",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 9 · Q6",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::fs-structures"
+    ],
+    "question": "<p>Which of the following are <b>on-disk</b> file-system structures?</p>",
+    "options": {
+      "A": "Inode (file control block)",
+      "B": "Directory-structure cache",
+      "C": "Mount table",
+      "D": "Boot control block",
+      "E": ""
+    },
+    "correct": "A,D",
+    "explanation": "<ul><li><b>A — Inode (FCB):</b> <b>On-disk</b> (per-file metadata and block pointers in the Inode Table).</li><li><b>D — Boot control block (boot block):</b> <b>On-disk</b> (per-volume first block(s) containing OS boot information).</li><li><b>B — Directory-structure cache:</b> <b>In-memory</b> (RAM cache of recently accessed directories).</li><li><b>C — Mount table:</b> <b>In-memory</b> (RAM table tracking mounted volumes).</li></ul>",
+    "exam_trap": "Do not overlook <code>Boot control block</code> as an on-disk structure. Keep all four persistent metadata structures together: <b>boot control block, volume control block (superblock), directory structure, and FCB/inode</b> (plus data blocks)."
+  },
+  {
+    "id": "m4_066",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "Quiz 9 · Q7",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "topic::fs-structures"
+    ],
+    "question": "<p>How does a file keep track of its <b>data location</b> on storage devices?</p>",
+    "options": {
+      "A": "Ask the device controller to find file mapping",
+      "B": "The open-file table on system level",
+      "C": "The location information in the file metadata",
+      "D": "Each process keeps the information",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><b>Location</b> (block pointers to data blocks on disk) is stored in the <b>file's metadata</b> (its FCB / inode on disk).</p><p>The system-wide open-file table only <em>caches</em> a copy of the FCB while the file is open; persistent location tracking resides in the file metadata itself.</p>",
+    "exam_trap": "Recall the seven core file attributes: Name (the only human-readable attribute), Identifier, Type, <b>Location</b>, Size, Protection, and Time/Date/User ID."
+  },
+  {
+    "id": "m4_067",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 9 · Q8",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::multi-select",
+      "topic::mmap"
+    ],
+    "question": "<p>What are the main advantages of using <b>memory-mapped I/O (<code>mmap</code>)</b> instead of conventional file I/O system calls?</p>",
+    "options": {
+      "A": "Support random access in files",
+      "B": "It does not need to interact with the file system at all",
+      "C": "Kernel-managed page cache for improved performance",
+      "D": "It is always faster as it is accessing memory instead of disk",
+      "E": ""
+    },
+    "correct": "A,C",
+    "explanation": "<ul><li><b>A is true:</b> <code>mmap()</code> exposes file bytes as a virtual address array (like <code>malloc()</code>), making it well suited for <b>repeated random accesses in a large file</b>.</li><li><b>C is true:</b> Multiple processes share the same kernel-managed page cache directly, eliminating the extra copy from kernel buffer to user buffer.</li><li><b>B is false:</b> The application still must <code>open()</code> the file through the file system, and the kernel handles page faults and writebacks through the file system.</li><li><b>D is false:</b> It is <b>not always faster</b> — data still originates on disk (via page faults), and for single-pass sequential reads, page-fault and TLB overhead can outweigh the benefits.</li></ul>",
+    "exam_trap": "Be skeptical of absolute qualifiers such as <em>\"at all\"</em> (B) and <em>\"always faster\"</em> (D). <code>mmap</code> is specifically advantageous for <b>repeated random accesses in a large file</b>."
+  },
+  {
+    "id": "m4_068",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "Quiz 9 · Q9",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "topic::open-file-table"
+    ],
+    "question": "<p><code>open()</code> returns a small integer that indexes the per-process open-file table. What is this integer called in Unix terminology?</p>",
+    "options": {
+      "A": "File inode",
+      "B": "File header",
+      "C": "File metadata",
+      "D": "File descriptor",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p><code>open()</code> creates an entry in the per-process open-file table and returns a small non-negative integer — the <b>file descriptor (<code>fd</code>)</b> — which subsequent <code>read()</code>, <code>write()</code>, and <code>close()</code> calls pass to reference that open file.</p>",
+    "exam_trap": "Distinguish the integer IDs: <b><code>fd</code> (file descriptor)</b> indexes the <em>per-process open-file table</em> (in RAM); <b><code>st_ino</code> (inode number)</b> identifies the file's <em>inode/FCB</em> on disk."
+  },
+  {
+    "id": "m4_069",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::vfs"
+    ],
+    "question": "<p>In the Linux <b>Virtual File System (VFS)</b>, which core in-kernel object represents a file's metadata and block map <b>without</b> storing the file's name?</p>",
+    "options": {
+      "A": "<code>superblock</code>",
+      "B": "<code>inode</code>",
+      "C": "<code>dentry</code>",
+      "D": "<code>file</code>",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<ul><li><b><code>inode</code> (B):</b> File's identity — metadata and block map, with <b>no filename</b> (one per file object; has an on-disk counterpart).</li><li><b><code>dentry</code>:</b> Supplies the <code>name → inode</code> link (hard link) and builds the path tree (in-memory only).</li><li><b><code>file</code>:</b> One process's open file handle with its own offset and mode (one per <code>open()</code>; in-memory only).</li><li><b><code>superblock</code>:</b> Mounted filesystem's global metadata (one per mount; has an on-disk counterpart).</li></ul>",
+    "exam_trap": "Separating the filename (<code>dentry</code>) from the file identity (<code>inode</code>) is the architectural mechanism that makes <b>hard links</b> possible."
+  },
+  {
+    "id": "m4_070",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::single-choice",
+      "topic::lvm"
+    ],
+    "question": "<p>In Linux <b>Logical Volume Management (LVM)</b>, which sequence correctly orders the creation of storage layers from raw disk partitions to a mountable filesystem?</p>",
+    "options": {
+      "A": "Logical Volume → Volume Group → Physical Volume → <code>mkfs</code>",
+      "B": "Volume Group → Physical Volume → Logical Volume → <code>mkfs</code>",
+      "C": "Physical Volume (PV) → Volume Group (VG) → Logical Volume (LV) → <code>mkfs</code> + <code>mount</code>",
+      "D": "Physical Volume (PV) → <code>mkfs</code> → Logical Volume (LV) → Volume Group (VG)",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>LVM builds bottom-up in three layers before formatting:</p><ol><li><b>PV (Physical Volume):</b> Raw partition or disk handed to LVM (<code>pvcreate</code>).</li><li><b>VG (Volume Group):</b> Pool of PVs combined into one space (<code>vgcreate</code>).</li><li><b>LV (Logical Volume):</b> Virtual partition carved from the VG (<code>lvcreate</code>).</li><li>Format with <b><code>mkfs</code></b> and attach to the directory tree with <b><code>mount</code></b>.</li></ol>",
+    "exam_trap": "Three key advantages of LVM: (1) <b>resizing filesystems without repartitioning</b>, (2) <b>spanning multiple disks</b> as a single volume, and (3) <b>snapshots</b> (point-in-time copies)."
+  },
+  {
+    "id": "m4_071",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::buffer-cache"
+    ],
+    "question": "<p>Linux uses a <b>unified page cache</b> (typically managed with LRU) to cache both process memory pages and file-system data blocks. What is the main performance risk when a system performs heavy, continuous file I/O?</p>",
+    "options": {
+      "A": "File data will be cached twice, wasting half of RAM",
+      "B": "<code>mmap()</code> will stop working because it bypasses the unified page cache",
+      "C": "Cached file pages consume most free RAM and LRU reclamation evicts active process pages, degrading process performance",
+      "D": "The file system will automatically switch from indexed allocation to linked allocation",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>Because process pages and file page-cache data compete for the same physical RAM pool under LRU, heavy continuous file reads and writes fill available memory; when free memory runs low, page reclamation <b>evicts process pages</b>, triggering page faults and degrading application performance.</p><p><b>A is false:</b> The unified buffer cache specifically <em>eliminates</em> double caching between <code>read/write</code> and <code>mmap</code>.</p>",
+    "exam_trap": "When process pages and the page cache share physical memory in a unified buffer under heavy I/O, <b>running processes</b> suffer most because LRU reclamation evicts their working-set pages."
+  },
+  {
+    "id": "m4_072",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::vfs"
+    ],
+    "question": "<p>Which of the following statements about <b>Linux VFS objects</b> and dispatch are <b>true</b>?</p>",
+    "options": {
+      "A": "<code>superblock</code> and <code>inode</code> have on-disk counterparts",
+      "B": "<code>dentry</code> and <code>file</code> exist in memory only",
+      "C": "VFS dispatches <code>read(fd, ...)</code> to concrete filesystems via function pointers in <code>struct file_operations</code>",
+      "D": "Each open <code>file</code> object is shared globally with a single file offset across independent <code>open()</code> calls by unrelated processes",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<ul><li><b>A &amp; B are true:</b> <code>superblock</code> and <code>inode</code> have on-disk counterparts; <code>dentry</code> and <code>file</code> are <b>in-memory only</b>.</li><li><b>C is true:</b> On <code>read(fd, ...)</code>, VFS resolves <code>file = fdtable[fd]</code> and invokes <code>file-&gt;f_op-&gt;read(file, ...)</code>, dispatching to <code>ext4_file_read</code>, <code>nfs_file_read</code>, <code>proc_read</code>, etc.</li><li><b>D is false:</b> Each independent <code>open()</code> call creates its own <b><code>file</code></b> object with its own independent offset and mode.</li></ul>",
+    "exam_trap": "Easy mnemonic for VFS persistence: <b>S-I = Stored/In-disk</b> (<code>superblock</code>, <code>inode</code>); <b>D-F = Dynamic/RAM-only</b> (<code>dentry</code>, <code>file</code>)."
+  },
+  {
+    "id": "m4_073",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::multi-select",
+      "topic::directories"
+    ],
+    "question": "<p>In an acyclic-graph directory structure supporting shared files, which statements about <b>file links and deletion</b> are <b>true</b>?</p>",
+    "options": {
+      "A": "With a shared file, only one actual file exists on disk, so updates by one user are immediately visible to others",
+      "B": "Deleting the original file leaves any remaining soft (symbolic) links as dangling pointers",
+      "C": "With hard links, the underlying file and its data blocks are removed only when its reference count (<code>st_nlink</code>) reaches 0",
+      "D": "Deleting a symbolic link always deletes the target file's data blocks",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<ul><li><b>A is true:</b> Sharing avoids duplication — one underlying file means changes are immediately visible through all links.</li><li><b>B is true:</b> A <b>soft (symbolic) link</b> stores a pathname pointer; deleting the target leaves a <b>dangling pointer</b> (detected only upon resolution).</li><li><b>C is true:</b> A <b>hard (nonsymbolic) link</b> points directly to the inode and increments its reference count (<code>st_nlink</code>); the file is deleted only when the count reaches <code>0</code>.</li><li><b>D is false:</b> Deleting a symbolic link only removes the link entry itself, leaving the target file untouched.</li></ul>",
+    "exam_trap": "Contrast deletion: Delete target → <b>Soft link = dangling pointer</b>; <b>Hard link = data stays alive until <code>st_nlink == 0</code></b>."
+  },
+  {
+    "id": "m4_074",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::multi-select",
+      "topic::mmap"
+    ],
+    "question": "<p>Which of the following statements about memory-mapped files (<code>mmap</code> and <code>msync</code>) are <b>true</b>?</p>",
+    "options": {
+      "A": "A file must be opened with <code>open()</code> to obtain a valid file descriptor before calling <code>mmap()</code> for file-backed mapping",
+      "B": "<code>MAP_PRIVATE</code> modifications are not written back to the underlying file and this mode is commonly used by program loaders and dynamic linkers",
+      "C": "<code>msync()</code> with <code>MS_SYNC</code> blocks until all modified pages have been written to disk",
+      "D": "<code>mmap()</code> eliminates the extra copy between the kernel buffer cache and a user-space buffer that occurs in <code>read()</code>/<code>write()</code>",
+      "E": ""
+    },
+    "correct": "A,B,C,D",
+    "explanation": "<p><b>All four statements are true:</b></p><ul><li><b>A:</b> File-backed <code>mmap()</code> requires a valid <code>fd</code> from <code>open()</code> first.</li><li><b>B:</b> <code>MAP_PRIVATE</code> isolates writes via copy-on-write; it is used by program loaders and shared-library dynamic linkers.</li><li><b>C:</b> <code>MS_SYNC</code> is synchronous (blocks until disk writes finish), whereas <code>MS_ASYNC</code> schedules disk writes for later.</li><li><b>D:</b> Conventional <code>read/write</code> requires two transfers (<code>Disk → Kernel Buffer → User Buffer</code>); <code>mmap()</code> maps the kernel buffer directly, eliminating the second transfer.</li></ul>",
+    "exam_trap": "Two standard uses of <code>MAP_PRIVATE</code> are the <b>program loader</b> and the <b>dynamic linker</b> (shared libraries)."
+  },
+  {
+    "id": "m4_075",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::calculation",
+      "priority::must-know",
+      "topic::allocation"
+    ],
+    "question": "<p>A Unix-like file system uses a <b>combined indexed allocation</b> scheme where each inode contains <b>12 direct pointers</b>, <b>1 single-indirect pointer</b>, <b>1 double-indirect pointer</b>, and <b>1 triple-indirect pointer</b>.</p><p>Assume a <b>block size of 2 KB (2048 bytes)</b> and a <b>pointer size of 4 bytes</b>.</p><p><b>1.</b> How many pointers fit in one index block (<i>k</i>)?<br><b>2.</b> What is the <b>maximum file size</b> supported by this file system? (Show breakdown by pointer level.)</p>",
+    "hint": "<p>Compute <code>k = 2048 / 4 = 512 = 2<sup>9</sup></code>, then evaluate <code>(12 + k + k<sup>2</sup> + k<sup>3</sup>) × 2 KB</code>.</p>",
+    "short_answer": "<p><b>1.</b> <i>k</i> = <b><code>512</code></b> pointers/block.<br><b>2.</b> Direct: <code>24 KB</code> + Single: <code>1 MB</code> + Double: <code>512 MB</code> + Triple: <code>256 GB</code> = <b><code>256 GB + 512 MB + 1 MB + 24 KB</code> (≈ <code>256.5 GB</code>)</b>.</p>",
+    "explanation": "<p><b>1. Pointers per index block (<i>k</i>):</b><br><code>k = 2048 B / 4 B = <b>512</b> = 2<sup>9</sup></code> pointers/block. Block size = <code>2 KB = 2<sup>11</sup> B</code>.</p><p><b>2. Level-by-Level Breakdown:</b></p><ul><li><b>Direct:</b> <code>12</code> blocks × <code>2 KB</code> = <b><code>24 KB</code></b></li><li><b>Single indirect:</b> <code>512</code> (<code>2<sup>9</sup></code>) blocks × <code>2 KB</code> = <code>2<sup>20</sup> B</code> = <b><code>1 MB</code></b></li><li><b>Double indirect:</b> <code>512<sup>2</sup> = 262,144</code> (<code>2<sup>18</sup></code>) blocks × <code>2 KB</code> = <code>2<sup>29</sup> B</code> = <b><code>512 MB</code></b></li><li><b>Triple indirect:</b> <code>512<sup>3</sup> = 134,217,728</code> (<code>2<sup>27</sup></code>) blocks × <code>2 KB</code> = <code>2<sup>38</sup> B</code> = <b><code>256 GB</code></b></li></ul><p><b>Total max blocks</b> = <code>12 + 512 + 262,144 + 134,217,728 = <b>134,480,396</b></code> blocks.<br><b>Max file size</b> = <b><code>256 GB + 512 MB + 1 MB + 24 KB ≈ 256.5 GB</code></b>.</p>",
+    "exam_trap": "Compute with powers of 2 to avoid arithmetic errors. Halving the block size from <code>4 KB</code> to <code>2 KB</code> halves <i>k</i> (<code>1024 → 512</code>) and reduces the triple-indirect term by a factor of <b>16</b> (<code>2<sup>3</sup> × 2 = 16</code>: <code>4 TB → 256 GB</code>)."
+  },
+  {
+    "id": "m4_076",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::calculation",
+      "topic::free-space"
+    ],
+    "question": "<p>A <b>1 TB (<code>2<sup>40</sup></code> bytes)</b> disk uses <b>4 KB (<code>2<sup>12</sup></code> bytes)</b> blocks and tracks free space with a <b>bit vector (bitmap)</b>. How many <b>MB</b> does the bit vector occupy?</p>",
+    "hint": "<p>Compute <code>num_blocks = disk_size / block_size</code>, then divide by <code>8</code> bits per byte.</p>",
+    "short_answer": "<p><b><code>32 MB</code></b> (<code>2<sup>28</sup></code> blocks → <code>2<sup>25</sup></code> bytes).</p>",
+    "explanation": "<p><b>Step 1 — Total Disk Blocks:</b><br><code>num_blocks = 2<sup>40</sup> B / 2<sup>12</sup> B = 2<sup>28</sup></code> blocks.</p><p><b>Step 2 — Bit Vector Size (1 bit per block):</b><br><code>2<sup>28</sup> bits / 8 bits/byte = 2<sup>28</sup> / 2<sup>3</sup> = 2<sup>25</sup> bytes = 2<sup>5</sup> × 2<sup>20</sup> bytes = <b>32 MB</b></code>.</p>",
+    "exam_trap": "Do not forget the bit-to-byte division by <code>8</code>: omitting it yields <code>256 MB</code> instead of <code>32 MB</code>."
+  },
+  {
+    "id": "m4_093",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::calculation",
+      "topic::allocation"
+    ],
+    "question": "<p>A file system uses <b>linked allocation</b> with <b>1 KB (<code>1024 B</code>)</b> blocks and <b>4-byte</b> block pointers, allocated in <b>clusters of 4 blocks</b>.</p><p><b>1.</b> What is the pointer space overhead ratio (and percentage)?<br><b>2.</b> What is the main downside of allocating multi-block clusters?</p>",
+    "hint": "<p>Only 1 pointer (<code>4 B</code>) is stored per <code>4 × 1024 B</code> cluster; think about wasted space at the end of files.</p>",
+    "short_answer": "<p><b>1.</b> Pointer overhead = <b><code>4 / 4096 = 1/1024 ≈ 0.0977%</code></b>.<br><b>2.</b> Main downside: <b>increases internal fragmentation</b>.</p>",
+    "explanation": "<p><b>1. Cluster Pointer Overhead:</b><br>Cluster size = <code>4 × 1024 B = 4096 B</code>. Storing 1 next-cluster pointer (<code>4 B</code>) per cluster gives:<br><code>4 / 4096 = 1 / 1024 ≈ <b>0.0977%</b></code> (4× lower than single-block linked allocation at <code>4 / 1024 ≈ 0.39%</code>).</p><p><b>2. Trade-off:</b> Larger allocation units mean more unused bytes remain in the final cluster of each file, which <b>increases internal fragmentation</b>.</p>",
+    "exam_trap": "Linked allocation has <b>no external fragmentation</b>, but grouping blocks into clusters to shrink pointer overhead directly <b>increases internal fragmentation</b>."
+  },
+  {
+    "id": "m4_077",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Short Answer",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::short-answer",
+      "topic::permissions"
+    ],
+    "question": "<p>Consider the following <code>ls -l</code> output:</p><pre><code>drwxr-x--x 2 alice dev 4096 Oct 12 10:00 project\n-rwx--x--- 1 alice dev  512 Oct 12 10:01 run.sh</code></pre><p><b>1.</b> Which entry is a directory, and how can you tell?<br><b>2.</b> What are the equivalent 3-digit octal <code>chmod</code> values for <code>project</code> and <code>run.sh</code>?<br><b>3.</b> Can user <code>bob</code> (in group <code>dev</code>, not <code>alice</code>) execute <code>run.sh</code>? Can <code>bob</code> read <code>run.sh</code>?</p>",
+    "hint": "<p>Check the leading character (<code>d</code> vs. <code>-</code>), map owner/group/others triples to octal (<code>r=4, w=2, x=1</code>), and check the group triple for <code>bob</code>.</p>",
+    "short_answer": "<p><b>1.</b> <code>project</code> (starts with <code>d</code>).<br><b>2.</b> <code>project = 751</code>; <code>run.sh = 710</code>.<br><b>3.</b> <code>bob</code> gets group permissions (<code>--x</code>): <b>Yes</b> execute, <b>No</b> read.</p>",
+    "explanation": "<ol><li><b><code>project</code></b> is a directory because its leading file-type character is <code>'d'</code> (<code>'-'</code> denotes a regular file).</li><li><b>Octal permissions:</b><br>• <code>project</code>: <code>rwx</code> (4+2+1=7), <code>r-x</code> (4+0+1=5), <code>--x</code> (0+0+1=1) → <b><code>751</code></b>.<br>• <code>run.sh</code>: <code>rwx</code> (7), <code>--x</code> (1), <code>---</code> (0) → <b><code>710</code></b>.</li><li><code>bob</code> is not the owner (<code>alice</code>) but belongs to group <code>dev</code>, so group permissions (<code>--x</code>) apply: <b>Yes</b>, <code>bob</code> can execute <code>run.sh</code>; <b>No</b>, <code>bob</code> cannot read it.</li></ol>",
+    "exam_trap": "When parsing <code>ls -l</code> output, always separate the leading file-type character (<code>d</code> or <code>-</code>) before grouping the remaining nine permission bits into three triples (owner, group, others)."
+  },
+  {
+    "id": "m4_078",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Code Output",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::code",
+      "topic::open-file-table",
+      "topic::permissions"
+    ],
+    "question": "<p>Examine the C snippet below:</p><pre><code>int fd1 = open(\"log.txt\", O_RDWR | O_CREAT, 0640);\nint fd2 = open(\"log.txt\", O_RDONLY);\nwrite(fd1, \"OS\", 2);\nclose(fd1);</code></pre><p><b>1.</b> What Unix permission string (<code>rwx...</code>) does mode <code>0640</code> request?<br><b>2.</b> After line 2 executes (assuming no other process has <code>log.txt</code> open), how many entries exist for <code>log.txt</code> in the <b>per-process open-file table</b> vs. the <b>system-wide open-file table</b>, and what is the system-wide <b>open/reference count</b>?<br><b>3.</b> After <code>close(fd1)</code> on line 4, is the system-wide open-file table entry removed? Why or why not?</p>",
+    "hint": "<p>Each <code>open()</code> call creates a new per-process entry pointing to the single shared system-wide entry and increments its ref count. Check when <code>close()</code> flushes &amp; removes the system-wide entry.</p>",
+    "short_answer": "<p><b>1.</b> <code>rw-r-----</code>.<br><b>2.</b> Per-process: <b>2 entries</b> (<code>fd1</code>, <code>fd2</code>); System-wide: <b>1 entry</b> with <b>ref count = 2</b>.<br><b>3.</b> <b>No</b> — ref count drops from <code>2</code> to <code>1</code>; the system-wide entry is flushed &amp; removed only when ref count reaches <code>0</code>.</p>",
+    "explanation": "<ol><li><b>Mode <code>0640</code>:</b> Owner <code>6 = rw-</code>, Group <code>4 = r--</code>, Others <code>0 = ---</code> → <b><code>rw-r-----</code></b> (leading <code>0</code> marks an octal literal in C).</li><li><b>After two <code>open()</code> calls:</b><br>• <b>Per-process open-file table:</b> <b>2 entries</b> (<code>fd1</code> with <code>O_RDWR</code> and its own offset; <code>fd2</code> with <code>O_RDONLY</code> and its own offset).<br>• <b>System-wide open-file table:</b> <b>1 entry</b> (holding <code>log.txt</code>'s cached FCB/inode) with <b>reference/open count = 2</b>.</li><li><b>After <code>close(fd1)</code>:</b> <b>No.</b> Closing <code>fd1</code> removes <code>fd1</code> from the per-process table and decrements the system-wide open count from <code>2</code> to <code>1</code>. Metadata is flushed to disk and the system-wide entry is removed <b>only when the open count reaches <code>0</code></b> (after <code>close(fd2)</code>).</li></ol>",
+    "exam_trap": "Even within the <b>same process</b>, calling <code>open()</code> twice on the same path creates <b>two</b> separate per-process table entries (with independent offsets and access modes) pointing to <b>one</b> system-wide entry with <code>ref_count = 2</code>."
+  },
+  {
+    "id": "m4_079",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Code Output",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::code",
+      "topic::mmap"
+    ],
+    "question": "<p>Consider the following C snippet operating on an existing 4 KB file <code>data.bin</code> initially filled with <code>'A'</code>:</p><pre><code>int fd = open(\"data.bin\", O_RDWR);\nchar *p = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE, fd, 0);\np[0] = 'Z';</code></pre><p><b>1.</b> After <code>p[0] = 'Z'</code>, will another process reading <code>data.bin</code> see <code>'Z'</code> or <code>'A'</code>? Will <code>'Z'</code> be written back to disk?<br><b>2.</b> What flag must replace <code>MAP_PRIVATE</code> so two processes share the same physical pages and propagate updates to the file?<br><b>3.</b> Even with that flag, why might a program call <code>msync(p, 4096, MS_SYNC)</code> instead of <code>MS_ASYNC</code>?</p>",
+    "hint": "<p>Compare <code>MAP_PRIVATE</code> vs. <code>MAP_SHARED</code> and <code>MS_SYNC</code> vs. <code>MS_ASYNC</code>.</p>",
+    "short_answer": "<p><b>1.</b> Another process sees <b><code>'A'</code></b>; <code>'Z'</code> is <b>not</b> written to disk (copy-on-write private mapping).<br><b>2.</b> <b><code>MAP_SHARED</code></b>.<br><b>3.</b> <code>MAP_SHARED</code> does not guarantee <em>when</em> writes reach disk; <code>MS_SYNC</code> <b>blocks</b> until all dirty pages are written to disk, whereas <code>MS_ASYNC</code> defers disk writes.</p>",
+    "explanation": "<ol><li><b>With <code>MAP_PRIVATE</code>:</b> Another process still sees <b><code>'A'</code></b>, and <b><code>'Z'</code> is never propagated back to <code>data.bin</code> on disk</b>. The write triggers a private copy-on-write page visible only to the modifying process.</li><li><b>Shared Mapping:</b> Replace <code>MAP_PRIVATE</code> with <b><code>MAP_SHARED</code></b> so processes share the same physical memory pages and modifications propagate through to the file.</li><li><b><code>MS_SYNC</code> vs. <code>MS_ASYNC</code>:</b> <code>MAP_SHARED</code> makes no guarantee about <em>when</em> modified pages are flushed to disk. Calling <code>msync(p, 4096, MS_SYNC)</code> <b>blocks until all modified pages are written to disk</b> (ensuring durability), whereas <code>MS_ASYNC</code> merely makes changes visible to other processes and schedules the disk write for a later time.</li></ol>",
+    "exam_trap": "Even when <code>open()</code> uses <code>O_RDWR</code> and <code>mmap()</code> passes <code>PROT_WRITE</code>, specifying <code>MAP_PRIVATE</code> still prevents modifications from ever reaching the underlying file."
+  },
+  {
+    "id": "m4_080",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::reasoning",
+      "priority::must-know",
+      "topic::fs-structures",
+      "topic::open-file-table"
+    ],
+    "question": "<p>Trace the exact kernel steps and table updates performed during file <b><code>open()</code></b>, <b><code>read()</code></b>, and <b><code>close()</code></b> across the <b>per-process open-file table</b>, <b>system-wide open-file table</b>, and <b>on-disk structures</b>.</p><p>Specifically state <b>when</b> updated file metadata is flushed back to disk.</p>",
+    "hint": "<p>Check system-wide hit vs. miss on <code>open()</code>, how <code>fd</code> is used on <code>read()</code>, and what happens when the system-wide open count reaches <code>0</code> on <code>close()</code>.</p>",
+    "short_answer": "<p><b><code>open()</code>:</b> Check system-wide table; on miss, search directory &amp; copy on-disk FCB in; add per-process entry, increment open count, return <code>fd</code>.<br><b><code>read(fd)</code>:</b> Index per-process table → follow pointer to cached FCB in system-wide table.<br><b><code>close(fd)</code>:</b> Remove per-process entry, decrement open count; <b>at count <code>0</code></b>, flush updated metadata to disk &amp; remove system-wide entry.</p>",
+    "explanation": "<ol><li><b><code>open(filename, ...)</code>:</b> The logical file system searches the in-memory <b>system-wide open-file table</b>. If already open by another process, it simply increments the open/reference count; otherwise, it searches the directory structure (cache or on-disk) and copies the file's on-disk <b>FCB/inode</b> into the system-wide table. It then creates a <b>per-process open-file table</b> entry (recording initial offset, access rights, and pointer to the system-wide entry) and returns the integer <b>file descriptor (<code>fd</code>)</b>.</li><li><b><code>read(fd, ...)</code>:</b> Uses <code>fd</code> to index the per-process table, obtains the current offset and pointer to the cached FCB in the system-wide table, and locates data blocks without repeating a directory search.</li><li><b><code>close(fd)</code>:</b> Removes the entry from the per-process table and <b>decrements</b> the open count in the system-wide table. <b>When the open count reaches <code>0</code></b>, any updated file metadata is <b>flushed back to disk</b> and the system-wide table entry is removed.</li></ol>",
+    "exam_trap": "Metadata is flushed back to disk and the system-wide open-file table entry is removed <b>only when the system-wide open count drops to <code>0</code></b>, not necessarily on the first <code>close()</code> if another descriptor or process still holds the file open."
+  },
+  {
+    "id": "m4_082",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::linux-fhs"
+    ],
+    "question": "<p><b>Linux FHS — Core System Directories:</b> State the exact role and key examples for each of the 5 most tested Linux directories:<br><code>/bin</code>, <code>/sbin</code>, <code>/dev</code>, <code>/etc</code>, and <code>/proc</code>.</p>",
+    "hint": "<p>Distinguish regular vs. root-only binaries, hardware special files, configuration files, and the kernel virtual filesystem.</p>",
+    "short_answer": "<p><code>/bin</code>: essential user binaries | <code>/sbin</code>: root-only maintenance binaries | <code>/dev</code>: hardware device special files | <code>/etc</code>: system-wide configs (<code>fstab, passwd</code>) | <code>/proc</code>: kernel &amp; process virtual FS.</p>",
+    "explanation": "<table><thead><tr><th>Directory</th><th>Purpose</th><th>Examples</th></tr></thead><tbody><tr><td><b><code>/bin</code></b></td><td>Essential user executables</td><td><code>login, bash, cp, mv, rm, ln, tar, vi, dd, df, mount</code></td></tr><tr><td><b><code>/sbin</code></b></td><td>Essential maintenance programs <b>executable only by root</b></td><td><code>fsck, fdisk, mkfs, shutdown, init</code></td></tr><tr><td><b><code>/dev</code></b></td><td>Special files representing <b>hardware devices</b></td><td><code>/dev/hda1, /dev/ttyS0, /dev/mouse, /dev/loop2</code></td></tr><tr><td><b><code>/etc</code></b></td><td>System-wide configuration files</td><td><code>passwd, shadow, fstab, hosts</code></td></tr><tr><td><b><code>/proc</code></b></td><td><b>Virtual file system</b> provided by kernel exposing kernel &amp; process info</td><td><code>/proc/cpuinfo, /proc/&lt;pid&gt;</code></td></tr></tbody></table>",
+    "exam_trap": "Do not mix up <b><code>/dev</code></b> (special files representing hardware devices) with <b><code>/proc</code></b> (kernel/process virtual filesystem), or <b><code>/bin</code></b> (user binaries) with <b><code>/sbin</code></b> (root-only binaries)."
+  },
+  {
+    "id": "m4_094",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "topic::linux-fhs"
+    ],
+    "question": "<p><b>Linux FHS — User &amp; Variable Directories:</b> State the exact role of <code>/home</code>, <code>/root</code>, <code>/usr</code>, <code>/tmp</code>, and <code>/var</code>.</p>",
+    "hint": "<p>Contrast regular user vs. superuser homes, the mini-<code>/</code> user hierarchy, and brief vs. structured varying files.</p>",
+    "short_answer": "<p><code>/home</code>: regular user home dirs | <code>/root</code>: root user's home dir | <code>/usr</code>: user programs &amp; files (mini <code>/</code>) | <code>/tmp</code>: brief temporary files (deletable anytime) | <code>/var</code>: more structured varying data (logs, spools).</p>",
+    "explanation": "<table><thead><tr><th>Directory</th><th>Purpose</th><th>Examples</th></tr></thead><tbody><tr><td><b><code>/home</code></b></td><td>Home directories for regular users</td><td><code>/home/alice</code></td></tr><tr><td><b><code>/root</code></b></td><td>Home directory for the <b>root</b> (superuser) account</td><td><code>/root</code></td></tr><tr><td><b><code>/usr</code></b></td><td>User programs &amp; files — structured as a mini version of <code>/</code></td><td><code>/usr/bin, /usr/sbin</code></td></tr><tr><td><b><code>/tmp</code></b></td><td>Brief temporary files that can be deleted anytime</td><td>Temporary scratch files</td></tr><tr><td><b><code>/var</code></b></td><td>Constantly varying but more structured data</td><td>System logs, print/mail spools</td></tr></tbody></table>",
+    "exam_trap": "Root's home directory is <b><code>/root</code></b> (not <code>/home/root</code>), and <b><code>/tmp</code></b> holds short-lived deletable files whereas <b><code>/var</code></b> holds more structured varying data."
+  },
+  {
+    "id": "m4_083",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::vfs"
+    ],
+    "question": "<p><b>Linux VFS Reference:</b> Name the <b>4 core VFS objects</b> (what each represents, cardinality, and on-disk vs. in-memory persistence) and trace how <b><code>struct file_operations</code></b> dispatches <code>read(fd, ...)</code>.</p>",
+    "hint": "<p>Recall <code>superblock</code>, <code>inode</code>, <code>dentry</code>, <code>file</code>, and the dispatch chain <code>file = fdtable[fd] → file-&gt;f_op-&gt;read(...)</code>.</p>",
+    "short_answer": "<p><b>On-disk counterparts:</b> <code>superblock</code> (1/mount), <code>inode</code> (1/file object, no filename).<br><b>In-memory only:</b> <code>dentry</code> (<code>name→inode</code>, 1/path component), <code>file</code> (open handle w/ offset &amp; mode, 1/<code>open()</code>).<br><b>Dispatch:</b> <code>read(fd, ...) → file = fdtable[fd] → file-&gt;f_op-&gt;read(file, ...)</code>.</p>",
+    "explanation": "<table><thead><tr><th>VFS Object</th><th>Represents</th><th>Cardinality</th><th>Persistence</th></tr></thead><tbody><tr><td><b><code>superblock</code></b></td><td>Mounted filesystem (global metadata)</td><td>One per mount</td><td>Has on-disk counterpart</td></tr><tr><td><b><code>inode</code></b></td><td>File metadata + block map (<b>no filename</b>)</td><td>One per file object</td><td>Has on-disk counterpart</td></tr><tr><td><b><code>dentry</code></b></td><td><code>name → inode</code> link (hard link); builds path tree</td><td>One per path component</td><td><b>In-memory only</b></td></tr><tr><td><b><code>file</code></b></td><td>Open file handle held by process (offset, mode)</td><td>One per <code>open()</code> call</td><td><b>In-memory only</b></td></tr></tbody></table><p><b>VFS Dispatch:</b> Each concrete filesystem registers a <code>file_system_type</code> and populates <b><code>struct file_operations</code></b> (<code>.read</code>, <code>.write</code>, <code>.open</code>, <code>.llseek</code>) — e.g., <code>ext4_file_read</code>, <code>nfs_file_read</code>, <code>proc_read</code>. Calling <code>read(fd, ...)</code> looks up <code>file = fdtable[fd]</code> and calls <code>file-&gt;f_op-&gt;read(file, ...)</code>, enabling <em>\"everything is a file\"</em> (ext4, NFS, <code>/proc</code>, <code>/dev</code>, pipes, sockets).</p>",
+    "exam_trap": "Do not conflate <code>inode</code> with <code>dentry</code> or <code>file</code>: <code>inode</code> and <code>superblock</code> have on-disk counterparts, whereas <code>dentry</code> (pathname mapping) and <code>file</code> (per-<code>open()</code> handle and offset) exist strictly in memory."
+  },
+  {
+    "id": "m4_084",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::allocation"
+    ],
+    "question": "<p><b>Unix Combined Inode Formula:</b> State the exact formula for pointers per index block (<i>k</i>), maximum data blocks, and maximum file size in a Unix inode (12 direct + single + double + triple indirect), and fill in the standard <b>4 KB block / 4 B pointer</b> table.</p>",
+    "hint": "<p><code>k = block_size / pointer_size</code>; <code>Max blocks = 12 + k + k<sup>2</sup> + k<sup>3</sup></code>; multiply by <code>block_size</code>.</p>",
+    "short_answer": "<p><code>k = block_size / pointer_size</code>; <code>Max blocks = 12 + k + k<sup>2</sup> + k<sup>3</sup></code>; <code>Max size = Max blocks × block_size</code>.<br>For <b>4 KB / 4 B</b> (<code>k = 1024</code>): Direct = <b><code>48 KB</code></b>, Single = <b><code>4 MB</code></b>, Double = <b><code>4 GB</code></b>, Triple ≈ <b><code>4 TB</code></b> → Total ≈ <b><code>4 TB</code></b>.</p>",
+    "explanation": "<p><b>Core Formulas:</b></p><ul><li>Pointers per index block: <code>k = block_size / pointer_size</code></li><li>Max data blocks: <code>12 + k + k<sup>2</sup> + k<sup>3</sup></code></li><li>Max file size: <code>(12 + k + k<sup>2</sup> + k<sup>3</sup>) × block_size</code></li></ul><table><thead><tr><th>Pointer Class</th><th>Blocks Reached</th><th>Size (4 KB block, 4 B ptr → <code>k = 1024</code>)</th></tr></thead><tbody><tr><td><b>12 Direct</b></td><td><code>12</code></td><td><code>12 × 4 KB = <b>48 KB</b></code> (no index block needed)</td></tr><tr><td><b>1 Single Indirect</b></td><td><code>k = 1,024</code> (<code>2<sup>10</sup></code>)</td><td><code>2<sup>10</sup> × 2<sup>12</sup> B = <b>4 MB</b></code></td></tr><tr><td><b>1 Double Indirect</b></td><td><code>k<sup>2</sup> = 1,048,576</code> (<code>2<sup>20</sup></code>)</td><td><code>2<sup>20</sup> × 2<sup>12</sup> B = <b>4 GB</b></code></td></tr><tr><td><b>1 Triple Indirect</b></td><td><code>k<sup>3</sup> = 1,073,741,824</code> (<code>2<sup>30</sup></code>)</td><td><code>2<sup>30</sup> × 2<sup>12</sup> B = <b>4 TB</b></code></td></tr></tbody></table><p><b>Total Max File Size</b> = <code>4 TB + 4 GB + 4 MB + 48 KB ≈ <b>4 TB</b></code>.</p>",
+    "exam_trap": "Unix uses this combined scheme so that <b>small files (≤ 48 KB)</b> use only direct pointers inside the inode — avoiding the 100% index-block waste of pure indexed allocation — while triple-indirect pointers still scale to terabytes."
+  },
+  {
+    "id": "m4_085",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "topic::fs-implementation"
+    ],
+    "question": "<p>List the <b>6 layers of the Layered File System Structure</b> from top to bottom and state the responsibility of each layer.</p>",
+    "hint": "<p>Top to bottom: Application → Logical FS → File-Organization Module → Basic FS → I/O Control → Devices.</p>",
+    "short_answer": "<p><b>1. Application Programs</b> → <b>2. Logical FS</b> (metadata, dir, FCB) → <b>3. File-Organization Module</b> (logical→physical + free-space manager) → <b>4. Basic FS</b> (generic driver cmds, buffers/caches, I/O sched) → <b>5. I/O Control</b> (device drivers + interrupt handlers) → <b>6. Devices</b>.</p>",
+    "explanation": "<ol><li><b>Application Programs:</b> Issue file-level operations (<code>open</code>, <code>read</code>, <code>write</code>).</li><li><b>Logical File System:</b> Manages metadata — directory structure and File Control Blocks (FCB: ownership, permissions, location).</li><li><b>File-Organization Module:</b> Translates logical block addresses to physical disk blocks and includes the <b>free-space manager</b>.</li><li><b>Basic File System:</b> Issues generic commands to device drivers, manages <b>memory buffers and caches</b>, and performs <b>I/O scheduling</b>.</li><li><b>I/O Control:</b> Contains <b>device drivers</b> (translate high-level commands to controller instructions) and <b>interrupt handlers</b>.</li><li><b>Devices:</b> Physical storage hardware.</li></ol>",
+    "exam_trap": "Do not transpose the middle two layers: the <b>File-Organization Module</b> handles logical-to-physical mapping and free-space tracking, whereas the <b>Basic File System</b> manages buffers/caches and I/O scheduling."
+  },
+  {
+    "id": "m4_095",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "topic::lvm"
+    ],
+    "question": "<p>Describe the <b>3 steps of Disk Logical Formatting &amp; Mounting</b> (including <code>MBR</code>/<code>GPT</code> tools, <b>LVM layers <code>PV → VG → LV</code></b>, <code>mkfs</code>, <code>mount</code>, and <code>/etc/fstab</code>).</p>",
+    "hint": "<p>Step 1: Partitioning; Step 2: Volume Creation / LVM; Step 3: Logical Formatting &amp; Mounting.</p>",
+    "short_answer": "<p><b>1. Partitioning:</b> MBR/GPT table (<code>lsblk</code>, <code>fdisk</code>/<code>parted</code>).<br><b>2. Volume Creation &amp; LVM:</b> <b>PV</b> (<code>pvcreate</code>) → <b>VG</b> (<code>vgcreate</code>) → <b>LV</b> (<code>lvcreate</code>) for resizing, spanning disks, snapshots.<br><b>3. Logical Formatting &amp; Mounting:</b> <code>mkfs</code> creates FS; <code>mount</code> attaches to a mount point (boot config in <code>/etc/fstab</code>).</p>",
+    "explanation": "<ol><li><b>Disk Partitioning:</b> Divides one physical disk into independent regions recorded in an <b>MBR</b> or <b>GPT</b> partition table at the start of the disk (inspect with <code>lsblk</code>; edit with <code>fdisk</code>, <code>parted</code>, or <code>gdisk</code>). Separates OS/data/swap or supports dual-boot.</li><li><b>Volume Creation &amp; LVM (Logical Volume Manager):</b> Decouples volumes from fixed partitions so filesystems can be <b>resized without repartitioning</b>, <b>span multiple physical disks</b>, and take <b>snapshots</b>. Built bottom-up in three layers: <b>PV (Physical Volume)</b> via <code>pvcreate</code> → <b>VG (Volume Group)</b> via <code>vgcreate</code> → <b>LV (Logical Volume)</b> via <code>lvcreate</code>.</li><li><b>Logical Formatting &amp; Mounting:</b> <code>mkfs</code> writes initial filesystem structures onto a volume; <code>mount</code> logically attaches it to a <b>mount point</b> in the root directory tree (configured at boot in <b><code>/etc/fstab</code></b>; extends to network filesystems such as <b>NFS</b>).</li></ol>",
+    "exam_trap": "Remember the bottom-up LVM build order (<b>PV → VG → LV</b>) and that <code>mkfs</code> formats the <b>LV</b> before <code>mount</code> attaches it."
+  },
+  {
+    "id": "m4_086",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::allocation"
+    ],
+    "question": "<p><b>Comparison Table:</b> Compare the <b>3 File Allocation Methods</b> (<b>Contiguous, Linked, Indexed</b>) across access support, external fragmentation, file growth, and key drawbacks.</p>",
+    "hint": "<p>Compare sequential vs. direct access, compaction, dynamic growth, pointer overhead / clusters, and index-block overhead.</p>",
+    "short_answer": "<p><b>Contiguous:</b> seq + direct (fastest reads), <b>external frag (needs compaction)</b>, fixed size.<br><b>Linked:</b> <b>seq-only</b>, no external frag, grows, pointer overhead (clusters increase internal frag), fragile.<br><b>Indexed:</b> <b>random/direct</b>, no external frag, grows, index-block overhead (Unix combined avoids small-file waste).</p>",
+    "explanation": "<table><thead><tr><th>Allocation Method</th><th>Access</th><th>External Frag?</th><th>Can Grow?</th><th>Key Drawbacks</th></tr></thead><tbody><tr><td><b>Contiguous</b> (<code>start, len</code>)</td><td>Seq &amp; Direct (fastest reads)</td><td><b>Yes</b> (needs compaction; First/Best/Worst Fit)</td><td>Hard (size needed a priori)</td><td>External fragmentation &amp; hard to grow</td></tr><tr><td><b>Linked</b> (<code>first, last</code>)</td><td><b>Sequential only</b> (<i>O</i>(<i>N</i>) seeks for direct)</td><td>No</td><td>Yes</td><td>Pointer overhead (clusters increase internal frag); fragile if 1 pointer corrupts</td></tr><tr><td><b>Indexed</b> (per-file index block)</td><td><b>Random / Direct</b></td><td>No</td><td>Yes (linked, multi-level, or Unix combined)</td><td>Index-block overhead (100% for a 1-block file unless combined direct ptrs)</td></tr></tbody></table>",
+    "exam_trap": "Keep fragmentation causes sharp: <b>Contiguous → external fragmentation (compaction)</b>; <b>Linked with clusters → internal fragmentation</b>; <b>Pure Indexed → small-file index-block overhead</b>."
+  },
+  {
+    "id": "m4_096",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "topic::free-space"
+    ],
+    "question": "<p>Compare the <b>3 Free-Space Management methods</b> (<b>Bitmap / Bit Vector</b>, <b>Linked List</b>, and <b>Counting</b>) and state which free-space structure is used by <b><code>ext4</code></b>, <b><code>XFS</code></b>, and <b><code>ZFS</code></b>.</p>",
+    "hint": "<p>Recall bit polarity (<code>1</code>=free, <code>0</code>=allocated), single-block vs. contiguous runs, and the three real filesystem mappings.</p>",
+    "short_answer": "<p><b>Bitmap:</b> 1 bit/block (<code>1</code>=free, <code>0</code>=allocated), fast contiguous search, <code>num_blocks / 8</code> B.<br><b>Linked List:</b> chains all free blocks; efficient when OS only needs 1 free block.<br><b>Counting:</b> stores <code>(first_free_addr, contiguous_count)</code> pairs.<br><b>Real FS:</b> <code>ext2/3/4</code> = Bitmap | <code>XFS</code> = B+ tree | <code>ZFS</code> = Log structure.</p>",
+    "explanation": "<ul><li><b>Bitmap / Bit Vector:</b> 1 bit per disk block (<b><code>1</code> = free, <code>0</code> = allocated</b>). Simple and fast for finding the first free block or contiguous runs of free blocks; size = <code>num_blocks / 8</code> bytes.</li><li><b>Linked List:</b> Links all free blocks together; efficient when the OS only needs to allocate a single free block at a time (no contiguous search needed).</li><li><b>Counting:</b> Exploits the fact that contiguous blocks are often allocated or freed together by storing <code>(first_free_block_addr, count)</code> pairs — compact for contiguous free runs.</li><li><b>Real-World File Systems:</b> <b><code>ext2 / ext3 / ext4</code></b> → Bitmap; <b><code>XFS</code></b> → B+ tree; <b><code>ZFS</code></b> → Log structure.</li></ul>",
+    "exam_trap": "Verify the bit-vector polarity carefully: in this course's convention, <b><code>1</code> means free</b> and <b><code>0</code> means allocated</b>."
+  },
+  {
+    "id": "m4_087",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "topic::fs-interface",
+      "topic::stdio"
+    ],
+    "question": "<p>Summarize (1) the <b>UNIX file model</b>, (2) <b>C <code>stdio</code> functions vs. POSIX file syscalls</b>, and (3) <b>File Locks (Shared vs. Exclusive)</b>.</p>",
+    "hint": "<p>Recall byte-stream semantics, buffered <code>stdio</code> char/string/formatted families vs. unbuffered POSIX syscalls, and Readers–Writers lock analogy.</p>",
+    "short_answer": "<p><b>1. UNIX model:</b> all files are <b>streams of bytes</b>.<br><b>2. <code>stdio</code> vs. POSIX:</b> <code>stdio</code> (<code>fopen/fclose</code>, <code>putc/getc</code>, <code>fputs/fgets</code>, <code>fprintf/fscanf</code>) adds user-space buffering atop POSIX syscalls (<code>open/close/read/write</code>).<br><b>3. File Locks:</b> <b>Shared lock</b> (multiple concurrent readers) vs. <b>Exclusive lock</b> (1 writer at a time).</p>",
+    "explanation": "<ul><li><b>UNIX Byte-Stream Model:</b> UNIX defines every file simply as an unstructured <b>stream of bytes</b> (though executables still carry a recognized format so the OS can locate the first instruction).</li><li><b><code>stdio</code> vs. POSIX I/O:</b> <code>stdio</code> wraps POSIX syscalls (<code>open</code>, <code>close</code>, <code>read</code>, <code>write</code>) with user-space buffering via <code>FILE *</code> streams: <code>fopen/fclose</code>, character (<code>getc/putc</code>), string (<code>fgets/fputs</code>), and formatted (<code>fscanf/fprintf</code>).</li><li><b>File Locks (Readers–Writers analogy):</b> A <b>shared lock</b> allows multiple processes to hold the lock concurrently (readers); an <b>exclusive lock</b> permits only one process to hold the lock at a time (writer).</li></ul>",
+    "exam_trap": "Keep <code>stdio</code> read/write pairs straight: character = <code>getc/putc</code>, string = <code>fgets/fputs</code>, formatted = <code>fscanf/fprintf</code>; raw POSIX syscalls are <code>open/read/write/close</code>."
+  },
+  {
+    "id": "m4_097",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::directories"
+    ],
+    "question": "<p>Compare the <b>4 Directory Organizations</b> (<b>Single-Level, Two-Level, Tree-Structured, Acyclic-Graph</b>), and give the <b>relative path</b> from <code>/spell/mail/prog</code> to <code>/spell/mail/exp</code>.</p>",
+    "hint": "<p>Trace progression from flat collisions → MFD/UFD → subdirectories + 1-bit type flag → shared files via links.</p>",
+    "short_answer": "<p><b>1. Single-Level:</b> flat, collisions, poor search.<br><b>2. Two-Level:</b> MFD → per-user UFD, isolates users, no grouping/sharing.<br><b>3. Tree-Structured:</b> subdirectories, 1 bit marks dir (<code>d</code>) vs. file (<code>-</code>), absolute/relative paths; <code>/spell/mail/prog → /spell/mail/exp</code> = <b><code>../exp</code></b>.<br><b>4. Acyclic-Graph:</b> supports <b>shared files/dirs</b> via hard or symbolic links (used by Linux).</p>",
+    "explanation": "<ol><li><b>Single-Level Directory:</b> All files for all users sit in one directory — simple, but <b>not scalable</b>, slow multi-user search, and causes <b>name collisions</b>.</li><li><b>Two-Level Directory:</b> A <b>Master File Directory (MFD)</b> points to per-user <b>User File Directories (UFD)</b> (e.g., <code>/usr1/file0</code>, <code>/usr2/file0</code>). Isolates users and speeds up search, but lacks grouping and sharing.</li><li><b>Tree-Structured Directory:</b> Supports arbitrary subdirectories, a current working directory (<code>cd</code>), and a <b>1-bit flag</b> distinguishing directories (<code>d</code>) from files (<code>-</code>). Supports absolute paths (from <code>/</code>) and relative paths (from cwd): moving from <code>/spell/mail/prog</code> to <code>/spell/mail/exp</code> goes up one parent level (<code>..</code>) to <code>/spell/mail</code> then into <code>exp</code> → <b><code>../exp</code></b>.</li><li><b>Acyclic-Graph Directory:</b> Supports <b>shared files and subdirectories</b> via hard links (inode reference count) or symbolic links (pathname pointer). Only one actual file exists on disk, so updates are immediately visible to all sharing users.</li></ol>",
+    "exam_trap": "Tree-structured directories allow subdirectories and relative paths, but <b>only Acyclic-Graph directories support file sharing</b>."
+  },
+  {
+    "id": "m4_098",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::formula-concept",
+      "topic::fs-interface"
+    ],
+    "question": "<p>Identify the key fields of <b><code>struct stat</code></b> (<code>&lt;sys/stat.h&gt;</code>) and distinguish <b><code>df</code> vs. <code>du</code></b> (plus key Linux directory syscalls).</p>",
+    "hint": "<p>Recall <code>st_ino</code>, <code>st_mode</code>, <code>st_nlink</code>, <code>st_size</code>, <code>st_blocks</code>, timestamps, and filesystem-level vs. file-level disk usage.</p>",
+    "short_answer": "<p><b><code>struct stat</code>:</b> <code>st_dev</code> (device), <code>st_ino</code> (inode #), <code>st_mode</code> (perms), <code>st_nlink</code> (hard-link count), <code>st_uid/st_gid</code>, <code>st_size</code> (logical bytes), <code>st_blocks</code> (allocated 512 B units), <code>st_atime/st_mtime/st_ctime</code>.<br><b><code>df</code> vs. <code>du</code>:</b> <code>df</code> = mounted <b>File System</b> usage; <code>du</code> = individual <b>file/directory</b> space usage.</p>",
+    "explanation": "<ul><li><b>Key <code>struct stat</code> Fields (<code>&lt;sys/stat.h&gt;</code>):</b> <code>st_dev</code> (device ID), <code>st_ino</code> (inode number), <code>st_mode</code> (file type + permissions), <code>st_nlink</code> (hard-link reference count), <code>st_uid</code> / <code>st_gid</code> (owner/group IDs), <code>st_size</code> (logical size in bytes), <code>st_blksize</code> (preferred I/O block size), <code>st_blocks</code> (allocated <code>512 B</code> units), and <code>st_atime</code> / <code>st_mtime</code> / <code>st_ctime</code> (access, modification, status-change timestamps).</li><li><b><code>df</code> vs. <code>du</code> (and CLI):</b> <b><code>df</code></b> reports mounted <b>file system</b> disk space usage; <b><code>du</code></b> estimates individual <b>file or directory</b> disk usage; <code>ln</code> creates links; <code>rmdir</code> removes an empty directory.</li><li><b>Directory Syscalls:</b> <code>getcwd()</code>, <code>chdir()</code>, <code>mkdir()</code>, <code>rmdir()</code> (<code>&lt;unistd.h&gt;</code>); <code>opendir()</code>, <code>readdir()</code>, <code>closedir()</code> (<code>&lt;dirent.h&gt;</code>).</li></ul>",
+    "exam_trap": "In <code>struct stat</code>, <code>st_size</code> is the file's <b>logical byte count</b>, whereas <code>st_blocks × 512</code> gives its <b>allocated disk usage</b> (including internal fragmentation)."
+  },
+  {
+    "id": "m4_088",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::calculation",
+      "priority::must-know",
+      "topic::fs-interface"
+    ],
+    "question": "<p>Inspect the Linux <code>stat</code> output below:</p><pre><code>File: mmap_huge\nSize: 9176           Blocks: 24           IO Block: 4096   regular file\nInode: 3932743       Links: 1\nAccess: (0775/-rwxrwxr-x)</code></pre><p><b>1.</b> What is the file's <b>actual data size</b> in bytes?<br><b>2.</b> What is its <b>allocated disk usage</b> in bytes, and how many bytes of internal fragmentation occur?</p>",
+    "hint": "<p>In Unix <code>stat</code>, <code>st_blocks</code> (<code>Blocks</code>) is always counted in <code>512</code>-byte units.</p>",
+    "short_answer": "<p>Actual size = <b><code>9,176 B</code></b>; Disk usage = <b><code>12,288 B</code></b> (<code>24 × 512 B = 3 × 4 KB</code> blocks); Internal fragmentation = <b><code>3,112 B</code></b>.</p>",
+    "explanation": "<ul><li><b>Actual size (<code>st_size</code>):</b> <code>9,176</code> bytes.</li><li><b>Disk usage:</b> Linux <code>stat</code> always reports <code>Blocks</code> (<code>st_blocks</code>) in <b>512-byte units</b>, regardless of filesystem block size: <code>24 × 512 = 12,288 bytes</code> (which equals <code>⌈9176 / 4096⌉ = 3</code> filesystem blocks of <code>4,096 B</code> each).</li><li><b>Internal fragmentation:</b> <code>12,288 − 9,176 = 3,112 bytes</code> wasted in the last <code>4 KB</code> block.</li></ul>",
+    "exam_trap": "Do not multiply <code>Blocks</code> (<code>24</code>) by <code>IO Block</code> (<code>4096</code>). Unix <code>st_blocks</code> is always measured in <code>512</code>-byte units (<code>24 × 512 = 12,288 B = 3 × 4,096 B</code>)."
+  },
+  {
+    "id": "m4_099",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Short Answer",
+    "source": "Core Concept",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::formula-sheet",
+      "type::short-answer",
+      "priority::must-know",
+      "topic::fs-structures"
+    ],
+    "question": "<p>Trace the <b>4 steps</b> the Logical File System performs to <b>create a new file</b> (<code>create()</code>), from allocating metadata to persisting the new entry on disk.</p>",
+    "hint": "<p>Start by allocating a new FCB/inode, then update the target directory structure via memory and persist it back to disk.</p>",
+    "short_answer": "<p><b>1.</b> Allocate a new <b>FCB (inode)</b> → <b>2.</b> Read the target <b>directory structure</b> into memory → <b>3.</b> Update the directory with the new <b>file name and FCB/inode</b> → <b>4.</b> Write the updated <b>directory structure back to disk</b>.</p>",
+    "explanation": "<ol><li><b>Allocate a new FCB (inode):</b> The logical file system allocates a fresh File Control Block to store the new file's metadata and future block pointers.</li><li><b>Read directory into memory:</b> The appropriate parent directory structure is read from secondary storage into main memory.</li><li><b>Update directory entry:</b> The new file's human-readable <b>name</b> and its <b>FCB/inode reference</b> are inserted into the in-memory directory.</li><li><b>Write directory back to disk:</b> The modified directory structure is written back to secondary storage so the new file persists.</li></ol>",
+    "exam_trap": "Contrast <code>create()</code> with <code>open()</code>: <code>create()</code> allocates a new FCB and <b>modifies and writes back the on-disk directory</b>, whereas <code>open()</code> copies an existing FCB into the in-memory <b>system-wide open-file table</b> and returns a file descriptor."
+  },
+  {
+    "id": "m4_100",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::calculation",
+      "priority::must-know",
+      "topic::allocation"
+    ],
+    "question": "<p>A file system uses <b>indexed allocation</b> on a 32-block disk (blocks <code>0–31</code>). The directory entry for file <code>jeep</code> points to <b>index block <code>19</code></b>, whose entries (in order) are:</p><pre><code>Index block 19: [ 9, 16, 1, 10, 25, -1, -1, -1 ]</code></pre><p><b>1.</b> Which <b>physical disk block</b> must be retrieved for the <b>4th logical block</b> of file <code>jeep</code>?<br><b>2.</b> How many <b>data blocks</b> and how many <b>total disk blocks</b> (including metadata) are currently allocated to <code>jeep</code>?</p>",
+    "hint": "<p>Count 1-based entries in index block <code>19</code> (<code>1st → 9</code>, <code>2nd → 16</code>, ...); <code>-1</code> marks unused slots; do not forget the index block itself.</p>",
+    "short_answer": "<p><b>1.</b> Physical block <b><code>10</code></b> (4th entry / 0-based index <code>3</code>).<br><b>2.</b> <b><code>5</code> data blocks</b> (<code>9, 16, 1, 10, 25</code>) + <code>1</code> index block (<code>19</code>) = <b><code>6</code> total disk blocks</b>.</p>",
+    "explanation": "<p><b>1. Random-Access Block Lookup:</b></p><table><thead><tr><th>Logical Block (1-based)</th><th>Index Offset (0-based)</th><th>Physical Block</th></tr></thead><tbody><tr><td>1st block</td><td>0</td><td><code>9</code></td></tr><tr><td>2nd block</td><td>1</td><td><code>16</code></td></tr><tr><td>3rd block</td><td>2</td><td><code>1</code></td></tr><tr><td><b>4th block</b></td><td><b>3</b></td><td><b><code>10</code></b></td></tr><tr><td>5th block</td><td>4</td><td><code>25</code></td></tr><tr><td>6th–8th</td><td>5–7</td><td><code>-1</code> (unused)</td></tr></tbody></table><p>Because the index block is directly indexed by logical block offset, the <b>4th block</b> is located in <i>O</i>(1) time at <b>physical block <code>10</code></b> (no sequential traversal needed).</p><p><b>2. Block Count:</b> Five valid pointers (<code>9, 16, 1, 10, 25</code>) represent <b>5 data blocks</b>, plus <b>index block <code>19</code></b> itself = <b>6 total disk blocks</b>.</p>",
+    "exam_trap": "Watch 1-based vs. 0-based indexing: the <b>4th block</b> corresponds to index offset <code>3</code> (physical block <code>10</code>), not offset <code>4</code> (block <code>25</code>). Also count the index block itself when computing total allocated disk blocks."
+  },
+  {
+    "id": "m4_101",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Short Answer",
+    "source": "Practice",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::predicted",
+      "type::short-answer",
+      "priority::must-know",
+      "topic::free-space"
+    ],
+    "question": "<p>A file system tracks free blocks with a <b>bit vector (bitmap)</b> where <b><code>1</code> = free</b> and <b><code>0</code> = allocated</b> (0-based block indexing).</p><p>Given the 16-bit prefix <code>0011110011111100</code> (blocks <code>0–15</code>), list all <b>free blocks</b> and all <b>allocated blocks</b>.</p>",
+    "hint": "<p>Index bits <code>0..15</code> left to right using 0-based indexing (<code>1</code> = free, <code>0</code> = allocated).</p>",
+    "short_answer": "<p>Free blocks: <b><code>2, 3, 4, 5, 8, 9, 10, 11, 12, 13</code></b>; Allocated blocks: <b><code>0, 1, 6, 7, 14, 15</code></b>.</p>",
+    "explanation": "<p><b>Bit-by-Bit Decoding (<code>0011110011111100</code>):</b></p><pre><code>Index:  0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15\nBit:    0  0  1  1  1  1  0  0  1  1  1  1  1  1  0  0</code></pre><ul><li><b>Free blocks (<code>bit = 1</code>):</b> <b><code>2, 3, 4, 5, 8, 9, 10, 11, 12, 13</code></b> (10 free blocks).</li><li><b>Allocated blocks (<code>bit = 0</code>):</b> <b><code>0, 1, 6, 7, 14, 15</code></b> (6 allocated blocks).</li></ul>",
+    "exam_trap": "Always verify both the bit convention (here <b><code>1 = free, 0 = allocated</code></b>) and <b>0-based indexing</b>: in <code>0011...</code>, the first free block is block <code>2</code> (not <code>3</code>)."
+  },
+  {
+    "id": "m4_102",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::09 File Systems & Implementation",
+    "topic": "09 · File Systems & Implementation",
+    "qtype": "Single Choice",
+    "source": "Practice Quiz · Q7",
+    "tags": [
+      "mod::4",
+      "not-on-midterm",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::directories"
+    ],
+    "question": "<p>In a C program on Linux/POSIX, if you need to temporarily work in a different directory, which command should be used?</p>",
+    "options": {
+      "A": "<code>chdir()</code>",
+      "B": "<code>rmdir()</code>",
+      "C": "<code>mkdir()</code>",
+      "D": "<code>move()</code>",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p><code>chdir(const char *path)</code> (declared in <code>&lt;unistd.h&gt;</code>) changes the calling process's <strong>current working directory</strong> to <code>path</code>. By contrast, <code>mkdir()</code> creates a directory, <code>rmdir()</code> removes an empty directory, and <code>move()</code> is not a standard POSIX system call (renaming/moving uses <code>rename()</code>).</p>",
+    "exam_trap": ""
+  }
+]

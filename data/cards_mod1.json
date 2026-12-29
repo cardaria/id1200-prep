@@ -1,0 +1,2407 @@
+[
+  {
+    "id": "m1_001",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::os-intro"
+    ],
+    "question": "<p><strong>OS Fundamentals:</strong><br>(1) List the <strong>3 goals</strong> and <strong>2 roles</strong> of an Operating System.<br>(2) Distinguish <strong>multiprogramming</strong> from <strong>multitasking (timeslicing)</strong>.</p>",
+    "hint": "Goals: Isolation, Convenience, Efficiency. Roles: Resource Allocator, Controller.",
+    "short_answer": "(1) <strong>3 Goals:</strong> Isolation, Convenience, Efficiency. <strong>2 Roles:</strong> Resource allocator, Controller.<br>(2) <strong>Multiprogramming</strong> switches jobs on I/O waits for CPU efficiency; <strong>Multitasking (timeslicing)</strong> switches frequently so users interact with running jobs.",
+    "explanation": "<p>An <strong>Operating System</strong> acts as an intermediary between users and hardware; the <strong>kernel</strong> is the one program always running (everything else is a system or application program).</p><ul><li><strong>3 Goals:</strong> (1) Execute user programs with <strong>isolation</strong> (an error such as an infinite loop affects only that program), (2) make the computer <strong>convenient</strong> to use, and (3) use hardware <strong>efficiently</strong>.</li><li><strong>2 Roles:</strong> <strong>Resource allocator</strong> (manages CPU, memory, disk, network across conflicting requests) and <strong>Controller</strong> (controls program execution to prevent errors and improper use).</li><li><strong>Multiprogramming vs. Multitasking:</strong> <em>Multiprogramming</em> keeps multiple jobs in memory and switches on I/O waits so the CPU always has work (efficiency). <em>Multitasking (timeslicing)</em> switches the CPU among jobs rapidly enough for interactive computing, requiring CPU scheduling.</li></ul>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_003",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "2025-01 · 2026-01 · 2026-04",
+    "tags": [
+      "mod::1",
+      "source::exam-repeat",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::process-states",
+      "flag::exam-trap"
+    ],
+    "question": "<p>When a process executes, it changes states. Which process state describes a process that is waiting to be assigned to a processor (waiting for the scheduler)?</p>",
+    "options": {
+      "A": "waiting",
+      "B": "ready",
+      "C": "running",
+      "D": "queued",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>In the 5-state process model (<code>new</code>, <code>ready</code>, <code>running</code>, <code>waiting</code>, <code>terminated</code>), a process waiting in the ready queue for CPU assignment is in the <strong>ready</strong> state.</p>",
+    "exam_trap": "'waiting' refers to waiting for I/O or an event rather than the CPU, and 'queued' is not a standard process state."
+  },
+  {
+    "id": "m1_004",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "2025-04 · Sec 1 Q1",
+    "tags": [
+      "mod::1",
+      "source::exam-2025",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::process-states"
+    ],
+    "question": "<p>When a process executes, it changes states. Which process state describes a process right before I/O or event completion?</p>",
+    "options": {
+      "A": "new",
+      "B": "waiting",
+      "C": "ready",
+      "D": "running",
+      "E": "queued"
+    },
+    "correct": "B",
+    "explanation": "<p>While an I/O request or event is still in progress (before completion), the process is in the <strong>waiting</strong> state. Upon <em>I/O or event completion</em>, it transitions from <code>waiting → ready</code>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_006",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "2023-01 · Q3",
+    "tags": [
+      "mod::1",
+      "source::exam-2023",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::fork"
+    ],
+    "question": "<p>(1) After a <code>fork()</code> system call, one of the two processes typically uses the <code>_____</code> system call to replace the process's memory space with a new program.<br>(2) If the parent has nothing else to do while the child runs, it can issue a <code>_____</code> system call to move itself off the ready queue until the child terminates.</p>",
+    "options": {
+      "A": "1: <code>wait()</code>, 2: <code>exec()</code>",
+      "B": "1: <code>exec()</code>, 2: <code>exec()</code>",
+      "C": "1: <code>wait()</code>, 2: <code>fork()</code>",
+      "D": "1: <code>exec()</code>, 2: <code>wait()</code>",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p>The <code>exec()</code> family replaces the current process memory image with a new program (preserving the PID). The parent calls <code>wait()</code> to block until <strong>any</strong> child terminates and reap its exit status — when a parent has multiple children, <code>wait()</code> returns whichever child terminates <strong>first</strong> (completion order, not creation order), whereas <code>waitpid(pid, ...)</code> waits for a specific child.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_007",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "2024-01 · Q4",
+    "tags": [
+      "mod::1",
+      "source::exam-2024",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::process-lifecycle"
+    ],
+    "question": "<p>A process terminates when it finishes executing its final statement and asks the operating system to delete it by using the <code>_____</code> system call.</p>",
+    "options": {
+      "A": "<code>wait()</code>",
+      "B": "<code>exit()</code>",
+      "C": "<code>fork()</code>",
+      "D": "<code>exec()</code>",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p><code>exit()</code> terminates the calling process, passes its status value to its parent (retrievable via <code>wait()</code>), and triggers the OS to reclaim its allocated resources.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_008",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Select ALL That Apply",
+    "source": "2024-01 · Q2",
+    "tags": [
+      "mod::1",
+      "source::exam-2024",
+      "type::multi-select",
+      "priority::high-yield",
+      "topic::process-states"
+    ],
+    "question": "<p>For a single-processor system, which statement(s) are true?</p>",
+    "options": {
+      "A": "There will never be more than one running process.",
+      "B": "If there are more processes, the rest will have to wait until the CPU is free and can be rescheduled.",
+      "C": "A single-processor system always maximizes CPU utilization.",
+      "D": "There will be more than one running process.",
+      "E": ""
+    },
+    "correct": "A,B",
+    "explanation": "<p>A single CPU core can execute instructions from <strong>at most one</strong> process at any instant (<strong>A</strong>); all other runnable processes wait in the ready queue until rescheduled (<strong>B</strong>).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_009",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Select ALL That Apply",
+    "source": "2024-01 · Q3",
+    "tags": [
+      "mod::1",
+      "source::exam-2024",
+      "type::multi-select",
+      "priority::high-yield",
+      "topic::process-states"
+    ],
+    "question": "<p>Once a process is allocated the CPU and is executing, which of the following events could occur?</p>",
+    "options": {
+      "A": "The process could issue an I/O request and then be placed in an I/O queue.",
+      "B": "The process could create a new child process and wait for the child's termination.",
+      "C": "The process could be removed forcibly from the CPU as a result of an interrupt and be put back in the ready queue.",
+      "D": "",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<p>All three transitions occur in the OS process queueing model: a running process may block on I/O (<strong>A</strong>), call <code>fork()</code> and wait for child termination (<strong>B</strong>), or be preempted by a timer or hardware interrupt back to the ready queue (<strong>C</strong>).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_010",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "2024-01 · Q1",
+    "tags": [
+      "mod::1",
+      "source::exam-2024",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::memory-layout",
+      "flag::exam-trap"
+    ],
+    "question": "<p><code>_____</code> section is dynamically allocated memory to a process during its run time.</p>",
+    "options": {
+      "A": "Heap",
+      "B": "Text section",
+      "C": "Stack",
+      "D": "Data section",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>The <strong>heap section</strong> provides dynamically allocated memory at run time (e.g., via <code>malloc()</code>). By contrast, the <strong>stack section</strong> holds temporary data storage when invoking functions, the <strong>text section</strong> holds executable code, and the <strong>data section</strong> holds global variables.</p>",
+    "exam_trap": "In single-choice questions, 'dynamically allocated memory at run time' maps strictly to the Heap. Compare with multi-select questions asking which section(s) grow dynamically at runtime, where both Stack and Heap may apply."
+  },
+  {
+    "id": "m1_011",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Select ALL That Apply",
+    "source": "2026-01 · 2026-04 · Sec 2 Q10",
+    "tags": [
+      "mod::1",
+      "source::exam-repeat",
+      "source::exam-2026",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::memory-layout",
+      "flag::exam-trap"
+    ],
+    "question": "<p>Which section(s) are dynamically allocated memory to a process at run time?</p>",
+    "options": {
+      "A": "Text section",
+      "B": "Data section",
+      "C": "Stack",
+      "D": "Heap",
+      "E": ""
+    },
+    "correct": "C,D",
+    "explanation": "<p>Strictly, the course defines <strong>Heap</strong> verbatim as dynamically allocated memory at run time (and single-choice questions key only Heap), whereas multi-select questions on runtime growth also include <strong>Stack</strong> because call frames grow and shrink dynamically at run time. By contrast, <strong>Text</strong> (executable code) and <strong>Data</strong> (globals) have fixed sizes determined at compile and load time.</p>",
+    "exam_trap": "Check singular vs. plural phrasing: single-choice questions asking for 'dynamically allocated memory at run time' key only Heap, while multi-select questions on runtime growth include both Stack and Heap."
+  },
+  {
+    "id": "m1_012",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "2023-01 · Q4",
+    "tags": [
+      "mod::1",
+      "source::exam-2023",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::ipc"
+    ],
+    "question": "<p>Message passing provides a mechanism to allow processes to communicate:</p>",
+    "options": {
+      "A": "by sharing the same address space",
+      "B": "by sharing the same process number and process identifier",
+      "C": "without sharing the same address space",
+      "D": "none of the above",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>Unlike shared memory, <strong>message passing</strong> allows cooperating processes to exchange data via OS-managed channels (pipes, FIFOs, POSIX message queues) <strong>without sharing the same address space</strong>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_013",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "2024-01 · Quiz 1",
+    "tags": [
+      "mod::1",
+      "source::exam-2024",
+      "source::quiz-1",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::ipc"
+    ],
+    "question": "<p>Which interprocess communication (IPC) mechanism provides the highest performance / data throughput between processes on the same computer?</p>",
+    "options": {
+      "A": "Pipes",
+      "B": "FIFO",
+      "C": "Shared memory",
+      "D": "Message queue",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><strong>Shared memory</strong> delivers the highest throughput because once attached via <code>mmap()</code>, processes read and write directly in RAM at memory speed without kernel intervention or extra data copies per transfer.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_014",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "Mock Exam · Sec 1 Q1",
+    "tags": [
+      "mod::1",
+      "source::exam-mock",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::ipc"
+    ],
+    "question": "<p>For inter-process communication (IPC), which method below is <strong>NOT</strong> via message passing?</p>",
+    "options": {
+      "A": "POSIX <code>mqueue</code>",
+      "B": "Pipe",
+      "C": "FIFO",
+      "D": "Shared variables",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p><strong>Shared variables</strong> use the <strong>shared memory</strong> model. Pipes, FIFOs (named pipes), and POSIX message queues (<code>mqueue</code>) are all <strong>message-passing</strong> mechanisms.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_015",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Code Output",
+    "source": "Mock Exam · Sec 2 Q1",
+    "tags": [
+      "mod::1",
+      "source::exam-mock",
+      "type::code-output",
+      "priority::must-know",
+      "topic::fork"
+    ],
+    "question": "<p>How many processes exist in total when running this code (including the original parent and all children)?</p><pre><code>int main() {\n    fork();\n    fork();\n    fork();\n}</code></pre>",
+    "hint": "Each unconditional fork() doubles the number of active processes.",
+    "short_answer": "<strong>8 processes</strong> (<code>2<sup>3</sup> = 8</code>: 1 parent + 7 children)",
+    "explanation": "<p>Starting with 1 process, each sequential <code>fork()</code> duplicates every currently running process: 1 → 2 → 4 → <strong>8 total processes</strong> (<code>2<sup>n</sup></code> for <em>n</em> sequential unconditional <code>fork()</code> calls).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_016",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Code Output",
+    "source": "2026-01 · 2026-04 · Sec 3 Q3",
+    "tags": [
+      "mod::1",
+      "source::exam-repeat",
+      "source::exam-2026",
+      "type::code-output",
+      "priority::must-know",
+      "topic::fork",
+      "flag::exam-trap"
+    ],
+    "question": "<p>Review the following C code and write the exact printout you expect to see:</p><pre><code>int global = 7;\nint main() {\n    int pid = fork();\n    if (pid == 0) global++;   /* 2026-04 variant: global--; */\n    else {\n        global++;\n        wait(NULL);\n        printf(\"global = %d \\n\", global);\n    }\n    return 0;\n}</code></pre>",
+    "hint": "Does a child process share its global variable memory with the parent after fork()?",
+    "short_answer": "<code>global = 8</code>",
+    "explanation": "<p><code>fork()</code> gives the child a separate address space (Copy-on-Write). When the child executes <code>global++</code> (or <code>global--</code> in 2026-04), it modifies only its own copy (to 8 or 6) and exits without printing. The parent increments its own copy from 7 to <strong>8</strong>, waits for the child, and prints <code>global = 8</code>.</p>",
+    "exam_trap": "Whether the child executes global++ or global-- (as in the 2026-04 variant), parent and child maintain isolated copies of global, so the parent prints 'global = 8' in both cases."
+  },
+  {
+    "id": "m1_017",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Short Answer",
+    "source": "2026-01 · 2026-04 · Sec 3 Q4",
+    "tags": [
+      "mod::1",
+      "source::exam-repeat",
+      "source::exam-2026",
+      "type::short-answer",
+      "priority::must-know",
+      "topic::memory-layout"
+    ],
+    "question": "<p>Recall the memory layout of a process. Review the code skeleton of <code>func_abc</code> below. Where should <code>c</code> be allocated?</p><pre><code>int *func_abc(int *a, int *b) {\n    // allocate c here\n    *c = *a + *b;\n    return c;\n}</code></pre>",
+    "hint": "The pointer c must remain valid after func_abc() returns to the caller.",
+    "short_answer": "<strong>Heap</strong> (e.g., <code>int *c = malloc(sizeof(int));</code>)",
+    "explanation": "<p>Because <code>func_abc()</code> returns the pointer <code>c</code> to its caller, the integer pointed to by <code>c</code> must outlive the function's stack frame. Therefore it must be dynamically allocated on the <strong>heap</strong> (e.g., via <code>malloc(sizeof(int))</code>). Allocating it as a local stack variable would return a <strong>dangling pointer</strong>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_018",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Reasoning",
+    "source": "2026-01 · 2026-04 · Sec 3 Q8",
+    "tags": [
+      "mod::1",
+      "source::exam-repeat",
+      "source::exam-2026",
+      "type::reasoning",
+      "priority::must-know",
+      "topic::memory-layout",
+      "flag::exam-trap"
+    ],
+    "question": "<p>Review the code below and describe the <strong>most serious bug</strong> in 1–2 sentences.</p><pre><code>#define BUFSIZE 128   /* 2026-04 variant: #define BUFSIZE 8 */\nint *func_abc() {\n    int buffer[BUFSIZE];\n    buffer[0] = 0;\n    buffer[1] = 1;\n    for (int i = 2; i &lt; BUFSIZE; i++) {\n        buffer[i] = buffer[i-1] + buffer[i-2];\n    }\n    return buffer;\n}</code></pre>",
+    "hint": "Where is local array buffer[] stored in memory, and what happens to it upon return?",
+    "short_answer": "<strong>Returning a dangling pointer to a local stack-allocated array</strong> (<code>buffer</code> is destroyed when <code>func_abc()</code> returns → undefined behavior).",
+    "explanation": "<p><code>buffer</code> is a local array allocated on <code>func_abc()</code>'s <strong>stack frame</strong>. Once the function returns, that stack frame is deallocated/reclaimed, so returning <code>buffer</code> gives the caller a <strong>dangling pointer</strong> (dereferencing it causes undefined behavior). Fix: allocate <code>buffer</code> on the <strong>heap</strong> with <code>malloc()</code> (or let the caller pass a buffer in).</p>",
+    "exam_trap": "With BUFSIZE 128, 32-bit signed int also overflows starting at Fibonacci(47); the 2026-04 variant uses BUFSIZE 8 to isolate the stack dangling-pointer bug."
+  },
+  {
+    "id": "m1_019",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Select ALL That Apply",
+    "source": "Midterm · Q1",
+    "tags": [
+      "mod::1",
+      "source::midterm-ht26",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::os-intro"
+    ],
+    "question": "<p>Dual-mode operation and system calls are introduced. Choose all correct description(s).</p>",
+    "options": {
+      "A": "A system call switches from user to kernel mode via a trap.",
+      "B": "User programs set the mode bit directly to gain kernel privileges.",
+      "C": "Privileged instructions (I/O, halt) execute only in kernel mode.",
+      "D": "<code>strace</code> reveals the system calls a process issues.",
+      "E": ""
+    },
+    "correct": "A,C,D",
+    "explanation": "<p><strong>A ✓</strong> System calls are synchronous <strong>traps</strong> switching the mode bit from 1 (user) to 0 (kernel).<br><strong>B ✗</strong> User code cannot directly alter the hardware mode bit (otherwise dual-mode protection would be ineffective).<br><strong>C ✓</strong> Privileged instructions trap as illegal in user mode.<br><strong>D ✓</strong> <code>strace</code> traces all Linux system calls issued by a process.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_020",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Select ALL That Apply",
+    "source": "Midterm · Q2",
+    "tags": [
+      "mod::1",
+      "source::midterm-ht26",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::fork",
+      "flag::exam-trap"
+    ],
+    "question": "<p>Process creation with <code>fork()</code>/<code>exec()</code> and process states are introduced. Choose all correct answer(s).</p>",
+    "options": {
+      "A": "<code>fork()</code> returns 0 to the child and the child's PID to the parent.",
+      "B": "After a successful <code>exec()</code>, the calling process's PID changes.",
+      "C": "A zombie is a terminated child not yet collected by its parent.",
+      "D": "An orphan process is re-parented to its parent process's parent in the tree structure.",
+      "E": ""
+    },
+    "correct": "A,C",
+    "explanation": "<p><strong>A ✓</strong> Standard <code>fork()</code> return values (0 in child, child PID &gt; 0 in parent).<br><strong>B ✗</strong> <code>exec()</code> replaces the memory image in-place and <strong>keeps the same PID</strong>.<br><strong>C ✓</strong> A zombie has exited but awaits its parent's <code>wait()</code>.<br><strong>D ✗</strong> An orphan is re-parented to <strong><code>init</code> / <code>systemd</code> (PID 1)</strong>, not its grandparent.</p>",
+    "exam_trap": "Pitfall on D: Because processes form a tree, it is common to guess 'grandparent'. In UNIX/Linux, orphans are adopted by PID 1 (init/systemd), not the grandparent."
+  },
+  {
+    "id": "m1_021",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Code Output",
+    "source": "Midterm · Q13",
+    "tags": [
+      "mod::1",
+      "source::midterm-ht26",
+      "type::code-output",
+      "priority::must-know",
+      "topic::fork"
+    ],
+    "question": "<p>Write what <code>LINE A</code> and <code>LINE B</code> will output:</p><pre><code>int value = 7;\nint main() {\n    pid_t pid = fork();\n    if (pid == 0) {\n        value += 10;\n        printf(\"Value1 = %d\", value); /* LINE A */\n        return 0;\n    } else if (pid &gt; 0) {\n        wait(NULL);\n        printf(\"Value2 = %d\", value); /* LINE B */\n        return 0;\n    }\n}</code></pre>",
+    "hint": "Track Copy-on-Write isolation of global variable value and the ordering enforced by wait(NULL).",
+    "short_answer": "<strong>LINE A:</strong> <code>Value1 = 17</code> &nbsp;|&nbsp; <strong>LINE B:</strong> <code>Value2 = 7</code>",
+    "explanation": "<p>After <code>fork()</code>, parent and child have separate copies of <code>value</code> (initially 7). The child adds 10 to its own CoW copy and prints <code>Value1 = 17</code>. Because the parent blocks on <code>wait(NULL)</code>, LINE A always executes first; then the parent prints its unmodified copy <code>Value2 = 7</code>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_022",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 1 · Q1",
+    "tags": [
+      "mod::1",
+      "source::quiz-1",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::fork",
+      "flag::exam-trap"
+    ],
+    "question": "<p>On Linux, what does <code>fork()</code> do to the parent's address space?</p>",
+    "options": {
+      "A": "It shares all pages writable between parent and child with no copying ever",
+      "B": "It copies every page before the child runs",
+      "C": "A page is physically copied only when one process first writes to it",
+      "D": "It copies the page tables and marks the pages copy-on-write",
+      "E": ""
+    },
+    "correct": "C,D",
+    "explanation": "<p>Under Linux <strong>Copy-on-Write (CoW)</strong>, <code>fork()</code> duplicates the <strong>page tables</strong> and marks shared physical pages read-only/CoW (<strong>D</strong>). A physical page is copied lazily only when either process attempts to <strong>write</strong> to it (<strong>C</strong>).</p>",
+    "exam_trap": "Do not select B ('copies every page before the child runs'), which contradicts Copy-on-Write (C and D). Page tables are copied eagerly, whereas physical pages are copied lazily on the first write."
+  },
+  {
+    "id": "m1_023",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "Quiz 1 · Q2",
+    "tags": [
+      "mod::1",
+      "source::quiz-1",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::process-lifecycle"
+    ],
+    "question": "<p>A process has terminated, but its parent has not yet called <code>wait()</code>. What is it?</p>",
+    "options": {
+      "A": "A zombie, consuming its original memory and CPU share",
+      "B": "An orphan, consuming no resources",
+      "C": "A zombie, consuming only a process-table entry",
+      "D": "An orphan, re-parented to PID 1",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>When a child exits before its parent calls <code>wait()</code>, the kernel frees its memory and CPU resources but keeps a minimal <strong>process-table entry</strong> (PID &amp; exit status) so the parent can still reap it — this is a <strong>zombie</strong> process. (An <em>orphan</em> is the reverse: the parent exited while the child is still running.)</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_025",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "Quiz 1 · Q4",
+    "tags": [
+      "mod::1",
+      "source::quiz-1",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::context-switch",
+      "flag::exam-trap"
+    ],
+    "question": "<p>In the context of processes, what is a <strong>context switch</strong>?</p>",
+    "options": {
+      "A": "Changing the process state from running to waiting",
+      "B": "Saving the state of one process and loading the state of another",
+      "C": "Creating a new process from an existing one",
+      "D": "Switching the program that a process is executing",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>A <strong>context switch</strong> occurs when the kernel saves the state of the old process (into its PCB) and loads the saved state of the new process (from its PCB) to run on the CPU.</p>",
+    "exam_trap": "Do not confuse context switching (B) with fork() (C, creating a new process) or exec() (D, replacing the program inside a process)."
+  },
+  {
+    "id": "m1_026",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "Quiz 1 · Q5",
+    "tags": [
+      "mod::1",
+      "source::quiz-1",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::pcb"
+    ],
+    "question": "<p>What is the role of a Process Control Block (PCB)?</p>",
+    "options": {
+      "A": "It holds the executable code of the process.",
+      "B": "It links all processes in a queue.",
+      "C": "It contains information about each process, such as state and register values.",
+      "D": "It handles memory allocation for processes.",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>A PCB (<code>struct task_struct</code> in Linux) is the kernel data structure storing per-process metadata: process state, PID, program counter, CPU registers, scheduling info, memory limits, and open files list.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_027",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "Quiz 1 · Q6",
+    "tags": [
+      "mod::1",
+      "source::quiz-1",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::fork"
+    ],
+    "question": "<p>Which system call returns the process ID (PID) of the invoking process?</p>",
+    "options": {
+      "A": "<code>exec()</code>",
+      "B": "<code>sched()</code>",
+      "C": "<code>getpid()</code>",
+      "D": "<code>fork()</code>",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><code>getpid()</code> returns the calling process's own PID. (<code>getppid()</code> returns its parent's PID.)</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_028",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 1 · Q7 · Q8",
+    "tags": [
+      "mod::1",
+      "source::quiz-1",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::fork"
+    ],
+    "question": "<p><code>fork()</code> is called once and succeeds. How many times does it return, and which return values are correct?</p>",
+    "options": {
+      "A": "It returns <strong>2</strong> times total (once in the parent, once in the child)",
+      "B": "The parent receives the child's PID",
+      "C": "The child receives the parent's PID",
+      "D": "The child receives <code>0</code>",
+      "E": "The parent receives <code>0</code>"
+    },
+    "correct": "A,B,D",
+    "explanation": "<p><strong>\"Called once, returns twice\"</strong>: on success, <code>fork()</code> returns <strong>2 times</strong> — returning <code>0</code> to the newly created <strong>child</strong> and returning the <strong>child's PID (&gt; 0)</strong> to the <strong>parent</strong> (or <code>-1</code> in the parent only on error).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_029",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "Quiz 1 · Q9",
+    "tags": [
+      "mod::1",
+      "source::quiz-1",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::os-intro"
+    ],
+    "question": "<p>What is the difference between a <strong>program</strong> and a <strong>process</strong>?</p>",
+    "options": {
+      "A": "A process may have multiple running programs.",
+      "B": "A program is an active entity, and a process is a passive entity.",
+      "C": "A program is stored on disk, while a process is in memory and actively running.",
+      "D": "A process can exist without a program.",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>A <strong>program</strong> is a passive entity (executable file stored on disk). A <strong>process</strong> is an active entity (a program loaded into memory and in execution). One program can be launched into multiple independent processes.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_030",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "Quiz 1 · Q11",
+    "tags": [
+      "mod::1",
+      "source::quiz-1",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::ipc"
+    ],
+    "question": "<p>In shared memory IPC, where does the shared memory segment reside?</p>",
+    "options": {
+      "A": "On the hard disk",
+      "B": "In the operating system kernel",
+      "C": "In the address space of the process that created the shared memory",
+      "D": "In cloud storage",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>A shared-memory region resides <strong>in the address space of the process creating the shared memory segment</strong>; other communicating processes must attach it to their own address spaces (requiring OS agreement to relax normal process isolation).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_031",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "Quiz 1 · Q12",
+    "tags": [
+      "mod::1",
+      "source::quiz-1",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::ipc"
+    ],
+    "question": "<p>Which of the following POSIX functions adds a message to a message queue?</p>",
+    "options": {
+      "A": "<code>mq_send()</code>",
+      "B": "<code>mq_receive()</code>",
+      "C": "<code>mq_open()</code>",
+      "D": "<code>mq_unlink()</code>",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>In <code>&lt;mqueue.h&gt;</code>: <code>mq_open()</code> opens/creates a queue, <code>mq_send(mqdes, msg_ptr, msg_len, msg_prio)</code> enqueues a message with a priority level, <code>mq_receive()</code> dequeues a message, <code>mq_close()</code> closes the descriptor, and <code>mq_unlink()</code> deletes the queue.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_032",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "Quiz 1 · Q13",
+    "tags": [
+      "mod::1",
+      "source::quiz-1",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::ipc"
+    ],
+    "question": "<p>What are the two primary models of Inter-Process Communication (IPC)?</p>",
+    "options": {
+      "A": "Sockets and signals",
+      "B": "Shared memory and message passing",
+      "C": "Multithreading and multiprocessing",
+      "D": "Files and semaphores",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>The two fundamental IPC models are <strong>Shared Memory</strong> and <strong>Message Passing</strong>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_033",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "Quiz 1 · Q14",
+    "tags": [
+      "mod::1",
+      "source::quiz-1",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::ipc"
+    ],
+    "question": "<p>Which IPC facility is used for sending unstructured <strong>data streams</strong> (byte streams)?</p>",
+    "options": {
+      "A": "Socket",
+      "B": "Pipe and FIFO",
+      "C": "Message queue",
+      "D": "Shared Memory",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p><strong>Pipe and FIFO (named pipe)</strong> implement byte-oriented <strong>data streams</strong>, whereas POSIX message queues carry structured whole messages and shared memory exposes raw random-access bytes.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_034",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::os-intro",
+      "flag::exam-trap"
+    ],
+    "question": "<p>Which statement about OS kernel structures is <strong>correct</strong>?</p>",
+    "options": {
+      "A": "A microkernel runs file systems and device drivers inside kernel space for higher speed.",
+      "B": "Loading a Linux Kernel Module (LKM) at runtime provides the same fault isolation as a microkernel.",
+      "C": "Linux uses a monolithic and modular kernel, allowing runtime extensibility via modules without gaining fault isolation.",
+      "D": "In a monolithic kernel, every system service call requires IPC between user-space servers.",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><strong>Linux uses a monolithic and modular kernel</strong>: Loadable Kernel Modules (<code>lsmod</code>) allow extending the kernel at runtime without rebooting, but <strong>no fault isolation is gained</strong> because modules still execute in kernel space (a buggy driver can panic the entire kernel). Microkernels (Minix3, QNX) achieve fault isolation at the cost of IPC overhead; hybrid kernels include macOS and Windows NT.</p>",
+    "exam_trap": "Modularity does not provide fault isolation. Loadable kernel modules still execute inside kernel space."
+  },
+  {
+    "id": "m1_035",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::os-intro"
+    ],
+    "question": "<p>How do Linux <strong>containers</strong> achieve isolation among applications running on the same physical host?</p>",
+    "options": {
+      "A": "By running a separate guest OS kernel per container on top of a hardware hypervisor (Intel VT-x / AMD-V).",
+      "B": "Inside a single shared OS kernel using Linux namespaces (for visibility) and cgroups (for resource limits).",
+      "C": "By dedicating a separate physical CPU core and RAM module to each container.",
+      "D": "By translating container system calls into microkernel IPC messages.",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p><strong>Virtualization</strong> provides \"one machine, many OSes\" via a <em>hypervisor</em> (Intel VT-x / AMD-V, e.g., Amazon EC2). <strong>Containers</strong> (Docker, Kubernetes) provide \"one OS, many isolated worlds\" inside <strong>one shared kernel</strong> using <strong>namespaces</strong> (isolating what a process sees) and <strong>cgroups</strong> (limiting what it consumes).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_036",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::pcb",
+      "flag::exam-trap"
+    ],
+    "question": "<p>In the Linux kernel, how are all active Process Control Blocks (PCBs) organized?</p>",
+    "options": {
+      "A": "As a red-black tree of <code>pcb_node</code> structs in <code>&lt;unistd.h&gt;</code>.",
+      "B": "As a fixed-size static array of <code>process_t</code> structs indexed by PID.",
+      "C": "As a circular doubly linked list of <code>task_struct</code> structures defined in <code>&lt;include/linux/sched.h&gt;</code>.",
+      "D": "As a singly linked FIFO queue of <code>sched_entity</code> structures.",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>Linux represents every process with <code>struct task_struct</code> (defined in <code>&lt;include/linux/sched.h&gt;</code>) and links all active processes in a <strong>circular doubly linked list</strong> (the task list).</p>",
+    "exam_trap": "Do not confuse the global task list (a circular doubly linked list of task_struct) with the CFS/EEVDF runqueue (a red-black tree of sched_entity nodes)."
+  },
+  {
+    "id": "m1_037",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::context-switch"
+    ],
+    "question": "<p>Which statement best explains why frequent context switching degrades performance, and how it can be monitored on Linux?</p>",
+    "options": {
+      "A": "The direct cost of saving CPU registers always dominates over cache effects; monitor with <code>lsmod</code>.",
+      "B": "The indirect cost—resuming with a cold cache and cold TLB—is usually larger than the direct register/scheduler cost; monitor with <code>vmstat</code> (<code>cs</code>) or <code>/proc/PID/status</code>.",
+      "C": "Decreasing the time quantum reduces context-switch overhead by keeping caches warm; monitor with <code>df</code>.",
+      "D": "Context switching changes only the program counter and leaves virtual memory mappings untouched.",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>A context switch incurs a <strong>direct cost</strong> (saving and restoring registers plus running the scheduler, typically microseconds) and an <strong>indirect cost (usually larger)</strong>: the incoming process resumes with a <strong>cold cache and cold TLB</strong>. Context switches can be monitored system-wide via <code>vmstat</code> (<code>cs</code>) and per-process via <code>/proc/PID/status</code> (<code>voluntary_ctxt_switches</code> and <code>nonvoluntary_ctxt_switches</code>).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_039",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::process-lifecycle"
+    ],
+    "question": "<p>Select <strong>all</strong> correct statements about UNIX/Linux process creation and termination:</p>",
+    "options": {
+      "A": "On Linux, <code>fork()</code> copies the parent's page tables and marks pages Copy-on-Write (CoW), physically copying a page only on the first write.",
+      "B": "<code>clone()</code> offers finer control over what is shared between parent and child, uses a separate stack, and begins child execution at a specified function <code>fn</code>.",
+      "C": "A process that has terminated while its parent has not yet called <code>wait()</code> is a zombie.",
+      "D": "A process whose parent terminated before calling <code>wait()</code> is a zombie.",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<p><strong>A ✓</strong> Linux uses Copy-on-Write for <code>fork()</code>.<br><strong>B ✓</strong> Linux <code>clone(fn, stack, flags, arg, ...)</code> provides granular sharing flags, uses a separate stack, and starts execution at <code>fn</code>.<br><strong>C ✓</strong> A terminated child whose parent has not yet called <code>wait()</code> is a zombie.<br><strong>D ✗</strong> A child whose parent died without calling <code>wait()</code> is an <strong>orphan</strong>, not a zombie.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_040",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::ipc"
+    ],
+    "question": "<p>Select <strong>all</strong> correct statements about POSIX/UNIX IPC mechanisms:</p>",
+    "options": {
+      "A": "Ordinary pipes are unidirectional and require a parent–child relationship between communicating processes.",
+      "B": "For a Named Pipe (FIFO), <code>open()</code> blocks until both ends are opened, and <code>write()</code> blocks when the buffer (64 KiB by default) is full.",
+      "C": "POSIX message queues (<code>&lt;mqueue.h&gt;</code>) transmit structured whole messages and support different priority levels.",
+      "D": "Shared memory provides implicit synchronization between producer and consumer processes.",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<p><strong>A ✓</strong> Ordinary pipes are unidirectional and require a parent–child relationship.<br><strong>B ✓</strong> FIFOs provide two forms of implicit synchronization: <code>open()</code> waits for both ends, and <code>write()</code>/<code>read()</code> block on a full (64 KiB) or empty buffer.<br><strong>C ✓</strong> POSIX message queues deliver structured messages with priority levels.<br><strong>D ✗</strong> Shared memory has <strong>no implicit synchronization</strong>; communicating processes must synchronize explicitly.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_041",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Code Output",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::code-output",
+      "priority::must-know",
+      "topic::fork"
+    ],
+    "question": "<p>Assume <code>fork()</code> succeeds with parent PID = 100 and child PID = 101:</p><pre><code>printf(\"A: %d\\n\", getpid());\npid_t pid = fork();\nif (pid == 0) {\n    printf(\"B: %d\\n\", pid);\n} else {\n    printf(\"C: %d\\n\", pid);\n    wait(NULL);\n}\nprintf(\"D: %d\\n\", getpid());</code></pre><p>(1) Which lines have <strong>deterministic</strong> order, and which two have <strong>nondeterministic</strong> relative order?<br>(2) Write one valid complete output.</p>",
+    "hint": "Check what runs before fork(), what runs concurrently in both branches, and where wait(NULL) synchronizes.",
+    "short_answer": "<strong>Deterministic:</strong> <code>A: 100</code> is first; <code>D: 101</code> is always after <code>B: 0</code> and before <code>D: 100</code> (last).<br><strong>Nondeterministic:</strong> relative order of <code>B: 0</code> and <code>C: 101</code>.",
+    "explanation": "<p>1. <code>A: 100</code> prints before <code>fork()</code>, so it is always first. After <code>fork()</code>, the scheduler may run parent or child first, so <code>B: 0</code> and <code>C: 101</code> can appear in either order. Because the parent blocks on <code>wait(NULL)</code> before reaching line <code>D</code>, the child always prints <code>D: 101</code> and exits before the parent prints <code>D: 100</code>.</p><p>2. Valid output example:</p><pre><code>A: 100\nC: 101\nB: 0\nD: 101\nD: 100</code></pre>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_042",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Code Output",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::code-output",
+      "priority::must-know",
+      "topic::ipc"
+    ],
+    "question": "<p>Consider this ordinary pipe demo where the parent <strong>forgot</strong> <code>close(fd[1])</code>:</p><pre><code>int fd[2];\npipe(fd);\nif (fork() == 0) {\n    close(fd[0]);\n    write(fd[1], \"hi\\n\", 3);\n    close(fd[1]);\n    _exit(0);\n}\n// missing close(fd[1]); in parent\nchar buf[64]; ssize_t n;\nwhile ((n = read(fd[0], buf, sizeof buf)) &gt; 0)\n    write(STDOUT_FILENO, buf, n);\nclose(fd[0]);\nwait(NULL);</code></pre><p>(1) Which descriptor is the read end vs. write end?<br>(2) What happens at runtime due to the missing <code>close(fd[1])</code>?</p>",
+    "hint": "When does read() on a pipe return 0 (EOF)?",
+    "short_answer": "(1) <strong><code>fd[0]</code> = read end, <code>fd[1]</code> = write end</strong>.<br>(2) Parent prints <code>hi</code> and then <strong>blocks/hangs forever</strong> on <code>read()</code> (never sees EOF; child stays a zombie).",
+    "explanation": "<p>1. <code>fd[0]</code> is always the <strong>read</strong> end and <code>fd[1]</code> is always the <strong>write</strong> end (think <code>0 = stdin</code>, <code>1 = stdout</code>).<br>2. A pipe reader receives <code>EOF</code> (<code>read() == 0</code>) <strong>only after all write file descriptors</strong> to the pipe are closed. Because the parent still holds <code>fd[1]</code> open, the kernel waits forever for more input, the <code>while</code> loop hangs, and <code>wait(NULL)</code> is never reached (leaving the exited child as a <strong>zombie</strong>).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_043",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::linux-cli"
+    ],
+    "question": "<p><strong>Linux Inspection Commands (Module 1):</strong> State what each command or path inspects:</p><ol><li><code>lsmod</code></li><li><code>strace &lt;cmd&gt;</code></li><li><code>top -H</code>, <code>ps -L</code>, and <code>/proc/&lt;pid&gt;/task/</code></li></ol>",
+    "hint": "Match each tool to: loaded kernel modules, system calls, and threads (TIDs).",
+    "short_answer": "<code>lsmod</code> = loaded kernel modules (LKMs); <code>strace</code> = system calls issued by a process; <code>top -H</code> / <code>ps -L</code> / <code>/proc/&lt;pid&gt;/task/</code> = individual threads (TIDs) inside processes.",
+    "explanation": "<table><tr><th>Command / Path</th><th>What It Inspects</th></tr><tr><td><code>lsmod</code></td><td>Lists currently loaded <strong>Linux Kernel Modules (LKMs)</strong></td></tr><tr><td><code>strace &lt;cmd&gt;</code></td><td>Traces every Linux <strong>system call</strong> issued by a process</td></tr><tr><td><code>top -H</code>, <code>ps -L</code>, <code>/proc/&lt;pid&gt;/task/</code></td><td>Displays individual <strong>threads (TIDs)</strong> belonging to a process</td></tr></table>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_044",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::os-intro"
+    ],
+    "question": "<p><strong>Kernel Entry Mechanisms:</strong> Compare <strong>Interrupt</strong>, <strong>Trap</strong>, and <strong>Fault</strong> (timing + examples), and state the hardware <strong>mode bit</strong> values in Dual-Mode Operation.</p>",
+    "hint": "Which one is asynchronous vs. synchronous? Which mode bit value is kernel mode?",
+    "short_answer": "<strong>Interrupt:</strong> Asynchronous (timer, disk, keyboard). <strong>Trap:</strong> Synchronous (<code>syscall</code>). <strong>Fault:</strong> Synchronous (page fault, divide-by-zero). <strong>Mode bit:</strong> <code>1</code> = User, <code>0</code> = Kernel.",
+    "explanation": "<table><tr><th>Mechanism</th><th>Timing</th><th>Examples</th></tr><tr><td><strong>Interrupt</strong></td><td><strong>Asynchronous</strong></td><td>Timer fired, disk I/O finished, keyboard pressed</td></tr><tr><td><strong>Trap</strong></td><td><strong>Synchronous</strong></td><td><code>syscall</code> instruction (system call)</td></tr><tr><td><strong>Fault</strong></td><td><strong>Synchronous</strong></td><td>Page fault, divide-by-zero error</td></tr></table><p><strong>Dual-Mode Bit:</strong> User mode = <code>mode bit = 1</code> → trap/interrupt sets <code>mode bit = 0</code> (Kernel mode) → return resets <code>mode bit = 1</code>. Hardware path on interrupt: finish current instruction → index <strong>interrupt vector table</strong> → switch to kernel mode → run handler → restore state &amp; return.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_045",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::ipc"
+    ],
+    "question": "<p><strong>IPC Master Comparison Table:</strong> Compare <strong>Shared Memory</strong>, <strong>Ordinary Pipe</strong>, <strong>Named Pipe (FIFO)</strong>, and <strong>POSIX Message Queue</strong> across direction, synchronization, data model, throughput, and key POSIX APIs.</p>",
+    "hint": "Which is bidirectional &amp; fastest (no sync)? Which are byte streams? Which supports priority?",
+    "short_answer": "<strong>Shared Mem:</strong> Bidirectional, <em>no sync</em>, raw bytes, <strong>highest throughput</strong>. <strong>Pipe/FIFO:</strong> 1-way, implicit sync, byte stream. <strong>POSIX Msg Queue:</strong> 1-way, implicit sync, structured + priority.",
+    "explanation": "<table><tr><th>IPC</th><th>Direction</th><th>Synchronization</th><th>Data Model</th><th>Key POSIX APIs</th></tr><tr><td><strong>Shared Memory</strong></td><td>Bidirectional</td><td><strong>None</strong> (explicit needed)</td><td>Raw bytes, random access (<strong>highest throughput</strong>)</td><td><code>shm_open()</code>, <code>ftruncate()</code>, <code>mmap()</code>, <code>shm_unlink()</code></td></tr><tr><td><strong>Pipe</strong></td><td>One-way (parent–child)</td><td>Implicit: blocks when full/empty</td><td>Byte stream</td><td><code>pipe(fd)</code> (<code>fd[0]</code>=R, <code>fd[1]</code>=W), <code>read()</code>, <code>write()</code></td></tr><tr><td><strong>FIFO</strong></td><td>One-way per FIFO (unrelated OK)</td><td>Implicit: <code>open()</code> waits for both ends + 64 KiB full/empty</td><td>Byte stream</td><td><code>mkfifo()</code>, <code>open()</code>, <code>read()</code>, <code>write()</code>, <code>unlink()</code></td></tr><tr><td><strong>POSIX Msg Queue</strong></td><td>One-way per queue</td><td>Implicit; messages queue up</td><td><strong>Structured</strong> whole messages + <strong>priorities</strong></td><td><code>mq_open()</code>, <code>mq_send()</code>, <code>mq_receive()</code>, <code>mq_getattr()</code>, <code>mq_unlink()</code></td></tr></table>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_046",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::high-yield",
+      "topic::memory-layout"
+    ],
+    "question": "<p><strong>C Process Memory Layout:</strong> Order the memory segments of a C process from <strong>Low Memory → High Memory</strong> and map each item to its segment: executable code (<code>main()</code>), initialized global <code>int y = 15;</code>, uninitialized global <code>int x;</code>, <code>malloc()</code>, local variables (<code>int i</code>), and <code>argc</code>/<code>argv</code>.</p>",
+    "hint": "Text sits at low memory; Heap grows upward toward Stack, which grows downward from high memory.",
+    "short_answer": "Low → High: <strong>Text</strong> (<code>main()</code>) → <strong>Initialized Data</strong> (<code>int y = 15</code>) → <strong>Uninitialized Data</strong> (<code>int x</code>) → <strong>Heap ↑</strong> (<code>malloc()</code>) → <strong>Stack ↓</strong> (locals <code>int i</code>) → <strong><code>argc, argv</code></strong>.",
+    "explanation": "<p><strong>Memory Layout (Low → High):</strong></p><ol><li><strong>Text:</strong> Executable machine code (<code>main()</code> instructions)</li><li><strong>Initialized Data:</strong> Initialized globals and statics (<code>int y = 15;</code>)</li><li><strong>Uninitialized Data:</strong> Uninitialized globals and statics (<code>int x;</code>)</li><li><strong>Heap (grows upward ↑):</strong> Runtime dynamic allocations (<code>malloc()</code>)</li><li><strong>Stack (grows downward ↓):</strong> Function call frames and local variables (<code>int i</code>, <code>int *values</code>); limited in size (typically <strong>8 MB</strong> by default on Linux), so deep recursion or oversized local arrays cause <em>stack overflow</em> — allocate large structures on the heap instead</li><li><strong><code>argc, argv</code>:</strong> Command-line arguments at the top of high memory</li></ol>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_098",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::high-yield",
+      "topic::os-intro"
+    ],
+    "question": "<p><strong>CPU Utilization &amp; Multiprogramming Overlap:</strong> State the <strong>CPU Utilization</strong> formula, and explain with a numeric example how multiprogramming increases utilization when processes wait for I/O.</p>",
+    "hint": "Divide busy CPU time by total elapsed time; compare running three processes sequentially (idling on I/O) against interleaving them via multiprogramming.",
+    "short_answer": "<code>CPU Util (%) = (Time CPU was used) / (Total Time)</code>. Running 3 processes (A, B, C) sequentially while waiting on I/O yields <code>15/25 = 60%</code>; interleaving them via multiprogramming finishes the same 15 ms of CPU work in 16 ms (<code>15/16 = 93.75%</code>).",
+    "explanation": "<p><strong>Formula:</strong> <code>CPU Utilization (%) = (Time that CPU was used) / (Total Time)</code>.</p><ul><li><strong>Sequential execution (non-multiprogrammed):</strong> Running 3 processes (A, B, C) one after another leaves the CPU idle during I/O waits (e.g., 15 ms busy out of 25 ms total → <code>15/25 = 60%</code>).</li><li><strong>Multiprogramming (interleaved):</strong> When one process blocks for I/O, the OS switches the CPU to another ready process, compressing idle gaps so the same 15 ms of CPU work finishes in 16 ms total (<code>15/16 = 93.75%</code>).</li></ul>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_099",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::os-intro",
+      "flag::exam-trap"
+    ],
+    "question": "<p><strong>I/O Subsystem — Device Driver vs. Device Controller:</strong> Distinguish a <strong>device driver</strong> from a <strong>device controller</strong> (software vs. hardware and responsibilities), and list the <strong>4 main kernel I/O services</strong>.</p>",
+    "hint": "One is OS software translating syscalls into commands; the other is hardware controlling the device and sending interrupts.",
+    "short_answer": "<strong>Device driver (software):</strong> uniform OS–hardware interface translating OS calls (e.g., <code>read()</code>) into controller commands. <strong>Device controller (hardware):</strong> controls the device and sends <strong>interrupts</strong> to the CPU.<br><strong>4 Kernel I/O Services:</strong> I/O scheduling, buffering &amp; caching, error handling, I/O protection.",
+    "explanation": "<ul><li><strong>Device driver (software):</strong> Kernel software providing a uniform interface between the OS and hardware; translates generic OS operations (e.g., <code>read()</code>) into device-specific controller commands.</li><li><strong>Device controller (hardware):</strong> Hardware unit that receives commands from the driver, operates the physical device, and raises <strong>interrupts</strong> to notify the CPU when operations complete.</li><li><strong>4 Main Kernel I/O Services:</strong> (1) <strong>I/O scheduling</strong> (e.g., disk requests), (2) <strong>buffering &amp; caching</strong> (bridging speed differences), (3) <strong>error handling</strong> (buffer overflow, disk crash, faulty pages), and (4) <strong>I/O protection</strong> (all I/O via system calls; protected ports and memory-mapped I/O).</li></ul>",
+    "exam_trap": "Context switching is NOT one of the 4 kernel I/O services — it belongs to CPU scheduling / process management."
+  },
+  {
+    "id": "m1_101",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::01 OS Intro, Processes & IPC",
+    "topic": "01 · OS Intro, Processes & IPC",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::high-yield",
+      "topic::context-switch"
+    ],
+    "question": "<p><strong>Multitasking &amp; Context-Switch Overhead:</strong><br>(1) Distinguish <strong>preemptive</strong> vs. <strong>cooperative multitasking</strong>.<br>(2) Give <strong>2 ways</strong> to reduce context-switch overhead.</p>",
+    "hint": "Compare time-limit preemption vs. voluntary yield, and hardware state-saving support vs. switch frequency.",
+    "short_answer": "(1) <strong>Preemptive:</strong> OS enforces a time limit (timer interrupt) to switch tasks. <strong>Cooperative:</strong> processes voluntarily relinquish the CPU.<br>(2) <strong>Reduce overhead:</strong> (a) hardware support for saving/restoring processor state, (b) increasing the interval between switches (larger scheduling quantum).",
+    "explanation": "<ul><li><strong>Preemptive multitasking:</strong> Uses a hardware timer/time limit so the OS can forcibly switch the CPU away from a running process.</li><li><strong>Cooperative multitasking:</strong> Relies on running processes voluntarily yielding the CPU (a misbehaving process can monopolize the CPU).</li><li><strong>2 Ways to Reduce Context-Switch Overhead:</strong> (1) <strong>Hardware support</strong> for saving and restoring CPU registers/state (lowering direct cost), and (2) <strong>increasing the interval between switches</strong> (larger scheduling quantum, reducing switch frequency and cold-cache/TLB penalties).</li></ul>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_047",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Single Choice",
+    "source": "2023-01 · Quiz 2",
+    "tags": [
+      "mod::1",
+      "source::exam-2023",
+      "source::quiz-2",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::threads"
+    ],
+    "question": "<p>In which multithreading model: (1) the entire process will block if a single thread makes a blocking system call, and (2) multiple threads are allowed to run in parallel on multiprocessors?</p>",
+    "options": {
+      "A": "1: one-to-one, 2: many-to-one",
+      "B": "1: one-to-one, 2: many-to-many",
+      "C": "1: one-to-many, 2: one-to-one",
+      "D": "1: many-to-one, 2: one-to-one",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p>In <strong>Many-to-One</strong>, all user threads map to a single kernel thread, so one blocking syscall blocks the <strong>entire process</strong> and there is no multicore parallelism. In <strong>One-to-One</strong> (Linux, Windows), each user thread maps to its own kernel thread, allowing true multicore parallelism.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_048",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Select ALL That Apply",
+    "source": "2024-01 · Q6",
+    "tags": [
+      "mod::1",
+      "source::exam-2024",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::threads"
+    ],
+    "question": "<p>Which of the following multithreading model(s) allow(s) multiple threads to run in parallel on multiprocessors?</p>",
+    "options": {
+      "A": "Many-to-One model",
+      "B": "One-to-Many model",
+      "C": "Many-to-Many model",
+      "D": "One-to-One model",
+      "E": ""
+    },
+    "correct": "C,D",
+    "explanation": "<p>Both <strong>Many-to-Many</strong> (<strong>C</strong>) and <strong>One-to-One</strong> (<strong>D</strong>) map user threads onto multiple kernel threads, enabling simultaneous execution across multiple CPU cores. Many-to-One has only 1 kernel thread (no parallelism), and One-to-Many is not a valid model.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_049",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Single Choice",
+    "source": "Mock Exam · 2025-01 · 2025-04 · 2026-01 · 2026-04",
+    "tags": [
+      "mod::1",
+      "source::exam-repeat",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::threads",
+      "flag::exam-trap"
+    ],
+    "question": "<p>Which multithreading model below is <strong>NOT</strong> commonly used for mapping user threads to kernel threads?</p>",
+    "options": {
+      "A": "one-to-one",
+      "B": "one-to-many",
+      "C": "many-to-one",
+      "D": "many-to-many",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>The three standard multithreading models are <strong>Many-to-One</strong>, <strong>One-to-One</strong>, and <strong>Many-to-Many</strong>. <strong>One-to-Many</strong> does not exist as a standard mapping model.</p>",
+    "exam_trap": "Option ordering varies across exams, so verify the model name ('one-to-many' is not a standard mapping model) rather than memorizing the letter."
+  },
+  {
+    "id": "m1_050",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Select ALL That Apply",
+    "source": "2025-04 · 2026-01 · 2026-04",
+    "tags": [
+      "mod::1",
+      "source::exam-repeat",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::threads",
+      "flag::exam-trap"
+    ],
+    "question": "<p>Threads inside one process share many resources. Select all option(s) below that threads <strong>share</strong> inside a process.</p>",
+    "options": {
+      "A": "Code section",
+      "B": "Stack",
+      "C": "Program Counter (PC)",
+      "D": "Registers",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>Threads within the same process <strong>share</strong> the <strong>code (text) section</strong>, data section (globals), heap, open files, and PID. Each thread keeps its own private <strong>stack</strong>, <strong>program counter (PC)</strong>, <strong>register set</strong>, and <strong>TID</strong>.</p>",
+    "exam_trap": "Even in a multi-select ('Select all') format, only one option here (Code section) is shared across threads."
+  },
+  {
+    "id": "m1_051",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Select ALL That Apply",
+    "source": "Midterm · Q3",
+    "tags": [
+      "mod::1",
+      "source::midterm-ht26",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::threads"
+    ],
+    "question": "<p>Which description(s) are correct about threads and the three multithreading models?</p>",
+    "options": {
+      "A": "Threads in a process share the heap, globals, and open files.",
+      "B": "Each thread has its own stack and register set.",
+      "C": "In the many-to-one model, one thread's blocking syscall can block the whole process.",
+      "D": "The one-to-one model enables true parallelism on multicore.",
+      "E": ""
+    },
+    "correct": "A,B,C,D",
+    "explanation": "<p><strong>All four statements are correct</strong>: threads share address-space resources (heap, globals, code, open files) while keeping private execution state (stack, PC, registers, TID); Many-to-One blocks the whole process on a blocking syscall; and One-to-One supports true multicore parallelism.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_052",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Select ALL That Apply",
+    "source": "Midterm · Q4 · Quiz 2",
+    "tags": [
+      "mod::1",
+      "source::midterm-ht26",
+      "source::quiz-2",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::parallelism"
+    ],
+    "question": "<p>Amdahl's law and parallelism are introduced in modeling speedup in parallel applications. Choose all correct answer(s).</p>",
+    "options": {
+      "A": "Concurrency is possible on one core; parallelism needs at least 2 cores.",
+      "B": "If 20% of a program is serial, the maximum speedup is 5×.",
+      "C": "Data parallelism always applies the same operation across data partitions.",
+      "D": "Adding cores always yields speedup.",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<p><strong>A ✓</strong> Concurrency works on 1 core via time-sharing; parallelism requires ≥ 2 cores.<br><strong>B ✓</strong> By Amdahl's Law, maximum speedup as <em>N</em> → ∞ is <code>1 / S = 1 / 0.20 = 5×</code>.<br><strong>C ✓</strong> Data parallelism distributes subsets of the same data across cores with the same operation.<br><strong>D ✗</strong> A 100% serial program (or one dominated by synchronization overhead) gains no speedup from extra cores.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_053",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Code Output",
+    "source": "Midterm · Q17",
+    "tags": [
+      "mod::1",
+      "source::midterm-ht26",
+      "type::code-output",
+      "priority::must-know",
+      "topic::tls"
+    ],
+    "question": "<p>Read the program (<code>__thread</code> indicates Thread-Local Storage):</p><pre><code>int g = 0;\n__thread int t = 0;\n\nvoid *work(void *arg) {\n    int id = *(int *)arg;\n    g += id;\n    t += id;\n    printf(\"id=%d g=%d t=%d\\n\", id, g, t);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t th[3];\n    int ids[3] = {1, 2, 3};\n    for (int i = 0; i &lt; 3; i++) {\n        pthread_create(&amp;th[i], NULL, work, &amp;ids[i]);\n        pthread_join(th[i], NULL);\n    }\n    t += 100;\n    printf(\"main g=%d t=%d\\n\", g, t);\n    return 0;\n}</code></pre><p>(a) Write the exact output.<br>(b) Suppose all three <code>pthread_join</code> calls are moved into a separate loop after all three <code>pthread_create</code> calls. Which parts of the output are no longer guaranteed, and which stay the same? Justify each.</p>",
+    "hint": "g is a shared global; t is per-thread (initialized to 0 for every thread); join inside the loop serializes threads.",
+    "short_answer": "<p><strong>(a) Output:</strong><br><code>id=1 g=1 t=1</code><br><code>id=2 g=3 t=2</code><br><code>id=3 g=6 t=3</code><br><code>main g=6 t=100</code></p><p><strong>(b) No longer guaranteed:</strong> line order of <code>id=1,2,3</code> &amp; all printed values of <code>g</code> (data race/lost updates). <strong>Stays the same:</strong> each thread's <code>id</code> and <code>t</code> (<code>t=1,2,3</code> and <code>main t=100</code>), plus <code>main</code> always prints last (4 lines total).</p>",
+    "explanation": "<p><strong>(a)</strong> Because <code>pthread_join()</code> is inside the loop, threads run strictly in order 1 → 2 → 3. Shared global <code>g</code> accumulates <code>0→1→3→6</code>. Each thread gets its own zero-initialized <code>__thread int t</code>, so workers print <code>t=1, 2, 3</code> and <code>main</code> prints <code>t=100</code>.<br><strong>(b)</strong> Moving joins after creation lets the 3 workers run concurrently: (1) scheduler interleaving makes worker print order nondeterministic; (2) concurrent unsynchronized <code>g += id</code> is a <strong>data race</strong> (non-atomic load-add-store), so intermediate and even final <code>g</code> in <code>main</code> may be &lt; 6 due to lost updates. Conversely, each thread reads its own immutable <code>ids[i]</code> and modifies its private TLS <code>t</code> (zero race), and <code>main</code> joins all workers before printing last.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_054",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Code Output",
+    "source": "Midterm · Q18",
+    "tags": [
+      "mod::1",
+      "source::midterm-ht26",
+      "type::code-output",
+      "priority::must-know",
+      "topic::fork"
+    ],
+    "question": "<p>Read this multithreaded + <code>fork()</code> program:</p><pre><code>int x = 10;\nvoid *add(void *arg) {\n    x += *(int *)arg;\n    return NULL;\n}\nint main(void) {\n    pthread_t t;\n    int five = 5, seven = 7;\n    pthread_create(&amp;t, NULL, add, &amp;five);\n    pthread_join(t, NULL);\n    pid_t pid = fork();\n    if (pid == 0) {\n        pthread_create(&amp;t, NULL, add, &amp;seven);\n        pthread_join(t, NULL);\n        printf(\"child: x=%d\\n\", x);\n        exit(0);\n    }\n    waitpid(pid, NULL, 0);\n    x *= 2;\n    printf(\"parent: x=%d\\n\", x);\n    return 0;\n}</code></pre><p>(a) Write the output.<br>(b) Over the whole run, how many total processes and total threads exist (including each process's main thread)?<br>(c) If the parent did <strong>not</strong> join its first thread before <code>fork()</code>, how many threads would the child start with?</p>",
+    "hint": "Threads share x within a process; fork() isolates parent/child memory and follows POSIX single-thread duplication.",
+    "short_answer": "(a) <code>child: x=22</code> then <code>parent: x=30</code>.<br>(b) <strong>2 processes</strong>, <strong>4 threads</strong> total.<br>(c) <strong>1 thread</strong> (only the thread calling <code>fork()</code>).",
+    "explanation": "<p><strong>(a)</strong> Parent runs and joins <code>add(&amp;five)</code> → <code>x = 15</code>. Then <code>fork()</code> copies <code>x = 15</code> into the child's separate address space. Child runs and joins <code>add(&amp;seven)</code> → <code>x = 22</code>, prints <code>child: x=22</code>, and exits. Parent returns from <code>waitpid()</code>, computes <code>x *= 2</code> (<code>15 × 2 = 30</code>), and prints <code>parent: x=30</code>.<br><strong>(b)</strong> <strong>2 processes</strong> (parent + child) and <strong>4 threads</strong> (parent main + parent <code>add(&amp;five)</code> + child main + child <code>add(&amp;seven)</code>).<br><strong>(c)</strong> Under <strong>POSIX <code>fork()</code></strong> semantics, only the <strong>calling thread</strong> is duplicated in the child process → child starts with <strong>1 thread</strong>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_055",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Code Output",
+    "source": "Quiz 2 · Q1 · Q4 · Q5",
+    "tags": [
+      "mod::1",
+      "source::quiz-2",
+      "type::code-output",
+      "priority::must-know",
+      "topic::threads"
+    ],
+    "question": "<p>Given the C program below (shown with <code>N = 13</code>; also consider the variant <code>N = 8</code>):</p><pre><code>#define N 13\nint value = 0;\n\nvoid *thread_func(void *param) {\n    value++;\n    pthread_exit(0);\n}\n\nint main(int argc, char *argv[]) {\n    pid_t pid;\n    pthread_t tid;\n    pthread_attr_t attr;\n\n    pid = fork();\n    if (pid == 0) {\n        pthread_attr_init(&amp;attr);\n        for (int i = 0; i &lt; N; i++) {\n            pthread_create(&amp;tid, &amp;attr, thread_func, NULL);\n            pthread_join(tid, NULL);\n        }\n        printf(\"CHILD: value = %d\\n\", value);\n    } else if (pid &gt; 0) {\n        wait(NULL);\n        printf(\"PARENT: value = %d\\n\", value);\n    }\n    return 0;\n}</code></pre><p>(1) What are the exact values printed for <code>CHILD: value = ?</code> and <code>PARENT: value = ?</code> (for <code>N = 13</code>, and for <code>N = 8</code>)?<br>(2) What happens if <code>pthread_join()</code> is moved into a <strong>second loop</strong> after creating all <code>N</code> threads?</p>",
+    "hint": "Check whether pthread_join() is inside or outside the creation loop, and remember fork() isolates parent/child memory.",
+    "short_answer": "(1) <strong><code>CHILD: value = 13</code></strong> (or <strong><code>8</code></strong> when <code>N = 8</code>); <strong><code>PARENT: value = 0</code></strong>.<br>(2) Moving <code>pthread_join()</code> after the loop makes <code>CHILD</code> <strong>nondeterministic</strong> (<code>1 ≤ value ≤ N</code>, data race / lost updates); <code>PARENT</code> is still <strong><code>0</code></strong>.",
+    "explanation": "<p><strong>(1) Sequential (join inside loop):</strong> Each iteration creates one thread and immediately blocks on <code>pthread_join()</code> before starting the next. With no concurrency, the result is deterministic: <code>value = N</code> (<code>13</code> for <code>N = 13</code>, or <code>8</code> for <code>N = 8</code>). Because <code>fork()</code> gives the parent an isolated address space (CoW), the parent's <code>value</code> stays <strong><code>0</code></strong>.<br><strong>(2) Concurrent (join in a second loop):</strong> All <code>N</code> threads concurrently execute non-atomic <code>value++</code> (load → add 1 → store), creating a <strong>data race</strong> with possible lost updates (<code>1 ≤ value ≤ N</code>). The parent's copy still remains <strong><code>0</code></strong>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_056",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Single Choice",
+    "source": "Quiz 2 · Q3",
+    "tags": [
+      "mod::1",
+      "source::quiz-2",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::parallelism"
+    ],
+    "question": "<p>Which type of parallelism distributes subsets of the <strong>same data</strong> across multiple cores, performing the <strong>same operation</strong> on each subset?</p>",
+    "options": {
+      "A": "Process parallelism",
+      "B": "Task parallelism",
+      "C": "Model parallelism",
+      "D": "Data parallelism",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p><strong>Data parallelism</strong> splits the same dataset across cores and runs the <em>same operation</em> on each chunk. <strong>Task parallelism</strong> distributes threads across cores where each performs a <em>unique operation</em> (e.g., <code>Max()</code>, <code>Min()</code>, <code>Avg()</code>, <code>Sum()</code>).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_057",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Single Choice",
+    "source": "Quiz 2 · Q7",
+    "tags": [
+      "mod::1",
+      "source::quiz-2",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::parallelism"
+    ],
+    "question": "<p>What is the difference between <strong>concurrency</strong> and <strong>parallelism</strong>?</p>",
+    "options": {
+      "A": "Concurrency and parallelism are the same concepts.",
+      "B": "Concurrency is supported only on multi-core systems, while parallelism is supported on single-core systems.",
+      "C": "Concurrency allows tasks to make progress without simultaneous execution, while parallelism is performing multiple tasks simultaneously.",
+      "D": "Concurrency is performing multiple tasks simultaneously, while parallelism allows tasks to make progress without simultaneous execution.",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><strong>Concurrency</strong> supports more than one task making progress over an interval (possible on a single core via interleaving/time-sharing). <strong>Parallelism</strong> executes multiple tasks at the exact same instant (requires ≥ 2 cores).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_058",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Single Choice",
+    "source": "Quiz 2 · Q8 · Q9",
+    "tags": [
+      "mod::1",
+      "source::quiz-2",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::threads"
+    ],
+    "question": "<p>Which of the following is <strong>NOT</strong> a benefit of using threads?</p>",
+    "options": {
+      "A": "Resource isolation",
+      "B": "Lower overhead for context switching",
+      "C": "Reduced memory overhead",
+      "D": "Scalability",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>Threads inside one process <strong>share</strong> memory (heap, globals, code, files), so they do <strong>not</strong> provide <strong>resource isolation</strong> (processes provide isolation). The four benefits of threads are: (1) <strong>Responsiveness</strong>, (2) <strong>Resource sharing</strong>, (3) <strong>Economy</strong> (lower creation, switching, and memory overhead), and (4) <strong>Scalability</strong> (improving concurrency and exploiting multiple cores).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_059",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::threads"
+    ],
+    "question": "<p>If a parent thread creates short-lived worker threads with <code>pthread_create()</code> and does <strong>not</strong> need their return values, what should it do to ensure their thread resources are released promptly upon termination?</p>",
+    "options": {
+      "A": "Nothing; the OS automatically frees all thread resources as soon as <code>pthread_exit()</code> is called.",
+      "B": "Call <code>pthread_cancel()</code> immediately after <code>pthread_create()</code>.",
+      "C": "Call <code>pthread_detach()</code> (or <code>pthread_join()</code>) for each created thread.",
+      "D": "Call <code>wait(NULL)</code> in the main thread.",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>The master thread <strong>must</strong> call either <code>pthread_join()</code> (if it wants the return value or synchronization) or <code>pthread_detach()</code> (so resources are freed automatically on exit) for every created thread; otherwise thread resources remain uncollected until the entire process terminates.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_060",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::threads"
+    ],
+    "question": "<p>Select <strong>all</strong> correct statements about concurrency, parallelism, and Linux thread identity:</p>",
+    "options": {
+      "A": "Concurrency without parallelism is possible on a single-core CPU via time-sharing.",
+      "B": "Parallelism without concurrency is possible on a multi-core CPU.",
+      "C": "In a multithreaded Linux process, all threads share the same PID but each has a distinct kernel TID returned by <code>gettid()</code>.",
+      "D": "Task parallelism assigns threads on different cores to perform unique operations (e.g., <code>Max()</code>, <code>Min()</code>, <code>Avg()</code>, <code>Sum()</code>).",
+      "E": ""
+    },
+    "correct": "A,C,D",
+    "explanation": "<p><strong>A ✓</strong> Single-core time-sharing achieves concurrency without parallelism.<br><strong>B ✗</strong> Parallelism implies simultaneous progress on multiple tasks, so parallelism without concurrency is not possible.<br><strong>C ✓</strong> All threads in a Linux process share one PID but have unique kernel TIDs (<code>gettid()</code>, visible in <code>top -H</code> / <code>ps -L</code>).<br><strong>D ✓</strong> Task parallelism assigns unique operations across cores.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_061",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Select ALL That Apply",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::threads"
+    ],
+    "question": "<p>Select <strong>all</strong> correct statements about threading issues in POSIX/Linux:</p>",
+    "options": {
+      "A": "Under POSIX, calling <code>fork()</code> in a multithreaded process duplicates only the calling thread in the child process.",
+      "B": "Calling <code>exec()</code> in a multithreaded process replaces the entire process, including all threads.",
+      "C": "Thread-Local Storage (<code>__thread</code> in C/C++, stored in <code>.tdata</code>/<code>.tbss</code>) gives each thread its own copy of a variable that persists across function invocations.",
+      "D": "Synchronous signals such as <code>SIGSEGV</code> are generated by external hardware events like pressing <code>Ctrl-C</code>.",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<p><strong>A ✓</strong> POSIX <code>fork()</code> clones only the calling thread.<br><strong>B ✓</strong> <code>exec()</code> replaces the whole process including all threads.<br><strong>C ✓</strong> TLS (<code>__thread</code>, placed in per-thread <code>.tdata</code>/<code>.tbss</code> sections) provides private per-thread variables that outlive single function calls (ideal for thread pools).<br><strong>D ✗</strong> <code>SIGSEGV</code> (11) and <code>SIGILL</code> (4) are <strong>synchronous</strong> (caused by the process itself), whereas <code>SIGINT</code> (2, Ctrl-C) and <code>SIGKILL</code> (9) are <strong>asynchronous</strong> (external).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_062",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Calculation",
+    "source": "Quiz 2 · Q10",
+    "tags": [
+      "mod::1",
+      "source::quiz-2",
+      "type::calculation",
+      "priority::must-know",
+      "topic::parallelism"
+    ],
+    "question": "<p><strong>Amdahl's Law:</strong></p><ol><li>A program is <strong>10% serial</strong>. What is the maximum speedup on infinitely many cores?</li><li>A program has a <strong>20% serial fraction</strong> (<em>S</em> = 0.20). Compute the maximum speedup on <strong>8 cores</strong> and as <em>N</em> → ∞.</li></ol>",
+    "hint": "Speedup(N) ≤ 1 / (S + (1 − S)/N); as N → ∞, Speedup → 1 / S.",
+    "short_answer": "(1) <strong>10×</strong> (1 / 0.10).<br>(2) On 8 cores: <strong>3.33×</strong> (10/3); on ∞ cores: <strong>5×</strong> (1 / 0.20).",
+    "explanation": "<p>Formula: <code>Speedup(N) ≤ 1 / (S + (1 − S) / N)</code>, where <em>S</em> is the serial fraction and <em>N</em> is the core count.</p><p>1. For <em>S</em> = 0.10, <em>N</em> → ∞: <code>1 / 0.10 = 10×</code>.<br>2. For <em>S</em> = 0.20, <em>N</em> = 8: <code>1 / (0.20 + 0.80 / 8) = 1 / (0.20 + 0.10) = 1 / 0.30 ≈ 3.33×</code>; as <em>N</em> → ∞: <code>1 / 0.20 = 5×</code>.<br><em>Reference ceilings:</em> S = 5% → 20×; S = 25% → 4×; S = 50% → 2× (the serial fraction sets the asymptotic ceiling, not the core count).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_063",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Code Output",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::code-output",
+      "priority::must-know",
+      "topic::threads",
+      "flag::exam-trap"
+    ],
+    "question": "<p>Assume Thread 1 and Thread 2 are scheduled on two separate CPUs and start at the exact same time. <strong>At which timestamp will Thread 2 exit?</strong></p><pre><code>void *thread_func1(void *param) {\n    int time_stamp = 0;\n    while (1) {\n        printf(\"Thread 1: timestamp %d \\n\", time_stamp);\n        sleep(4);\n        time_stamp += 4;\n        if (time_stamp &gt; 4) {\n            pthread_cancel(target_thread);\n            pthread_exit(NULL);\n        }\n    }\n}\n\nvoid *thread_func2(void *param) {\n    int time_stamp = 0;\n    target_thread = pthread_self();\n    while (1) {\n        printf(\"Thread 2: timestamp %d \\n\", time_stamp);\n        sleep(1);\n        time_stamp++;\n    }\n}</code></pre>",
+    "hint": "Check the strict inequality (time_stamp > 4) in Thread 1 carefully.",
+    "short_answer": "<strong><code>timestamp = 8</code></strong> (after Thread 1 completes two 4-second sleeps).",
+    "explanation": "<p><strong>Trace:</strong></p><ul><li>At <code>t = 0</code>: Thread 1 prints <code>0</code> and calls <code>sleep(4)</code>; Thread 2 starts incrementing every 1 s.</li><li>At <code>t = 4</code>: Thread 1 wakes up and sets <code>time_stamp = 4</code>. Because <code>4 &gt; 4</code> is <strong>false</strong>, it does not cancel yet; it prints <code>4</code> and calls <code>sleep(4)</code> again.</li><li>At <code>t = 8</code>: Thread 1 wakes up and sets <code>time_stamp = 8</code>. Now <code>8 &gt; 4</code> is <strong>true</strong>, so it calls <code>pthread_cancel(target_thread)</code> and exits. Under <strong>deferred cancellation</strong> (<code>PTHREAD_CANCEL_DEFERRED</code>), Thread 2 periodically checks for cancellation and exits at <strong><code>timestamp = 8</code></strong>.</li></ul>",
+    "exam_trap": "Pay close attention to strict '>' versus '>='. At t = 4, 'time_stamp > 4' is still false, so cancellation fires at t = 8 rather than t = 4. Note the two cancellation modes: PTHREAD_CANCEL_ASYNCHRONOUS (immediate) and PTHREAD_CANCEL_DEFERRED (periodically checks whether it should be cancelled)."
+  },
+  {
+    "id": "m1_064",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::high-yield",
+      "topic::threads"
+    ],
+    "question": "<p><strong>Thread Pools:</strong> How does a <strong>thread pool</strong> work, and what are its <strong>two main benefits</strong> compared to creating a new thread per request?</p>",
+    "hint": "Think about per-request creation overhead and controlling total concurrency.",
+    "short_answer": "Pre-creates a pool of worker threads awaiting work: (1) <strong>faster request servicing</strong> (avoids creating a new thread each time) and (2) <strong>bounds the maximum number of threads</strong> in the application.",
+    "explanation": "<p>A <strong>thread pool</strong> creates a number of worker threads at startup and places them in a pool waiting for work. When a request arrives, an available worker executes it and returns to the pool upon completion.</p><ul><li><strong>Slightly faster servicing:</strong> Reusing an existing thread avoids per-request thread-creation latency.</li><li><strong>Bounded thread count:</strong> Caps the maximum number of threads so the application does not exhaust memory or CPU resources.</li><li><strong>TLS synergy:</strong> Thread-Local Storage (<code>__thread</code>) is especially useful in thread pools where the application does not control thread creation.</li></ul>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_102",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::threads"
+    ],
+    "question": "<p><strong>POSIX/Linux Signals:</strong><br>(1) Distinguish <strong>synchronous</strong> vs. <strong>asynchronous</strong> signals and give two examples of each.<br>(2) Compare the process-level vs. thread-level calls for <strong>sending</strong> and <strong>masking</strong> signals.</p>",
+    "hint": "Synchronous = caused by the running process itself; Asynchronous = external event. Compare kill/sigprocmask vs. pthread_*.",
+    "short_answer": "(1) <strong>Synchronous:</strong> <code>SIGSEGV</code> (11), <code>SIGILL</code> (4). <strong>Asynchronous:</strong> <code>SIGINT</code> (2, Ctrl-C), <code>SIGKILL</code> (9).<br>(2) <strong>Send:</strong> <code>kill(pid, sig)</code> vs. <code>pthread_kill(thread, sig)</code>. <strong>Mask:</strong> <code>sigprocmask()</code> vs. <code>pthread_sigmask()</code>.",
+    "explanation": "<ul><li><strong>Synchronous signals:</strong> Delivered to the same process/thread that caused the error — e.g., <code>SIGSEGV</code> (11, invalid memory reference) and <code>SIGILL</code> (4, illegal instruction).</li><li><strong>Asynchronous signals:</strong> Generated by events external to the running process — e.g., <code>SIGINT</code> (2, Ctrl-C) and <code>SIGKILL</code> (9, immediate termination).</li><li><strong>Sending signals (<code>&lt;signal.h&gt;</code>):</strong> <code>kill(pid_t pid, int sig)</code> targets a process; <code>pthread_kill(pthread_t thread, int sig)</code> targets a specific thread.</li><li><strong>Masking signals:</strong> <code>sigprocmask()</code> sets the signal mask at process level; <code>pthread_sigmask()</code> sets the per-thread signal mask.</li></ul>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_103",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::threads"
+    ],
+    "question": "<p><strong>Multithreaded Signal Delivery &amp; Thread Cancellation:</strong><br>(1) List the <strong>4 options</strong> for delivering a signal in a multithreaded process.<br>(2) Compare <strong>deferred</strong> (<code>PTHREAD_CANCEL_DEFERRED</code>) vs. <strong>asynchronous</strong> (<code>PTHREAD_CANCEL_ASYNCHRONOUS</code>) thread cancellation.</p>",
+    "hint": "Think about which thread(s) may receive a signal, and immediate termination vs. periodic checking for cancellation.",
+    "short_answer": "(1) Deliver to: (a) the thread to which the signal applies, (b) every thread, (c) certain threads, or (d) a dedicated signal-handling thread.<br>(2) <strong>Deferred:</strong> allows the target thread to periodically check whether it should be cancelled. <strong>Asynchronous:</strong> terminates the target thread immediately.",
+    "explanation": "<p><strong>4 Multithreaded Signal Delivery Options:</strong></p><ol><li>Deliver the signal to the <strong>thread to which the signal applies</strong> (e.g., synchronous <code>SIGSEGV</code>).</li><li>Deliver the signal to <strong>every thread</strong> in the process.</li><li>Deliver the signal to <strong>certain threads</strong> in the process (respecting per-thread masks).</li><li>Assign a <strong>specific dedicated thread</strong> to receive all signals for the process.</li></ol><p><strong>Thread Cancellation (<code>pthread_setcanceltype()</code>):</strong></p><ul><li><code>PTHREAD_CANCEL_DEFERRED</code>: Allows the target thread to periodically check whether it should be cancelled.</li><li><code>PTHREAD_CANCEL_ASYNCHRONOUS</code>: Terminates the target thread immediately.</li></ul>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_065",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "2023-01 · Quiz 3",
+    "tags": [
+      "mod::1",
+      "source::exam-2023",
+      "source::quiz-3",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>Which scheduling algorithm associates each process with the length of its next CPU burst (and executes the process with the smallest burst time first)?</p>",
+    "options": {
+      "A": "First-Come, First-Served (FCFS) scheduling",
+      "B": "Shortest-Job-First (SJF) scheduling",
+      "C": "Priority scheduling",
+      "D": "Round-Robin (RR) scheduling",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p><strong>Shortest-Job-First (SJF)</strong> schedules processes based on the length of their next CPU burst, selecting the smallest burst first.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_066",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "2023-01 · Q7",
+    "tags": [
+      "mod::1",
+      "source::exam-2023",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::scheduling"
+    ],
+    "question": "<p>Whenever the CPU becomes idle, the OS must select one of the processes in the <code>_____</code> to be executed.</p>",
+    "options": {
+      "A": "ready queue",
+      "B": "execution queue",
+      "C": "process queue",
+      "D": "waiting queue",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p>The CPU scheduler picks the next runnable process from the <strong>ready queue</strong> (processes resident in main memory in the <code>ready</code> state).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_067",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Select ALL That Apply",
+    "source": "2024-01 · Q11",
+    "tags": [
+      "mod::1",
+      "source::exam-2024",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>CPU-scheduling decisions may take place under which of the following circumstances?</p>",
+    "options": {
+      "A": "When a process switches from the running state to the waiting state.",
+      "B": "When a process switches from the running state to the ready state.",
+      "C": "When a process switches from the waiting state to the ready state.",
+      "D": "When a process terminates.",
+      "E": ""
+    },
+    "correct": "A,B,C,D",
+    "explanation": "<p>All four transitions trigger scheduling decisions: <strong>A &amp; D</strong> require no choice (a forced switch in <strong>nonpreemptive</strong> scheduling), whereas <strong>B &amp; C</strong> involve preempting or selecting among runnable jobs (<strong>preemptive</strong> scheduling).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_068",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "2024-01 · Q12",
+    "tags": [
+      "mod::1",
+      "source::exam-2024",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>When designing a CPU scheduling algorithm, it is desirable to:</p>",
+    "options": {
+      "A": "minimize CPU utilization and throughput, and maximize turnaround time, waiting time, and response time.",
+      "B": "maximize CPU utilization and throughput, and minimize turnaround time, waiting time, and response time.",
+      "C": "maximize CPU utilization and turnaround time, and minimize throughput, waiting time, and response time.",
+      "D": "minimize waiting time and throughput, and maximize turnaround time, CPU utilization, and response time.",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p><strong>System metrics (maximize):</strong> CPU utilization and throughput.<br><strong>Per-process metrics (minimize):</strong> turnaround time, waiting time, and response time.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_069",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "2024-01 · Q13",
+    "tags": [
+      "mod::1",
+      "source::exam-2024",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::scheduling"
+    ],
+    "question": "<p>In which of the following scheduling algorithms is the average waiting time for processes to start execution often quite long?</p>",
+    "options": {
+      "A": "Shortest-Job-First",
+      "B": "Shortest-Remaining-Time-First",
+      "C": "First-Come, First-Served",
+      "D": "Priority",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><strong>FCFS</strong> suffers from the <strong>convoy effect</strong>: if one long CPU-bound process arrives first, all shorter processes wait behind it, causing very high average waiting time (for example, scheduling short jobs ahead of a long job can drop average waiting time from 17 to 3).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_070",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "Mock Exam · Sec 1 Q3",
+    "tags": [
+      "mod::1",
+      "source::exam-mock",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>When evaluating CPU scheduling algorithms, which description below best matches <strong>Turnaround Time</strong>?</p>",
+    "options": {
+      "A": "The time spent in the waiting queue",
+      "B": "The time from arrival till completion",
+      "C": "The time from arrival till initial response",
+      "D": "The number of jobs during a period",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p><strong>Turnaround Time</strong> = <code>T<sub>completion</sub> − T<sub>arrival</sub></code> (<strong>B</strong>). Distractors: A = Waiting Time (in ready queue), C = Response Time, D = Throughput.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_071",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "2025-01 · 2025-04 · 2026-01 · 2026-04",
+    "tags": [
+      "mod::1",
+      "source::exam-repeat",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>When evaluating CPU scheduling algorithms, which description below best matches the definition of <strong>throughput</strong>?</p>",
+    "options": {
+      "A": "The time spent in the waiting queue",
+      "B": "The time from arrival till completion",
+      "C": "The time from arrival till initial response",
+      "D": "The number of jobs during a period",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p><strong>Throughput</strong> is the number of completed processes per unit time (<code># completed jobs / makespan</code>).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_072",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Select ALL That Apply",
+    "source": "2025-04 · 2026-04",
+    "tags": [
+      "mod::1",
+      "source::exam-repeat",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>Scheduling can be either <em>preemptive</em> or <em>nonpreemptive</em>. Which option(s) below are correct for <strong>nonpreemptive</strong> scheduling?</p>",
+    "options": {
+      "A": "When a CPU is allocated to a process, the process keeps the CPU until it terminates.",
+      "B": "When a CPU is allocated to a process, the process keeps the CPU until it switches from the running state to the waiting state.",
+      "C": "When a CPU is allocated to a process, the process may switch from the running state to the ready state.",
+      "D": "None",
+      "E": ""
+    },
+    "correct": "A,B",
+    "explanation": "<p>Under <strong>nonpreemptive</strong> scheduling, a running process holds the CPU until it either <strong>terminates</strong> (<strong>A</strong>) or voluntarily blocks by switching <strong>running → waiting</strong> (<strong>B</strong>). Forcible preemption (<code>running → ready</code>, <strong>C</strong>) occurs only in <em>preemptive</em> scheduling.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_073",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "2026-01 · Sec 1 Q6",
+    "tags": [
+      "mod::1",
+      "source::exam-2026",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>Which scheduling algorithm most likely suffers from <strong>starvation</strong>?</p>",
+    "options": {
+      "A": "Shortest Job First (SJF)",
+      "B": "FCFS",
+      "C": "Round Robin",
+      "D": "Multilevel Queue Scheduling",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p><strong>SJF</strong> (and SRTF) can starve long jobs indefinitely if shorter jobs continually arrive. FCFS and Round Robin are starvation-free, and multilevel queue/feedback scheduling avoids starvation when configured with appropriate inter-queue policies or aging.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_074",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "2026-04 · Sec 1 Q6",
+    "tags": [
+      "mod::1",
+      "source::exam-2026",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>Which scheduling algorithm most likely suffers from <strong>starvation</strong>?</p>",
+    "options": {
+      "A": "Multilevel Queue Scheduling",
+      "B": "FCFS",
+      "C": "Round Robin",
+      "D": "Priority Scheduling",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p><strong>Priority Scheduling</strong> can starve low-priority processes indefinitely when higher-priority processes continually arrive. The standard solution is <strong>aging</strong> (gradually increasing the priority of long-waiting processes). Together with Priority Scheduling, <strong>SJF</strong> and <strong>SRTF</strong> are the classic starvation-prone algorithms.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_075",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Calculation",
+    "source": "Mock Exam · Sec 4 Q1",
+    "tags": [
+      "mod::1",
+      "source::exam-mock",
+      "type::calculation",
+      "priority::high-yield",
+      "topic::scheduling",
+      "flag::exam-trap"
+    ],
+    "question": "<p>Using <strong>Round-Robin (quantum = 2)</strong>, draw the Gantt chart and calculate the average <strong>turnaround time (TAT)</strong> and <strong>waiting time (WT)</strong>:</p><table><tr><th>Process</th><th>Arrival Time</th><th>Burst Time</th><th>Priority</th></tr><tr><td>P1</td><td>0</td><td>8</td><td>High</td></tr><tr><td>P2</td><td>2</td><td>3</td><td>Medium</td></tr><tr><td>P3</td><td>2</td><td>2</td><td>Medium</td></tr><tr><td>P4</td><td>4</td><td>1</td><td>Low</td></tr></table>",
+    "hint": "Ignore Priority in Round Robin. Track the FIFO ready queue at every quantum expiry.",
+    "short_answer": "<strong>Strict FIFO RR:</strong> <strong>Avg TAT = 7.75</strong> (31/4), <strong>Avg WT = 4.25</strong> (17/4)<br>Gantt: <code>P1[0–2] → P2[2–4] → P3[4–6] → P1[6–8] → P4[8–9] → P2[9–10] → P1[10–14]</code>",
+    "explanation": "<p><strong>Strict FIFO Queue Trace (new arrivals at <code>t</code> enqueued before preempted job):</strong></p><ul><li><code>0–2</code>: P1 runs (rem 6); P2, P3 arrive at 2 → queue <code>[P2, P3, P1]</code></li><li><code>2–4</code>: P2 runs (rem 1); P4 arrives at 4 → queue <code>[P3, P1, P4, P2]</code></li><li><code>4–6</code>: P3 finishes (CT=6) → queue <code>[P1, P4, P2]</code></li><li><code>6–8</code>: P1 runs (rem 4) → queue <code>[P4, P2, P1]</code></li><li><code>8–9</code>: P4 finishes (CT=9); <code>9–10</code>: P2 finishes (CT=10); <code>10–14</code>: P1 finishes (CT=14).</li></ul><p>TAT (<code>CT − AT</code>): P1=14, P2=8, P3=4, P4=5 → <strong>Avg TAT = 31/4 = 7.75</strong>.<br>WT (<code>TAT − BT</code>): P1=6, P2=5, P3=2, P4=4 → <strong>Avg WT = 17/4 = 4.25</strong>.</p>",
+    "exam_trap": "Always maintain a strict FIFO ready queue when tracing Round Robin (yielding Avg TAT = 7.75 and Avg WT = 4.25 here). Enqueuing a newly arrived job out of order or mis-summing turnaround times is a common error."
+  },
+  {
+    "id": "m1_076",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Calculation",
+    "source": "2025-01 · 2025-04 · Sec 4 Q1",
+    "tags": [
+      "mod::1",
+      "source::exam-repeat",
+      "source::exam-2025",
+      "type::calculation",
+      "priority::must-know",
+      "topic::scheduling",
+      "flag::exam-trap"
+    ],
+    "question": "<p>Given the following processes, construct the Gantt chart and compute <strong>Avg TAT</strong> and <strong>Avg WT</strong> for:<br>(1) <strong>Preemptive Priority Scheduling</strong> (FCFS tie-break)<br>(2) <strong>Round-Robin (quantum = 2)</strong></p><table><tr><th>Process</th><th>Arrival Time</th><th>Burst Time</th><th>Priority</th></tr><tr><td>P1</td><td>0</td><td>8</td><td>medium</td></tr><tr><td>P2</td><td>1</td><td>6</td><td>high</td></tr><tr><td>P3</td><td>2</td><td>2</td><td>medium</td></tr><tr><td>P4</td><td>4</td><td>5</td><td>low</td></tr></table>",
+    "hint": "In (1), P2 preempts P1 at t=1; at t=7 P1 &amp; P3 tie on medium priority (P1 arrived earlier). In (2), ignore Priority.",
+    "short_answer": "(1) <strong>Preempt Priority:</strong> <strong>Avg TAT = 12.75</strong>, <strong>Avg WT = 7.50</strong><br>(2) <strong>RR (q=2):</strong> <strong>Avg TAT = 14.50</strong>, <strong>Avg WT = 9.25</strong>",
+    "explanation": "<p><strong>(1) Preemptive Priority (FCFS tie-break):</strong><br>Gantt: <code>P1[0–1] → P2[1–7] → P1[7–14] → P3[14–16] → P4[16–21]</code>.<br>CT: P1=14, P2=7, P3=16, P4=21 → TAT: 14, 6, 14, 17 → <strong>Avg TAT = 51/4 = 12.75</strong>.<br>WT: 6, 0, 12, 12 → <strong>Avg WT = 30/4 = 7.50</strong>.</p><p><strong>(2) Round-Robin (q = 2):</strong><br>Gantt (arrivals first): <code>P1[0–2] → P2[2–4] → P3[4–6] → P1[6–8] → P4[8–10] → P2[10–12] → P1[12–14] → P4[14–16] → P2[16–18] → P1[18–20] → P4[20–21]</code>.<br>CT: P1=20, P2=18, P3=6, P4=21 → TAT: 20, 17, 4, 17 → <strong>Avg TAT = 58/4 = 14.50</strong>.<br>WT: 12, 11, 2, 12 → <strong>Avg WT = 37/4 = 9.25</strong>.</p>",
+    "exam_trap": "In (1), breaking the t = 7 medium-priority tie by running P3 before P1 yields Avg TAT = 11.50 and Avg WT = 6.25, so state the tie-breaking rule explicitly. In (2), both arrival-first and preempted-first tie-breaking yield Avg TAT = 14.50 and Avg WT = 9.25."
+  },
+  {
+    "id": "m1_077",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Calculation",
+    "source": "2026-01 · Sec 3 Q7",
+    "tags": [
+      "mod::1",
+      "source::exam-2026",
+      "type::calculation",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>Assume <strong>Preemptive Shortest Remaining Time First (SRTF)</strong> scheduling is used. Complete the Gantt chart and calculate the <strong>average turnaround time</strong>:</p><table><tr><th>Process</th><th>Arrival Time</th><th>Burst Time</th><th>Priority</th></tr><tr><td>P1</td><td>0</td><td>8</td><td>medium</td></tr><tr><td>P2</td><td>1</td><td>6</td><td>high</td></tr><tr><td>P3</td><td>2</td><td>2</td><td>medium</td></tr><tr><td>P4</td><td>4</td><td>5</td><td>low</td></tr></table>",
+    "hint": "At every arrival, compare the remaining burst time of the running job against the newly arrived job (ignore Priority).",
+    "short_answer": "<strong>Avg TAT = 10.25</strong> (41/4; Avg WT = 5.0)<br>Gantt: <code>P1[0–1] → P2[1–2] → P3[2–4] → P2[4–9] → P4[9–14] → P1[14–21]</code>",
+    "explanation": "<ul><li><code>t=0</code>: P1 starts (rem 8).</li><li><code>t=1</code>: P2 arrives (6 &lt; P1's rem 7) → P2 preempts P1.</li><li><code>t=2</code>: P3 arrives (2 &lt; P2's rem 5) → P3 preempts P2 and finishes at <code>t=4</code>.</li><li><code>t=4</code>: P4 arrives (5). Ready remaining times: P2=5, P4=5, P1=7 → P2 runs first (arrived earlier) <code>[4–9]</code>.</li><li><code>t=9</code>: P4 (5 &lt; 7) runs <code>[9–14]</code>; finally P1 finishes <code>[14–21]</code>.</li></ul><p>TAT (<code>CT − AT</code>): P1 = 21−0 = 21, P2 = 9−1 = 8, P3 = 4−2 = 2, P4 = 14−4 = 10 → <strong>Avg TAT = (21 + 8 + 2 + 10)/4 = 41/4 = 10.25</strong> (Avg WT = 20/4 = 5.0).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_078",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Calculation",
+    "source": "2026-04 · Sec 3 Q7",
+    "tags": [
+      "mod::1",
+      "source::exam-2026",
+      "type::calculation",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>Assume <strong>Non-Preemptive Priority Scheduling</strong> is used. Complete the Gantt chart and calculate the <strong>average turnaround time</strong>:</p><table><tr><th>Process</th><th>Arrival Time</th><th>Burst Time</th><th>Priority</th></tr><tr><td>P1</td><td>0</td><td>8</td><td>medium</td></tr><tr><td>P2</td><td>1</td><td>6</td><td>high</td></tr><tr><td>P3</td><td>2</td><td>2</td><td>medium</td></tr><tr><td>P4</td><td>4</td><td>5</td><td>low</td></tr></table>",
+    "hint": "Non-preemptive means once P1 starts at t = 0, it runs to completion before any new scheduling decision is made.",
+    "short_answer": "<strong>Avg TAT = 13.0</strong> (52/4; Avg WT = 7.75)<br>Gantt: <code>P1[0–8] → P2[8–14] → P3[14–16] → P4[16–21]</code>",
+    "explanation": "<p>Because scheduling is <strong>non-preemptive</strong>, P1 arrives alone at <code>t=0</code> and runs uninterrupted for its full burst <code>[0–8]</code>, even though high-priority P2 arrives at <code>t=1</code>. At <code>t=8</code>, P2, P3, and P4 are all waiting, so they execute strictly by priority: P2 (high) <code>[8–14]</code> → P3 (medium) <code>[14–16]</code> → P4 (low) <code>[16–21]</code>.</p><p>TAT (<code>CT − AT</code>): P1 = 8, P2 = 14−1 = 13, P3 = 16−2 = 14, P4 = 21−4 = 17 → <strong>Avg TAT = (8 + 13 + 14 + 17)/4 = 52/4 = 13.0</strong> (Avg WT = 31/4 = 7.75).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_079",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Select ALL That Apply",
+    "source": "Midterm · Q5",
+    "tags": [
+      "mod::1",
+      "source::midterm-ht26",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>In CPU scheduling, different algorithms are introduced. Choose all correct answer(s).</p>",
+    "options": {
+      "A": "FCFS can cause the convoy effect.",
+      "B": "SJF minimizes average waiting time for a set of ready jobs.",
+      "C": "SRTF is the preemptive version of SJF.",
+      "D": "A smaller RR time quantum reduces the number of context switches.",
+      "E": ""
+    },
+    "correct": "A,B,C",
+    "explanation": "<p><strong>A ✓</strong> A long head job delays short jobs behind it in FCFS.<br><strong>B ✓</strong> SJF is provably optimal for minimum average waiting time.<br><strong>C ✓</strong> SRTF is preemptive SJF.<br><strong>D ✗</strong> A smaller RR quantum causes <em>more</em> frequent timer interrupts and <strong>increases</strong> the number of context switches.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_080",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Calculation",
+    "source": "Midterm · Q11",
+    "tags": [
+      "mod::1",
+      "source::midterm-ht26",
+      "type::calculation",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>Four jobs arrive at a single-core CPU (times in ms, zero context-switch overhead):</p><table><tr><th>Process</th><th>Arrival (ms)</th><th>Burst (ms)</th></tr><tr><td>P1</td><td>0</td><td>7</td></tr><tr><td>P2</td><td>2</td><td>4</td></tr><tr><td>P3</td><td>4</td><td>1</td></tr><tr><td>P4</td><td>5</td><td>4</td></tr></table><p>Calculate the <strong>average waiting time</strong> for: (a) <strong>FCFS</strong>, (b) <strong>Preemptive SRTF</strong>, and (c) <strong>Round Robin (q = 3)</strong>.</p>",
+    "hint": "WT = TAT − BT = CT − AT − BT. Double-check RR queue order at t = 3, 6, 9, 10, 13.",
+    "short_answer": "(a) <strong>FCFS: 4.75 ms</strong> (19/4)<br>(b) <strong>SRTF: 3.0 ms</strong> (12/4)<br>(c) <strong>RR (q=3): 7.0 ms</strong> (28/4)",
+    "explanation": "<p><strong>(a) FCFS:</strong> <code>P1[0–7] → P2[7–11] → P3[11–12] → P4[12–16]</code>.<br>WT: P1=0, P2=5, P3=7, P4=7 → <strong>Avg WT = 19/4 = 4.75 ms</strong> (Avg TAT = 8.75 ms).</p><p><strong>(b) Preemptive SRTF:</strong> <code>P1[0–2] → P2[2–4] → P3[4–5] → P2[5–7] → P4[7–11] → P1[11–16]</code>.<br>CT: 16, 7, 5, 11 → TAT: 16, 5, 1, 6 → WT: 9, 1, 0, 2 → <strong>Avg WT = 12/4 = 3.0 ms</strong> (Avg TAT = 7.0 ms).</p><p><strong>(c) Round Robin (q = 3):</strong> <code>P1[0–3] → P2[3–6] → P1[6–9] → P3[9–10] → P4[10–13] → P2[13–14] → P1[14–15] → P4[15–16]</code>.<br>CT: 15, 14, 10, 16 → TAT: 15, 12, 6, 11 → WT: 8, 8, 5, 7 → <strong>Avg WT = 28/4 = 7.0 ms</strong> (Avg TAT = 11.0 ms).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_081",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "Quiz 1 · Q10",
+    "tags": [
+      "mod::1",
+      "source::quiz-1",
+      "type::single-choice",
+      "priority::high-yield",
+      "topic::scheduling"
+    ],
+    "question": "<p>What is the main goal of process scheduling?</p>",
+    "options": {
+      "A": "Minimize memory usage",
+      "B": "Ensure all processes have the same priority",
+      "C": "Maximize CPU utilization",
+      "D": "Reduce the number of processes",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>The primary objective of multiprogramming and process scheduling is to keep the CPU as busy as possible—that is, to <strong>maximize CPU utilization</strong>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_082",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Calculation",
+    "source": "Quiz 3 · Q2",
+    "tags": [
+      "mod::1",
+      "source::quiz-3",
+      "type::calculation",
+      "priority::high-yield",
+      "topic::scheduling"
+    ],
+    "question": "<p>Under <strong>FCFS</strong>, three processes arrive together at <code>t = 0</code> in the order <code>P1, P2, P3</code> with burst times <strong>3, 6, and 3</strong>. What is the <strong>average waiting time</strong>?</p>",
+    "hint": "Compute start time (which equals waiting time when AT = 0) for each process and divide by 3.",
+    "short_answer": "<strong>4</strong> (Waiting times: 0, 3, 9 → (0 + 3 + 9) / 3 = 4)",
+    "explanation": "<p>Gantt: <code>P1[0–3] → P2[3–9] → P3[9–12]</code>.<br>Waiting times: <code>P1 = 0</code>, <code>P2 = 3</code>, <code>P3 = 9</code> → <strong>Avg WT = (0 + 3 + 9) / 3 = 12 / 3 = 4</strong>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_083",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "Quiz 3 · Q3",
+    "tags": [
+      "mod::1",
+      "source::quiz-3",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>How is <strong>aging</strong> used in CPU scheduling?</p>",
+    "options": {
+      "A": "It decreases the priority of long-waiting processes.",
+      "B": "It increases the quantum time for older processes.",
+      "C": "It increases the priority of long-waiting processes to avoid starvation.",
+      "D": "It terminates old processes to free up resources.",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p><strong>Aging</strong> prevents <strong>starvation</strong> in priority scheduling by gradually increasing the priority of processes that wait in the ready queue for a long time, guaranteeing they eventually execute.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_084",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Select ALL That Apply",
+    "source": "Quiz 3 · Q4",
+    "tags": [
+      "mod::1",
+      "source::quiz-3",
+      "type::multi-select",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>Which statements about CPU scheduling criteria are true?</p>",
+    "options": {
+      "A": "Throughput is measured in seconds",
+      "B": "Waiting time includes the time spent executing on the CPU",
+      "C": "Turnaround time = completion time − arrival time",
+      "D": "Response time is the key criterion for interactive systems",
+      "E": ""
+    },
+    "correct": "C,D",
+    "explanation": "<p><strong>A ✗</strong> Throughput is a <em>rate</em> (processes completed per unit time), not seconds.<br><strong>B ✗</strong> Waiting time counts only time spent waiting in the <strong>ready queue</strong> (excluding CPU execution).<br><strong>C ✓</strong> <code>TAT = T<sub>completion</sub> − T<sub>arrival</sub></code>.<br><strong>D ✓</strong> Interactive systems prioritize minimizing <strong>response time</strong> (time until first response).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_087",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "Quiz 3 · Q7 · Quiz 6 · Q3",
+    "tags": [
+      "mod::1",
+      "source::quiz-3",
+      "source::quiz-6",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>In the Round Robin (RR) scheduling algorithm, performance is mostly dependent on what?</p>",
+    "options": {
+      "A": "Process Priority",
+      "B": "Process Arrival Time",
+      "C": "Time quantum",
+      "D": "Process Size",
+      "E": ""
+    },
+    "correct": "C",
+    "explanation": "<p>RR performance depends heavily on the <strong>time quantum <em>q</em></strong>: if <em>q</em> is too large, RR degenerates into FCFS; if too small, context-switch overhead dominates. A standard rule of thumb is to choose <em>q</em> longer than <strong>80% of CPU bursts</strong>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_088",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "Quiz 3 · Q8",
+    "tags": [
+      "mod::1",
+      "source::quiz-3",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::scheduling",
+      "flag::exam-trap"
+    ],
+    "question": "<p>Which CPU scheduling algorithm uses <strong>dynamic priorities that change over time</strong>?</p>",
+    "options": {
+      "A": "Multilevel Queue",
+      "B": "FCFS",
+      "C": "Round Robin",
+      "D": "Priority Queue",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p><strong>Multilevel Queue / Multilevel Feedback Queue</strong> scheduling (e.g., Q0 RR 8 ms → Q1 RR 16 ms → Q2 FCFS) dynamically adjusts priorities by moving processes across priority queues based on their CPU burst behavior.</p>",
+    "exam_trap": "Do not select 'Priority Queue'. Standard Priority Scheduling assigns static priorities unless aging is added and is not called 'Priority Queue', whereas Multilevel Queue / Multilevel Feedback Queue scheduling dynamically moves processes across queues."
+  },
+  {
+    "id": "m1_089",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "Quiz 3 · Q9 · Q10",
+    "tags": [
+      "mod::1",
+      "source::quiz-3",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>In <strong>Round Robin</strong> (which switches processes after a fixed time quantum <em>q</em>), if <em>q</em> is made <strong>very large</strong>, Round Robin degenerates into which algorithm?</p>",
+    "options": {
+      "A": "Round Robin",
+      "B": "Preemptive SJF (SRTF)",
+      "C": "SJF",
+      "D": "FCFS",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p>If the time quantum <em>q</em> exceeds every process's CPU burst, no process is ever preempted before completing, so RR behaves identically to <strong>FCFS (FIFO)</strong>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_090",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "Quiz 6 · Q2",
+    "tags": [
+      "mod::1",
+      "source::quiz-6",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>Which scheduling algorithm is the most suitable for <strong>real-time operating systems</strong>?</p>",
+    "options": {
+      "A": "Rate Monotonic Scheduling",
+      "B": "Priority Scheduling",
+      "C": "Round Robin",
+      "D": "Shortest Job First (SJF)",
+      "E": ""
+    },
+    "correct": "A",
+    "explanation": "<p><strong>Rate-Monotonic Scheduling (RMS)</strong> is widely used in real-time operating systems requiring guaranteed responsiveness.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_091",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Single Choice",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>Which contention scope is supported by Linux's Pthreads implementation when configuring <code>pthread_attr_setscope()</code>?</p>",
+    "options": {
+      "A": "Only <code>PTHREAD_SCOPE_PROCESS</code> (PCS), because Linux uses the Many-to-One model.",
+      "B": "Only <code>PTHREAD_SCOPE_SYSTEM</code> (SCS), because Linux uses the One-to-One model.",
+      "C": "Both <code>PTHREAD_SCOPE_PROCESS</code> and <code>PTHREAD_SCOPE_SYSTEM</code> equally.",
+      "D": "Neither; Linux threads do not have contention scopes.",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>Process-contention scope (PCS, <code>PTHREAD_SCOPE_PROCESS</code>) applies to Many-to-One and Many-to-Many libraries, whereas system-contention scope (SCS, <code>PTHREAD_SCOPE_SYSTEM</code>) schedules kernel threads system-wide under the One-to-One model. <strong>Linux supports only <code>PTHREAD_SCOPE_SYSTEM</code></strong>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_092",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::calculation",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>An OS predicts SJF CPU bursts via exponential averaging <code>τ<sub>n+1</sub> = α · t<sub>n</sub> + (1 − α) · τ<sub>n</sub></code> with initial guess <code>τ<sub>0</sub> = 12 ms</code> and <code>α = 0.25</code>. Measured bursts are <code>t<sub>0</sub> = 8 ms</code>, <code>t<sub>1</sub> = 15 ms</code>, and <code>t<sub>2</sub> = 5 ms</code>.</p><p>(1) Compute <code>τ<sub>1</sub></code>, <code>τ<sub>2</sub></code>, and <code>τ<sub>3</sub></code>.<br>(2) To react <strong>more strongly to recent bursts</strong>, should you increase or decrease <code>α</code>?</p>",
+    "hint": "Each next prediction is 0.25 × actual + 0.75 × previous prediction.",
+    "short_answer": "(1) <strong><code>τ<sub>1</sub> = 11 ms</code></strong>, <strong><code>τ<sub>2</sub> = 12 ms</code></strong>, <strong><code>τ<sub>3</sub> = 10.25 ms</code></strong>.<br>(2) <strong>Increase <code>α</code></strong> (closer to 1).",
+    "explanation": "<ul><li><code>τ<sub>1</sub> = 0.25(8) + 0.75(12) = 2 + 9 = 11 ms</code></li><li><code>τ<sub>2</sub> = 0.25(15) + 0.75(11) = 3.75 + 8.25 = 12 ms</code></li><li><code>τ<sub>3</sub> = 0.25(5) + 0.75(12) = 1.25 + 9.00 = 10.25 ms</code></li></ul><p><strong>Effect of <code>α</code> (<code>0 ≤ α ≤ 1</code>):</strong> Higher <code>α</code> (→ 1) weights the <em>most recent</em> burst <code>t<sub>n</sub></code> more heavily; lower <code>α</code> (→ 0) relies more on older history <code>τ<sub>n</sub></code>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_093",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Calculation",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::calculation",
+      "priority::high-yield",
+      "topic::scheduling"
+    ],
+    "question": "<p>Given the processes below under <strong>Round Robin (q = 3)</strong>:</p><table><tr><th>Process</th><th>Arrival Time</th><th>Burst Time</th></tr><tr><td>P1</td><td>0</td><td>7</td></tr><tr><td>P2</td><td>1</td><td>4</td></tr><tr><td>P3</td><td>2</td><td>2</td></tr><tr><td>P4</td><td>5</td><td>3</td></tr></table><p>(1) Draw the Gantt chart and compute <strong>Avg TAT</strong>, <strong>Avg WT</strong>, and <strong>Avg Response Time (RT)</strong>.<br>(2) State the standard rule of thumb for choosing quantum <em>q</em>.</p>",
+    "hint": "RT = First Start Time − Arrival Time. Remember the 80% rule for q.",
+    "short_answer": "(1) <strong>Avg TAT = 11.25</strong>, <strong>Avg WT = 7.25</strong>, <strong>Avg RT = 3.0</strong>.<br>(2) Choose <em>q</em> <strong>longer than 80% of CPU bursts</strong> (and large relative to context-switch time).",
+    "explanation": "<p><strong>Gantt Chart:</strong> <code>P1[0–3] → P2[3–6] → P3[6–8] → P1[8–11] → P4[11–14] → P2[14–15] → P1[15–16]</code> (no arrival/preemption ties).</p><ul><li>CT: P1=16, P2=15, P3=8, P4=14 → TAT: 16, 14, 6, 9 → <strong>Avg TAT = 45/4 = 11.25</strong>.</li><li>WT (<code>TAT − BT</code>): 9, 10, 4, 6 → <strong>Avg WT = 29/4 = 7.25</strong>.</li><li>First starts: P1=0, P2=3, P3=6, P4=11 → RT (<code>Start − AT</code>): 0, 2, 4, 6 → <strong>Avg RT = 12/4 = 3.0</strong>.</li></ul><p><strong>Rule of thumb:</strong> <em>q</em> should be longer than <strong>80% of CPU bursts</strong> and large compared to context-switch latency.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_094",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::reasoning",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p>(1) Distinguish between the <strong>convoy effect</strong> and <strong>starvation</strong>, naming one algorithm that suffers from each and one fix for each.<br>(2) Explain how a <strong>Multilevel Feedback Queue (MLQ/MLFQ)</strong> (e.g., Q0: RR 8 ms → Q1: RR 16 ms → Q2: FCFS) approximates SJF without knowing future burst lengths.</p>",
+    "hint": "Convoy = waiting problem (FCFS); Starvation = fairness problem (SJF/Priority); MLFQ uses feedback demotion.",
+    "short_answer": "(1) <strong>Convoy effect</strong> (waiting problem in FCFS → fix: RR/SJF) vs. <strong>Starvation</strong> (fairness problem in SJF/SRTF/Priority → fix: Aging/RR).<br>(2) <strong>MLFQ</strong> starts all jobs in high-priority short-quantum Q0 so short jobs finish quickly (like SJF), while long CPU-bound jobs exhaust quanta and demote to lower queues.",
+    "explanation": "<p><strong>1. Convoy vs. Starvation:</strong></p><ul><li><strong>Convoy Effect:</strong> A <em>waiting problem</em> in non-preemptive <strong>FCFS</strong> where one long CPU-bound job at the head blocks all short jobs behind it. <em>Fix:</em> preemption (RR) or short-job ordering (SJF).</li><li><strong>Starvation:</strong> A <em>fairness problem</em> in <strong>SJF, SRTF, or Priority Scheduling</strong> where long or low-priority jobs may wait indefinitely. <em>Fix:</em> <strong>Aging</strong> or fair rotation (RR).</li></ul><p><strong>2. MLFQ Approximating SJF:</strong> Every new job enters Q0 (RR, 8 ms). Short/interactive jobs finish within Q0's short slice, while longer CPU-bound jobs use up their quantum and are dynamically demoted to Q1 (RR, 16 ms) and then Q2 (FCFS). Thus MLFQ learns burst length from observed feedback without predicting future bursts. (Four defining parameters: # queues, per-queue policy, inter-queue policy, entry-queue method.)</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_095",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::reasoning",
+      "priority::must-know",
+      "topic::linux-sched"
+    ],
+    "question": "<p><strong>Linux Scheduling — CFS vs. EEVDF:</strong> Since Linux kernel <strong>6.6</strong>, the default scheduler switched from <strong>CFS</strong> (2007–2023) to <strong>EEVDF</strong>.</p><p>(1) What data structure, per-task metric, and weighting control (<code>nice</code>) do <strong>both</strong> share? Who can pass a negative <code>nice</code> increment?<br>(2) How does <strong>EEVDF</strong> differ from <strong>CFS</strong> when picking the next task, and what metric does this improve?</p>",
+    "hint": "Both use an RB-tree of sched_entity tracking vruntime. EEVDF adds eligibility (lag ≥ 0) + earliest virtual deadline.",
+    "short_answer": "(1) Shared: <strong>Red-black tree</strong> of <code>sched_entity</code> nodes tracking nice-weighted <strong><code>vruntime</code></strong> (positive <code>nice</code> = lower share, negative = higher share; <strong>only root</strong> may pass negative <code>nice()</code>).<br>(2) <strong>CFS</strong> picks leftmost node (min <code>vruntime</code>); <strong>EEVDF</strong> picks the <strong>earliest virtual deadline</strong> among <strong>eligible</strong> tasks (<code>lag ≥ 0</code>) to improve <strong>requested latency</strong>.",
+    "explanation": "<ul><li><strong>Shared Core:</strong> Red-black tree of <code>sched_entity</code> (pointing to <code>task_struct</code>) ordered by nice-weighted <code>vruntime</code>. Positive <code>nice</code> = \"nicer\" (smaller CPU share, finishes later); negative <code>nice</code> = higher priority/share. Syscalls: <code>nice(inc)</code> (<strong>root only</strong> for <code>inc &lt; 0</code>) and <code>getpriority()</code>/<code>setpriority()</code>.</li><li><strong>CFS (2007–2023):</strong> Always dispatches the <strong>leftmost leaf</strong> (smallest <code>vruntime</code>), adds weighted slice <em>q</em> after execution, and reinserts.</li><li><strong>EEVDF (Linux 6.6+):</strong> <em>Earliest Eligible Virtual Deadline First</em>. A task is <strong>eligible</strong> iff <strong><code>lag ≥ 0</code></strong> (has not yet received its fair share). Among eligible tasks, EEVDF picks the one with the <strong>earliest virtual deadline</strong> — improving a task's <strong>requested latency</strong> while preserving weighted fairness.</li></ul>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_096",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Reasoning",
+    "source": "Practice",
+    "tags": [
+      "mod::1",
+      "source::predicted",
+      "type::reasoning",
+      "priority::must-know",
+      "topic::multiprocessor"
+    ],
+    "question": "<p><strong>Multiprocessor Scheduling, Affinity &amp; NUMA:</strong></p><p>(1) Distinguish <strong>Asymmetric MP</strong> vs. <strong>SMP</strong>, and <strong>soft</strong> vs. <strong>hard processor affinity</strong>.<br>(2) Give <strong>two architectural reasons</strong> why migrating a thread from Core 0 (NUMA Node 0) to Core 4 (NUMA Node 1) degrades performance, and name one Linux command or syscall to pin CPU affinity.</p>",
+    "hint": "Think about per-core caches and local vs. remote NUMA RAM.",
+    "short_answer": "(1) <strong>Asymmetric:</strong> 1 master CPU handles all kernel/scheduling; <strong>SMP:</strong> each core self-schedules. <strong>Soft affinity:</strong> OS tries to keep thread on same CPU; <strong>Hard affinity:</strong> process restricts itself to an explicit CPU subset.<br>(2) (i) <strong>Cold cache / cache invalidation</strong>; (ii) <strong>Remote NUMA memory latency</strong>. Tools: <code>numactl -C 0-3 -m 0 ./app</code> or <code>sched_setaffinity()</code>.",
+    "explanation": "<ul><li><strong>Asymmetric vs. SMP:</strong> Asymmetric MP dedicates one CPU to kernel/scheduling/I/O while others run user code. In <strong>SMP</strong>, every core self-schedules (from a common ready queue or per-core private queues).</li><li><strong>Soft vs. Hard Affinity:</strong> <em>Soft</em> = OS attempts to preserve warm caches on the same core, but migration may still occur on load imbalance. <em>Hard</em> = process explicitly specifies its allowed CPUs via <code>sched_setaffinity()</code> / <code>sched_getaffinity()</code> (<code>&lt;sched.h&gt;</code>, <code>#define _GNU_SOURCE</code>).</li><li><strong>Cross-NUMA Migration Costs:</strong> (1) Invalidating warm data on Core 0's cache and warming up Core 4's cold cache; (2) Pages allocated on NUMA Node 0 must now be accessed remotely across the cache-coherent interconnect (e.g., QPI) at higher latency. Pin via <code>numactl -C 0-3 -m 0 ./app</code>.</li></ul>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_097",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p><strong>Dispatcher &amp; Round Robin Max-Wait Bound:</strong><br>(1) List the <strong>3 jobs</strong> of the OS <strong>Dispatcher</strong> and define <em>dispatch latency</em>.<br>(2) For Round Robin with <em>n</em> runnable processes and time quantum <em>q</em>, state each process's CPU share and <strong>maximum waiting time</strong> before its next turn.</p>",
+    "hint": "Dispatcher = context switch + user mode + jump to PC. RR bound involves (n − 1) and q.",
+    "short_answer": "(1) <strong>Dispatcher:</strong> switch context, switch to user mode, jump to the proper PC to resume the program (<em>dispatch latency</em> = time to stop one process and start another).<br>(2) <strong>RR bound:</strong> at most <code>1/n</code> CPU share and wait time at most <strong><code>(n − 1)q</code></strong> (prevents starvation).",
+    "explanation": "<p><strong>Dispatcher Responsibilities:</strong></p><ol><li>Switch context (save old PCB, load new PCB).</li><li>Switch from kernel mode back to <strong>user mode</strong>.</li><li>Jump to the proper location (saved program counter) in the user program to resume execution.</li></ol><p><strong>Dispatch latency</strong> (the time to stop one process and start another) must be minimal because context switches occur frequently.</p><p><strong>Round Robin Fairness Bound:</strong> With <em>n</em> processes in the circular ready queue and quantum <em>q</em> (typically 10–100 ms), each process gets at most <code>1/n</code> of the CPU in chunks of at most <em>q</em>, and no process waits longer than <strong><code>(n − 1)q</code></strong> time units — guaranteeing <strong>no starvation</strong>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_104",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p><strong>CPU Scheduling Metrics &amp; Formulas:</strong> State the formulas and optimization direction (maximize vs. minimize) for the <strong>5 scheduling criteria</strong>, plus the <strong>SJF exponential averaging</strong> burst-prediction formula.</p>",
+    "hint": "Maximize system metrics (CPU Util, Throughput); minimize per-process metrics (TAT, WT, RT).",
+    "short_answer": "<strong>Maximize:</strong> <code>CPU Util = Busy / Total</code>, <code>Throughput = #completed / makespan</code>.<br><strong>Minimize:</strong> <code>TAT = CT − AT</code>, <code>WT = TAT − BT</code> (ready queue only), <code>RT = First Start − AT</code>.<br><strong>SJF Burst Prediction:</strong> <code>τ<sub>n+1</sub> = α × t<sub>n</sub> + (1 − α) × τ<sub>n</sub></code> (<code>0 ≤ α ≤ 1</code>).",
+    "explanation": "<table><tr><th>Criterion</th><th>Goal</th><th>Formula / Meaning</th></tr><tr><td><strong>CPU Utilization</strong></td><td>Maximize</td><td><code>Busy Time / Total Time</code> (0–100% single-core; can exceed 100% multicore)</td></tr><tr><td><strong>Throughput</strong></td><td>Maximize</td><td><code># completed processes / makespan</code></td></tr><tr><td><strong>Turnaround Time (TAT)</strong></td><td>Minimize</td><td><code>T<sub>completion</sub> − T<sub>arrival</sub></code> (total time in ready + running + waiting)</td></tr><tr><td><strong>Waiting Time (WT)</strong></td><td>Minimize</td><td><code>TAT − Burst Time</code> (time spent in the <strong>ready queue</strong> only)</td></tr><tr><td><strong>Response Time (RT)</strong></td><td>Minimize</td><td><code>T<sub>first response</sub> − T<sub>arrival</sub></code> (key for interactive systems)</td></tr></table><p><strong>SJF Exponential Averaging:</strong> <code>τ<sub>n+1</sub> = α × t<sub>n</sub> + (1 − α) × τ<sub>n</sub></code> (<code>t<sub>n</sub></code> = actual current burst, <code>τ<sub>n</sub></code> = prior prediction; higher <code>α</code> weights recent bursts more heavily).</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_105",
+    "card_type": "free",
+    "deck": "ID1200 Operating Systems::03 CPU Scheduling",
+    "topic": "03 · CPU Scheduling",
+    "qtype": "Formula & Concept",
+    "source": "Core Concept",
+    "tags": [
+      "mod::1",
+      "source::lecture",
+      "type::formula-concept",
+      "priority::must-know",
+      "topic::scheduling"
+    ],
+    "question": "<p><strong>CPU Scheduling Algorithm Comparison:</strong> For <strong>FCFS, SJF, SRTF, RR, Priority, and MLQ/MLFQ</strong>, identify which are <strong>preemptive</strong>, which require <strong>burst estimation</strong>, which can cause <strong>starvation</strong>, and each algorithm's key strength or pitfall.</p>",
+    "hint": "Starvation affects SJF, SRTF, and Priority. Only SJF and SRTF require burst estimation.",
+    "short_answer": "<strong>Preemptive:</strong> SRTF, RR, MLQ/MLFQ (Priority: either). <strong>Burst Est.:</strong> SJF, SRTF. <strong>Starvation:</strong> SJF, SRTF, Priority.",
+    "explanation": "<table><tr><th>Algorithm</th><th>Preemptive?</th><th>Burst Est.?</th><th>Starvation?</th><th>Key Trait / Pitfall</th></tr><tr><td><strong>FCFS</strong></td><td>No</td><td>No</td><td>No</td><td>Simple; <strong>convoy effect</strong></td></tr><tr><td><strong>SJF</strong></td><td>No</td><td>Yes</td><td><strong>Yes</strong></td><td>Optimal minimum avg WT</td></tr><tr><td><strong>SRTF</strong></td><td>Yes</td><td>Yes</td><td><strong>Yes</strong></td><td>Optimal min avg WT with dynamic arrivals</td></tr><tr><td><strong>RR</strong></td><td>Yes</td><td>No</td><td>No</td><td>Best response time; tune <em>q</em> &gt; 80% of bursts</td></tr><tr><td><strong>Priority</strong></td><td>Either</td><td>No</td><td><strong>Yes</strong></td><td>Supports priorities/deadlines; needs <strong>aging</strong></td></tr><tr><td><strong>MLQ / MLFQ</strong></td><td>Yes</td><td>No</td><td>No</td><td>Approximates SJF via feedback; most tuning parameters</td></tr></table>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_106",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Single Choice",
+    "source": "Practice Quiz · Q17",
+    "tags": [
+      "mod::1",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::threads"
+    ],
+    "question": "<p>What do threads within the same process share?</p>",
+    "options": {
+      "A": "Threads share only the code section.",
+      "B": "Threads share the code section, data section, and other OS resources such as open files.",
+      "C": "Each thread has its own code section and data section.",
+      "D": "Threads do not share any resources; each operates independently.",
+      "E": ""
+    },
+    "correct": "B",
+    "explanation": "<p>Threads belonging to the same process share the <strong>code (text) section</strong>, <strong>data section</strong> (global and static variables), <strong>heap</strong>, and other OS resources such as <strong>open files</strong> and signals. Each thread keeps its own private <strong>thread ID (TID)</strong>, <strong>program counter (PC)</strong>, <strong>register set</strong>, and <strong>stack</strong>.</p>",
+    "exam_trap": ""
+  },
+  {
+    "id": "m1_107",
+    "card_type": "mcq",
+    "deck": "ID1200 Operating Systems::02 Threads & Concurrency",
+    "topic": "02 · Threads & Concurrency",
+    "qtype": "Single Choice",
+    "source": "Practice Quiz · Q18",
+    "tags": [
+      "mod::1",
+      "source::canvas-quiz",
+      "type::single-choice",
+      "priority::must-know",
+      "topic::threads"
+    ],
+    "question": "<p>Which multithreading model allows each user-level thread to map to its own kernel thread?</p>",
+    "options": {
+      "A": "Many-to-One model",
+      "B": "One-to-Many model",
+      "C": "Many-to-Many model",
+      "D": "One-to-One model",
+      "E": ""
+    },
+    "correct": "D",
+    "explanation": "<p>In the <strong>One-to-One model</strong> (used by Linux and Windows), each user-level thread maps directly to its own kernel thread. This enables true multicore parallelism and prevents a single blocking system call from blocking the entire process, at the cost of kernel-thread creation overhead per user thread.</p>",
+    "exam_trap": ""
+  }
+]
