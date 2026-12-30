@@ -1975,6 +1975,77 @@ kbd {
   line-height: 1.45;
 }
 
+/* Help modal */
+.help-dialog {
+  max-width: 560px;
+}
+
+.help-mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.help-mode-card {
+  padding: 10px 12px;
+  background: var(--paper-tint);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+}
+
+.help-mode-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.help-mode-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-soft);
+}
+
+.help-table td:first-child {
+  width: 29%;
+  color: var(--ink);
+}
+
+.help-table td:last-child {
+  color: var(--ink-soft);
+}
+
+.help-table strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.help-kbd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px 12px;
+  padding: 9px 11px;
+  background: var(--paper-tint);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  font-size: 12.2px;
+  color: var(--ink-soft);
+}
+
+.help-kbd-pair {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.help-dialog kbd {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--rule-mid);
+}
+
 /* Done / Caught-up box */
 .done-box {
   padding: 28px 0;
@@ -2022,6 +2093,8 @@ kbd {
   .formula-body { padding: 12px 14px 14px 14px; }
   .formula-table td:first-child { width: auto; white-space: normal; }
   .pow-grid { grid-template-columns: repeat(2, 1fr); }
+  .help-mode-grid { grid-template-columns: 1fr; }
+  .help-kbd-grid { grid-template-columns: repeat(2, 1fr); }
   .row-filters { flex-wrap: wrap; }
   .controls select { height: 32px; border-color: var(--rule); }
   #f-deck { flex: 1 1 calc(100% - 40px); order: 0; }
@@ -2513,6 +2586,7 @@ kbd {
         <div class="more-menu" id="more-menu" role="menu" aria-label="Study and progress actions" hidden>
           <button id="btn-exam-style" class="menu-item" type="button" role="menuitemcheckbox" aria-checked="false" tabindex="-1"><span class="ib-icon" data-icon="examPaper"></span><span>Exam style</span><span class="menu-state" id="exam-style-state" aria-hidden="true">Off</span></button>
           <button id="btn-srs-settings" class="menu-item" type="button" role="menuitem" tabindex="-1"><span class="ib-icon" data-icon="sliders"></span><span>SRS settings&hellip;</span></button>
+          <button id="btn-help" class="menu-item" type="button" role="menuitem" tabindex="-1"><span class="ib-icon" data-icon="help"></span><span>Help</span></button>
           <div class="menu-sep" role="separator"></div>
           <button id="btn-sync" class="menu-item" type="button" role="menuitem" tabindex="-1"><span class="ib-icon" data-icon="sync"></span><span>Sync code&hellip;</span></button>
           <button id="btn-export" class="menu-item" type="button" role="menuitem" tabindex="-1"><span class="ib-icon" data-icon="download"></span><span>Export progress (.json)</span></button>
@@ -2692,6 +2766,56 @@ kbd {
       </div>
 
       <div class="sync-foot">Progress is stored inside the code itself. No account or server required.</div>
+    </div>
+  </div>
+</div>
+
+<div class="formula-backdrop" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+  <div class="formula-dialog help-dialog">
+    <div class="formula-head">
+      <div><h2 id="help-title" style="display:inline">Help</h2><span class="formula-head-sub">Quick guide</span></div>
+      <button class="btn btn-subtle" id="btn-help-close" type="button" style="height:28px;padding:0 10px;font-size:12px;">Close</button>
+    </div>
+    <div class="formula-body">
+      <div class="formula-group">
+        <div class="formula-group-title">Study Modes</div>
+        <div class="help-mode-grid">
+          <div class="help-mode-card">
+            <div class="help-mode-name">SRS Mode</div>
+            <p>Spaced repetition. Cards you miss return quickly; cards you know space out over days.</p>
+          </div>
+          <div class="help-mode-card">
+            <div class="help-mode-name">Free Cram</div>
+            <p>One linear pass through the current filter without changing your SRS schedule.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-group">
+        <div class="formula-group-title">How It Works</div>
+        <table class="formula-table help-table">
+          <tbody>
+            <tr><td>Answering MCQs</td><td>Pick options before revealing, or leave them blank to answer in your head. If a pick is wrong, <kbd>Space</kbd> defaults to <strong>Again</strong> (press <kbd>2</kbd>&ndash;<kbd>4</kbd> to override).</td></tr>
+            <tr><td>Exam date</td><td>Set an exam date in <strong>SRS settings</strong> so reviews compress before exam day instead of scheduling past it.</td></tr>
+            <tr><td>Daily limits</td><td>Cap new cards per day or set a daily review goal in <strong>SRS settings</strong>. Due reviews stay unlimited.</td></tr>
+            <tr><td>Exam style</td><td>Formats cards like a printed KTH exam sheet.</td></tr>
+            <tr><td>Hidden cards</td><td><strong>Never show again</strong> removes a card from queues; restore it anytime from the eye icon.</td></tr>
+            <tr><td>Saving &amp; sync</td><td>Saved locally in this browser. Use <strong>Sync code</strong> to move between devices, or <strong>Export (.json)</strong> for backups.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="formula-group">
+        <div class="formula-group-title">Shortcuts</div>
+        <div class="help-kbd-grid">
+          <div class="help-kbd-pair"><span class="kbd-keys"><kbd>A</kbd><span class="kbd-dash">&ndash;</span><kbd>E</kbd></span><span>Pick option</span></div>
+          <div class="help-kbd-pair"><span class="kbd-keys"><kbd>Space</kbd></span><span>Reveal / Grade</span></div>
+          <div class="help-kbd-pair"><span class="kbd-keys"><kbd>1</kbd><span class="kbd-dash">&ndash;</span><kbd>4</kbd></span><span>Rate card</span></div>
+          <div class="help-kbd-pair"><span class="kbd-keys"><kbd>H</kbd></span><span>Hide card</span></div>
+          <div class="help-kbd-pair"><span class="kbd-keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd></span><span>Prev / Next</span></div>
+          <div class="help-kbd-pair"><span class="kbd-keys"><kbd>Esc</kbd></span><span>Close</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -2885,6 +3009,9 @@ const elMoreMenu = document.getElementById("more-menu");
 const elExamStyleBtn = document.getElementById("btn-exam-style");
 const elExamStyleState = document.getElementById("exam-style-state");
 const elSrsSettingsBtn = document.getElementById("btn-srs-settings");
+const elHelpBtn = document.getElementById("btn-help");
+const elHelpModal = document.getElementById("help-modal");
+const elHelpClose = document.getElementById("btn-help-close");
 const elSyncBtn = document.getElementById("btn-sync");
 const elSyncModal = document.getElementById("sync-modal");
 const elSyncClose = document.getElementById("btn-sync-close");
@@ -2965,6 +3092,7 @@ const ICONS = {
   shuffle: uiIcon('<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.97a4 4 0 0 0 3.3-1.7l5.45-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.97a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45"/>'),
   sliders: uiIcon('<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>'),
   examPaper: uiIcon('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>'),
+  help: uiIcon('<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.2-2.6 3.6"/><path d="M12 17h.01"/>'),
   sigma: uiIcon('<path d="M18 7V4H6l6 8-6 8h12v-3"/>'),
   target: uiIcon('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'),
   calendar: uiIcon('<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>'),
@@ -6192,6 +6320,7 @@ function isFormulasOpen() {
 
 function openFormulas() {
   if (!elFormulaModal) return;
+  if (isHelpOpen()) closeHelpModal(false);
   closeMenu(false);
   elFormulaModal.hidden = false;
   elFormulasBtn.setAttribute("aria-expanded", "true");
@@ -6267,6 +6396,37 @@ function closeMenu(returnFocus) {
   elMoreBtn.setAttribute("aria-expanded", "false");
   elMoreBtn.classList.remove("active");
   if (returnFocus) elMoreBtn.focus();
+}
+
+function isHelpOpen() {
+  return !!(elHelpModal && !elHelpModal.hidden);
+}
+
+function openHelpModal() {
+  if (!elHelpModal) return;
+  if (isFormulasOpen()) closeFormulas(false);
+  if (isSyncOpen()) closeSyncModal(false);
+  closeMenu(false);
+  elHelpModal.hidden = false;
+  if (elHelpClose) elHelpClose.focus();
+}
+
+function closeHelpModal(returnFocus) {
+  if (!isHelpOpen()) return;
+  elHelpModal.hidden = true;
+  if (returnFocus && elMoreBtn) elMoreBtn.focus();
+}
+
+if (elHelpBtn) {
+  elHelpBtn.onclick = () => { openHelpModal(); };
+}
+if (elHelpClose) {
+  elHelpClose.onclick = e => { closeHelpModal(!e || e.detail === 0); };
+}
+if (elHelpModal) {
+  elHelpModal.onclick = e => {
+    if (e.target === elHelpModal) closeHelpModal(false);
+  };
 }
 
 let syncModalToken = 0;
@@ -6373,6 +6533,7 @@ async function previewSyncInput() {
 async function openSyncModal(prefillCode) {
   if (!elSyncModal) return;
   if (isFormulasOpen()) closeFormulas(false);
+  if (isHelpOpen()) closeHelpModal(false);
   closeMenu(false);
   const token = ++syncModalToken;
   if (syncCopyTimer) { clearTimeout(syncCopyTimer); syncCopyTimer = null; }
@@ -6508,7 +6669,7 @@ if (elSyncApplyBtn) {
 window.addEventListener("hashchange", checkSyncHash);
 
 elMoreBtn.onclick = e => {
-  if (isFormulasOpen() || isSyncOpen()) return;
+  if (isFormulasOpen() || isSyncOpen() || isHelpOpen()) return;
 
   if (isMenuOpen()) {
     closeMenu(false);
@@ -6623,6 +6784,11 @@ document.addEventListener("keydown", e => {
 
   if (isFormulasOpen()) {
     if (e.key === "Escape") { e.preventDefault(); closeFormulas(true); }
+    return;
+  }
+
+  if (isHelpOpen()) {
+    if (e.key === "Escape") { e.preventDefault(); closeHelpModal(true); }
     return;
   }
 
