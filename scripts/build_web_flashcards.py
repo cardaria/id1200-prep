@@ -1136,6 +1136,38 @@ details.hint-box .hint-body {
   border-color: var(--err-border);
 }
 
+.btn-again.is-default {
+  color: var(--on-err);
+  background: var(--err-ink);
+  border-color: var(--err-ink);
+}
+
+.btn-again.is-default:hover {
+  background: color-mix(in srgb, var(--err-ink) 88%, #000);
+  border-color: color-mix(in srgb, var(--err-ink) 88%, #000);
+}
+
+:root[data-theme="dark"] .btn-again.is-default {
+  color: var(--btn-primary-ink);
+}
+
+:root[data-theme="dark"] .btn-again.is-default:hover {
+  background: color-mix(in srgb, var(--err-ink) 88%, #fff);
+  border-color: color-mix(in srgb, var(--err-ink) 88%, #fff);
+}
+
+.btn-good.is-secondary {
+  color: var(--ink-soft);
+  background: transparent;
+  border-color: var(--rule-mid);
+}
+
+.btn-good.is-secondary:hover {
+  color: var(--ink);
+  background: var(--paper-tint);
+  border-color: var(--rule-strong);
+}
+
 .btn-hard {
   color: var(--ink-soft);
   background: transparent;
@@ -1211,10 +1243,23 @@ details.hint-box .hint-body {
   opacity: 0.85;
 }
 
+.btn-good.is-secondary .grade-key {
+  color: var(--ink-muted);
+  border-color: var(--rule-mid);
+  opacity: 0.9;
+}
+
 .btn-again .grade-key {
   color: var(--err-ink);
   border-color: var(--err-border);
   border-color: color-mix(in srgb, var(--err-ink) 36%, transparent);
+  opacity: 0.85;
+}
+
+.btn-again.is-default .grade-key {
+  color: inherit;
+  border-color: currentColor;
+  border-color: color-mix(in srgb, currentColor 34%, transparent);
   opacity: 0.85;
 }
 
@@ -1237,6 +1282,16 @@ details.hint-box .hint-body {
 .btn-good .grade-ivl {
   color: var(--btn-primary-ink);
   opacity: 0.72;
+}
+
+.btn-good.is-secondary .grade-ivl {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+.btn-again.is-default .grade-ivl {
+  color: inherit;
+  opacity: 0.78;
 }
 
 @media (hover: none) {
@@ -5287,11 +5342,20 @@ function renderConfirmBar() {
   elConfirmBar.classList.add("visible");
 }
 
+function isWrongMcqReveal(c) {
+  if (!state.revealed || !c || c.type !== "mcq") return false;
+  const pickedLetters = Object.keys(state.picked).filter(k => state.picked[k]);
+  if (pickedLetters.length === 0) return false;
+  return !(pickedLetters.length === c.corr.length && pickedLetters.every(l => c.corr.includes(l)));
+}
+
 function renderKbdHint(c) {
   const toggleItem = (c && c.type === "mcq" && !state.revealed)
     ? `<span class="kbd-item"><span class="kbd-keys"><kbd>A</kbd><span class="kbd-dash">\u2013</span><kbd>E</kbd></span><span>Toggle</span></span>`
     : "";
-  const spaceLabel = state.revealed ? (state.mode === "srs" ? "Good" : "Good / Next") : "Reveal";
+  const spaceLabel = !state.revealed
+    ? "Reveal"
+    : (isWrongMcqReveal(c) ? "Again" : (state.mode === "srs" ? "Good" : "Good / Next"));
   elKbdHint.innerHTML =
     toggleItem +
     `<span class="kbd-item"><span class="kbd-keys"><kbd>Space</kbd></span><span>${spaceLabel}</span></span>` +
@@ -5841,6 +5905,10 @@ function renderCardStage(c, nowMs) {
     </div>
   `;
 
+  const wrongMcq = isWrongMcqReveal(c);
+  const againCls = wrongMcq ? " is-default" : "";
+  const goodCls = wrongMcq ? " is-secondary" : "";
+
   if (!state.revealed) {
     bodyHtml += `<div class="btn-group"><button class="btn btn-primary" id="btn-reveal" type="button">Show Answer</button></div>`;
   } else if (state.mode === "srs") {
@@ -5850,17 +5918,17 @@ function renderCardStage(c, nowMs) {
     const ivlEasy = formatInterval(computeSrsTransition(rec, "easy", nowMs).intervalMin);
     bodyHtml += `
       <div class="btn-group srs-grades">
-        <button class="btn btn-grade btn-srs-grade btn-again" id="btn-srs-again" type="button" aria-label="Again, next in ${ivlAgain}"><span class="grade-main"><kbd class="grade-key" aria-hidden="true">1</kbd><span>Again</span></span><span class="grade-ivl" aria-hidden="true">${ivlAgain}</span></button>
+        <button class="btn btn-grade btn-srs-grade btn-again${againCls}" id="btn-srs-again" type="button" aria-label="Again, next in ${ivlAgain}"><span class="grade-main"><kbd class="grade-key" aria-hidden="true">1</kbd><span>Again</span></span><span class="grade-ivl" aria-hidden="true">${ivlAgain}</span></button>
         <button class="btn btn-grade btn-srs-grade btn-hard" id="btn-srs-hard" type="button" aria-label="Hard, next in ${ivlHard}"><span class="grade-main"><kbd class="grade-key" aria-hidden="true">2</kbd><span>Hard</span></span><span class="grade-ivl" aria-hidden="true">${ivlHard}</span></button>
-        <button class="btn btn-grade btn-srs-grade btn-good" id="btn-srs-good" type="button" aria-label="Good, next in ${ivlGood}"><span class="grade-main"><kbd class="grade-key" aria-hidden="true">3</kbd><span>Good</span></span><span class="grade-ivl" aria-hidden="true">${ivlGood}</span></button>
+        <button class="btn btn-grade btn-srs-grade btn-good${goodCls}" id="btn-srs-good" type="button" aria-label="Good, next in ${ivlGood}"><span class="grade-main"><kbd class="grade-key" aria-hidden="true">3</kbd><span>Good</span></span><span class="grade-ivl" aria-hidden="true">${ivlGood}</span></button>
         <button class="btn btn-grade btn-srs-grade btn-easy" id="btn-srs-easy" type="button" aria-label="Easy, next in ${ivlEasy}"><span class="grade-main"><kbd class="grade-key" aria-hidden="true">4</kbd><span>Easy</span></span><span class="grade-ivl" aria-hidden="true">${ivlEasy}</span></button>
       </div>
     `;
   } else {
     bodyHtml += `
       <div class="btn-group">
-        <button class="btn btn-grade btn-again" id="btn-again" type="button" title="Requeue later in this session"><kbd class="grade-key" aria-hidden="true">1</kbd><span>Again</span></button>
-        <button class="btn btn-grade btn-good" id="btn-good" type="button"><kbd class="grade-key" aria-hidden="true">2</kbd><span>Good / Next</span></button>
+        <button class="btn btn-grade btn-again${againCls}" id="btn-again" type="button" title="Requeue later in this session"><kbd class="grade-key" aria-hidden="true">1</kbd><span>Again</span></button>
+        <button class="btn btn-grade btn-good${goodCls}" id="btn-good" type="button"><kbd class="grade-key" aria-hidden="true">2</kbd><span>Good / Next</span></button>
       </div>
     `;
   }
@@ -6588,6 +6656,9 @@ document.addEventListener("keydown", e => {
     e.preventDefault();
     if (!state.revealed) {
       reveal();
+    } else if (isWrongMcqReveal(c)) {
+      if (state.mode === "srs") gradeSrs("again");
+      else cramAgain();
     } else if (state.mode === "srs") {
       gradeSrs("good");
     } else {
