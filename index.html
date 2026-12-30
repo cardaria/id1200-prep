@@ -201,7 +201,7 @@ html, body {
   top: calc(100% + 6px);
   right: 0;
   z-index: 40;
-  width: 204px;
+  width: 214px;
   padding: 4px;
   background: var(--paper);
   border: 1px solid var(--rule-mid);
@@ -248,6 +248,25 @@ html, body {
 
 .menu-item.menu-danger:hover,
 .menu-item.menu-danger:focus-visible { background: var(--err-bg); }
+
+.menu-state {
+  margin-left: auto;
+  font-family: "IosevkaTerm Nerd Font Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--rule-mid);
+  color: var(--ink-muted);
+  background: var(--paper-tint);
+}
+
+.menu-item.is-on .menu-state {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  border-color: var(--btn-primary-bg);
+}
 
 .menu-sep {
   height: 1px;
@@ -1957,6 +1976,441 @@ kbd {
 @media (max-width: 440px) {
   .stats .st-opt { display: none; }
 }
+
+/* ── Hybrid Exam Paper Style ── */
+.exam-gutter,
+.opt-letter-exam,
+.exam-answer-blank,
+.exam-answer-row {
+  display: none;
+}
+
+:root[data-style="exam"] {
+  --exam-serif: "Times New Roman", "Liberation Serif", "Nimbus Roman", Times, Georgia, serif;
+  --exam-mono: "Courier New", "Liberation Mono", "IosevkaTerm Nerd Font Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --exam-desk: #F2F1ED;
+  --exam-paper: #FFFFFF;
+  --exam-paper-border: #CFCBC2;
+  --exam-paper-shadow: 0 1px 3px rgba(20, 20, 24, 0.05), 0 8px 24px rgba(20, 20, 24, 0.04);
+  --exam-ink: #0B0B0C;
+  --exam-ink-soft: #222224;
+  --exam-ink-muted: #55555B;
+  --exam-rule: #141416;
+  --exam-rule-soft: #D6D3CC;
+  --exam-ok: #14532D;
+  --exam-ok-bg: #F3F8F5;
+  --exam-ok-rule: #2E6B46;
+  --exam-err: #991B1B;
+  --exam-err-bg: #FDF4F4;
+  --paper-tint: #EBE9E4;
+  --rule: #DAD7CF;
+  --rule-mid: #BFBBB1;
+}
+
+:root[data-theme="dark"][data-style="exam"] {
+  --exam-desk: #0B0B0D;
+  --exam-paper: #171715;
+  --exam-paper-border: #302F2A;
+  --exam-paper-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  --exam-ink: #ECEAE2;
+  --exam-ink-soft: #D5D2C8;
+  --exam-ink-muted: #9A988F;
+  --exam-rule: #D4D1C7;
+  --exam-rule-soft: #33322D;
+  --exam-ok: #84CFA0;
+  --exam-ok-bg: #15221A;
+  --exam-ok-rule: #3F7A56;
+  --exam-err: #E3868E;
+  --exam-err-bg: #251618;
+  --paper-tint: #17171B;
+  --rule: #25252B;
+  --rule-mid: #3A3A43;
+}
+
+:root[data-style="exam"],
+:root[data-style="exam"] body {
+  background: var(--exam-desk);
+}
+
+:root[data-style="exam"] .card-shell {
+  background: var(--exam-paper);
+  color: var(--exam-ink);
+  border: 1px solid var(--exam-paper-border);
+  box-shadow: var(--exam-paper-shadow);
+  border-radius: 0;
+  padding: 22px 30px 22px 30px;
+}
+
+:root[data-style="exam"] .card-shell .card-meta {
+  padding-bottom: 11px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--exam-rule-soft);
+}
+
+:root[data-style="exam"] .card-shell .meta-topic {
+  color: var(--exam-ink-soft);
+}
+
+:root[data-style="exam"] .card-shell .meta-left,
+:root[data-style="exam"] .card-shell .meta-srs,
+:root[data-style="exam"] .card-shell .source-tag {
+  color: var(--exam-ink-muted);
+}
+
+:root[data-style="exam"] .card-shell .meta-qtype.multi {
+  color: var(--exam-ink);
+  text-decoration-color: var(--exam-rule-soft);
+}
+
+:root[data-style="exam"] .card-shell .meta-reviewed {
+  background: transparent;
+  border-color: var(--exam-rule-soft);
+  color: var(--exam-ink-soft);
+}
+
+:root[data-style="exam"] .card-shell .question-box {
+  font-family: var(--exam-serif);
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.52;
+  color: var(--exam-ink);
+  margin-bottom: 14px;
+}
+
+:root[data-style="exam"] .card-shell .math {
+  font-family: var(--exam-serif);
+  font-size: 1em;
+}
+
+:root[data-style="exam"] .card-shell .question-box code,
+:root[data-style="exam"] .card-shell .options-list code,
+:root[data-style="exam"] .card-shell .final-answer-content code,
+:root[data-style="exam"] .card-shell .explanation-box code,
+:root[data-style="exam"] .card-shell .note-box code,
+:root[data-style="exam"] .card-shell .hint-body code {
+  font-family: var(--exam-mono);
+  font-size: 0.9em;
+  color: var(--exam-ink);
+  background: transparent;
+  padding: 0 1px;
+  border-radius: 0;
+}
+
+:root[data-style="exam"] .card-shell .final-answer-content code {
+  color: inherit;
+}
+
+:root[data-style="exam"] .card-shell pre {
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: var(--exam-paper);
+  border: 1px solid var(--exam-rule);
+  border-radius: 0;
+  font-family: var(--exam-mono);
+  font-size: 12.8px;
+  line-height: 1.48;
+  color: var(--exam-ink);
+}
+
+:root[data-style="exam"] .card-shell pre code {
+  font-size: inherit;
+  padding: 0;
+}
+
+:root[data-theme="dark"][data-style="exam"] #stage svg:not(.ui-icon) {
+  border-radius: 0;
+}
+
+:root[data-style="exam"] .card-shell table {
+  border: 1px solid var(--exam-rule);
+  font-family: var(--exam-serif);
+  font-size: 14.5px;
+  margin: 12px 0;
+}
+
+:root[data-style="exam"] .card-shell th,
+:root[data-style="exam"] .card-shell td {
+  border: 1px solid var(--exam-rule);
+  padding: 5.5px 10px;
+  color: var(--exam-ink);
+}
+
+:root[data-style="exam"] .card-shell th {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+:root[data-style="exam"] .exam-answer-blank {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-left: 7px;
+  white-space: nowrap;
+}
+
+:root[data-style="exam"] .exam-answer-row {
+  display: block;
+  margin: 10px 0 0 0;
+  font-family: var(--exam-serif);
+  font-size: 16.5px;
+  color: var(--exam-ink);
+}
+
+:root[data-style="exam"] .exam-answer-line {
+  display: inline-block;
+  min-width: 72px;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--exam-rule);
+  text-align: center;
+  font-family: var(--exam-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--exam-ink);
+}
+
+:root[data-style="exam"] .exam-answer-line.is-empty {
+  color: transparent;
+  user-select: none;
+}
+
+:root[data-style="exam"] .exam-answer-line .ans-wrong {
+  color: var(--exam-err);
+  text-decoration: line-through;
+  font-weight: 400;
+  margin-right: 5px;
+}
+
+:root[data-style="exam"] .exam-answer-line .ans-right {
+  color: var(--exam-ok);
+  font-weight: 700;
+}
+
+:root[data-style="exam"] .card-shell .options-list {
+  gap: 2px;
+  padding-left: 22px;
+  margin-top: 6px;
+}
+
+:root[data-style="exam"] .card-shell .opt-row {
+  position: relative;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 6px 3px 2px;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+}
+
+:root[data-style="exam"] .card-shell .opt-row:hover {
+  background: rgba(128, 128, 128, 0.08) !important;
+}
+
+:root[data-style="exam"] .card-shell.revealed .opt-row:hover {
+  background: transparent !important;
+}
+
+:root[data-style="exam"] .card-shell .opt-badge {
+  display: none;
+}
+
+:root[data-style="exam"] .card-shell .exam-gutter {
+  display: inline-block;
+  position: absolute;
+  left: -20px;
+  top: 3px;
+  width: 16px;
+  font-family: var(--exam-serif);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.48;
+}
+
+:root[data-style="exam"] .card-shell .opt-letter-exam {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 26px;
+  height: 23px;
+  padding: 0 4px;
+  font-family: var(--exam-serif);
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--exam-ink);
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  transition: border-color 0.1s ease, color 0.1s ease;
+}
+
+:root[data-style="exam"] .card-shell .opt-row.picked .opt-letter-exam {
+  border-color: var(--exam-ink);
+  font-weight: 700;
+}
+
+:root[data-style="exam"] .card-shell .opt-text {
+  font-family: var(--exam-serif);
+  font-size: 16px;
+  line-height: 1.48;
+  color: var(--exam-ink);
+}
+
+:root[data-style="exam"] .card-shell .opt-row.picked .opt-text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+:root[data-style="exam"] .card-shell .opt-row.is-correct .exam-gutter {
+  color: var(--exam-ok);
+}
+
+:root[data-style="exam"] .card-shell .opt-row.is-correct .opt-letter-exam {
+  border-color: var(--exam-ok);
+  color: var(--exam-ok);
+  font-weight: 700;
+}
+
+:root[data-style="exam"] .card-shell .opt-row.is-correct .opt-text {
+  color: var(--exam-ok) !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+:root[data-style="exam"] .card-shell .opt-row.is-wrong-pick .exam-gutter {
+  color: var(--exam-err);
+}
+
+:root[data-style="exam"] .card-shell .opt-row.is-wrong-pick .opt-letter-exam {
+  border-color: var(--exam-err);
+  color: var(--exam-err);
+}
+
+:root[data-style="exam"] .card-shell .opt-row.is-wrong-pick .opt-text {
+  color: var(--exam-err) !important;
+  text-decoration: line-through;
+}
+
+:root[data-style="exam"] .card-shell .opt-row.is-dimmed {
+  opacity: 0.5;
+}
+
+:root[data-style="exam"] .card-shell details.hint-box {
+  margin-top: 14px;
+}
+
+:root[data-style="exam"] .card-shell details.hint-box summary,
+:root[data-style="exam"] .card-shell details.hint-box .hint-body {
+  font-family: var(--exam-serif);
+  color: var(--exam-ink-muted);
+}
+
+:root[data-style="exam"] .card-shell details.hint-box summary {
+  font-size: 14px;
+}
+
+:root[data-style="exam"] .card-shell details.hint-box .hint-body {
+  font-size: 15px;
+  color: var(--exam-ink-soft);
+  border-left-color: var(--exam-rule-soft);
+}
+
+:root[data-style="exam"] .card-shell .answer-area {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--exam-rule-soft);
+}
+
+:root[data-style="exam"] .card-shell .final-answer-box {
+  background: var(--exam-ok-bg);
+  border: 1.5px solid var(--exam-ok-rule);
+  border-radius: 0;
+  padding: 12px 15px;
+  margin-bottom: 16px;
+}
+
+:root[data-style="exam"] .card-shell .final-answer-box .section-label {
+  font-family: var(--exam-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--exam-ok);
+}
+
+:root[data-style="exam"] .card-shell .final-answer-content {
+  font-family: var(--exam-serif);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--exam-ok);
+}
+
+:root[data-style="exam"] .card-shell .explanation-box {
+  border-left: 2px solid var(--exam-rule);
+  padding-left: 14px;
+  font-family: var(--exam-serif);
+  font-size: 15.4px;
+  line-height: 1.56;
+  color: var(--exam-ink-soft);
+}
+
+:root[data-style="exam"] .card-shell .explanation-box .section-label {
+  font-family: var(--exam-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--exam-ink);
+}
+
+:root[data-style="exam"] .card-shell .key-inline {
+  font-family: var(--exam-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--exam-ok);
+}
+
+:root[data-style="exam"] .card-shell .note-box {
+  margin-top: 14px;
+  font-family: var(--exam-serif);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--exam-ink-muted);
+}
+
+:root[data-style="exam"] .card-shell .note-title {
+  font-family: var(--exam-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--exam-ink);
+}
+
+:root[data-style="exam"] .card-shell .action-bar {
+  margin-top: 24px;
+  padding-top: 15px;
+  border-top: 1px solid var(--exam-rule-soft);
+}
+
+:root[data-style="exam"] .card-shell .btn-ghost:hover {
+  background: var(--exam-desk);
+}
+
+:root[data-theme="dark"][data-style="exam"] .card-shell .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 600px) {
+  :root[data-style="exam"] .card-shell {
+    padding: 18px 16px 18px 16px;
+  }
+  :root[data-style="exam"] .card-shell .options-list {
+    padding-left: 18px;
+  }
+  :root[data-style="exam"] .card-shell .exam-gutter {
+    left: -17px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1973,6 +2427,7 @@ kbd {
       <div class="more-wrap" id="more-wrap">
         <button id="btn-more" class="icon-btn tip-right" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu" aria-label="More actions" data-tip="More actions"><span class="ib-icon" data-icon="more"></span></button>
         <div class="more-menu" id="more-menu" role="menu" aria-label="Study and progress actions" hidden>
+          <button id="btn-exam-style" class="menu-item" type="button" role="menuitemcheckbox" aria-checked="false" tabindex="-1"><span class="ib-icon" data-icon="examPaper"></span><span>Exam style</span><span class="menu-state" id="exam-style-state" aria-hidden="true">Off</span></button>
           <button id="btn-srs-settings" class="menu-item" type="button" role="menuitem" tabindex="-1"><span class="ib-icon" data-icon="sliders"></span><span>SRS settings&hellip;</span></button>
           <div class="menu-sep" role="separator"></div>
           <button id="btn-sync" class="menu-item" type="button" role="menuitem" tabindex="-1"><span class="ib-icon" data-icon="sync"></span><span>Sync code&hellip;</span></button>
@@ -2274,6 +2729,7 @@ function detectSystemTheme() {
 let state = {
   mode: "srs",
   theme: detectSystemTheme(),
+  examStyle: false,
   deck: "all",
   type: "all",
   origin: "all",
@@ -2305,7 +2761,7 @@ let state = {
   storageNoticeVisible: false
 };
 
-// Apply saved or system theme before first render
+// Apply saved or system theme and exam style before first render
 try {
   const bootRaw = localStorage.getItem(STORE_KEY);
   if (bootRaw) {
@@ -2313,10 +2769,16 @@ try {
     if (bootSaved && (bootSaved.theme === "dark" || bootSaved.theme === "light")) {
       state.theme = bootSaved.theme;
     }
+    if (bootSaved && typeof bootSaved.examStyle === "boolean") {
+      state.examStyle = bootSaved.examStyle;
+    }
   }
 } catch (e) {}
 if (state.theme === "dark" && typeof document !== "undefined" && document.documentElement) {
   document.documentElement.setAttribute("data-theme", "dark");
+}
+if (state.examStyle && typeof document !== "undefined" && document.documentElement) {
+  document.documentElement.setAttribute("data-style", "exam");
 }
 
 const elModeSrs = document.getElementById("btn-mode-srs");
@@ -2336,6 +2798,8 @@ const elHiddenCount = elHiddenBtn.querySelector(".ib-count");
 const elMoreWrap = document.getElementById("more-wrap");
 const elMoreBtn = document.getElementById("btn-more");
 const elMoreMenu = document.getElementById("more-menu");
+const elExamStyleBtn = document.getElementById("btn-exam-style");
+const elExamStyleState = document.getElementById("exam-style-state");
 const elSrsSettingsBtn = document.getElementById("btn-srs-settings");
 const elSyncBtn = document.getElementById("btn-sync");
 const elSyncModal = document.getElementById("sync-modal");
@@ -2416,6 +2880,7 @@ const ICONS = {
   reset: uiIcon('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'),
   shuffle: uiIcon('<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.97a4 4 0 0 0 3.3-1.7l5.45-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.97a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45"/>'),
   sliders: uiIcon('<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>'),
+  examPaper: uiIcon('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>'),
   sigma: uiIcon('<path d="M18 7V4H6l6 8-6 8h12v-3"/>'),
   target: uiIcon('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'),
   calendar: uiIcon('<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>'),
@@ -2451,6 +2916,31 @@ function toggleTheme() {
   state.theme = state.theme === "dark" ? "light" : "dark";
   applyTheme();
   saveState();
+}
+
+function applyExamStyle() {
+  const isExam = !!state.examStyle;
+  if (typeof document !== "undefined" && document.documentElement) {
+    if (isExam) {
+      document.documentElement.setAttribute("data-style", "exam");
+    } else {
+      document.documentElement.removeAttribute("data-style");
+    }
+  }
+  if (elExamStyleBtn) {
+    elExamStyleBtn.setAttribute("aria-checked", String(isExam));
+    elExamStyleBtn.classList.toggle("is-on", isExam);
+  }
+  if (elExamStyleState) {
+    elExamStyleState.textContent = isExam ? "On" : "Off";
+  }
+}
+
+function toggleExamStyle() {
+  state.examStyle = !state.examStyle;
+  applyExamStyle();
+  saveState();
+  render();
 }
 
 function escHtml(str) {
@@ -3049,6 +3539,7 @@ function saveState() {
     localStorage.setItem(STORE_KEY, JSON.stringify({
       mode: state.mode,
       theme: state.theme,
+      examStyle: state.examStyle,
       deck: state.deck,
       type: state.type,
       origin: state.origin,
@@ -3149,6 +3640,7 @@ function loadState() {
       if (!saved || typeof saved !== "object") return false;
       state.mode = (saved.mode === "cram" || saved.mode === "srs") ? saved.mode : "srs";
       state.theme = (saved.theme === "dark" || saved.theme === "light") ? saved.theme : detectSystemTheme();
+      state.examStyle = !!saved.examStyle;
       state.deck = (saved.deck === "all" || DECKS.includes(saved.deck)) ? saved.deck : "all";
       state.type = ["all", "mcq", "free"].includes(saved.type) ? saved.type : "all";
       state.origin = ["all", "past-exam", "quiz", "midterm", "new"].includes(saved.origin) ? saved.origin : "all";
@@ -5186,6 +5678,26 @@ function renderCramStats(posLabel, doneCount) {
     `<span>Done <strong>${doneCount}</strong></span>`;
 }
 
+function formatExamAnswerBlank(c) {
+  const pickedLetters = Object.keys(state.picked).filter(k => state.picked[k]).sort();
+  if (!state.revealed) {
+    if (pickedLetters.length === 0) {
+      return `<span class="exam-answer-line is-empty" aria-hidden="true">&nbsp;</span>`;
+    }
+    return `<span class="exam-answer-line">${escHtml(pickedLetters.map(l => l.toLowerCase()).join(", "))}</span>`;
+  }
+  const corrStr = c.corr.map(l => l.toLowerCase()).join(", ");
+  const pickedStr = pickedLetters.map(l => l.toLowerCase()).join(", ");
+  const exactMatch = pickedLetters.length === c.corr.length && pickedLetters.every(l => c.corr.includes(l));
+  if (exactMatch) {
+    return `<span class="exam-answer-line"><span class="ans-right">${escHtml(corrStr)} &#10003;</span></span>`;
+  }
+  if (pickedLetters.length > 0) {
+    return `<span class="exam-answer-line"><span class="ans-wrong">${escHtml(pickedStr)}</span><span class="ans-right">${escHtml(corrStr)}</span></span>`;
+  }
+  return `<span class="exam-answer-line"><span class="ans-right">${escHtml(corrStr)}</span></span>`;
+}
+
 function renderCardStage(c, nowMs) {
   elKbdHint.style.display = "";
   renderKbdHint(c);
@@ -5239,14 +5751,15 @@ function renderCardStage(c, nowMs) {
       const isPicked = !!state.picked[letter];
       let cls = "opt-row";
       let badge = letter;
+      let gutter = "";
       if (state.revealed) {
-        if (isCorrect) { cls += " is-correct"; badge = "\u2713"; }
-        else if (isPicked) { cls += " is-wrong-pick"; badge = "\u00d7"; }
+        if (isCorrect) { cls += " is-correct"; badge = "\u2713"; gutter = "\u2713"; }
+        else if (isPicked) { cls += " is-wrong-pick"; badge = "\u00d7"; gutter = "\u00d7"; }
         else { cls += " is-dimmed"; }
       } else if (isPicked) {
         cls += " picked";
       }
-      bodyHtml += `<div class="${cls}" data-opt="${letter}" role="${optRole}" tabindex="0" aria-checked="${isPicked ? "true" : "false"}" aria-disabled="${state.revealed ? "true" : "false"}"><span class="opt-badge">${badge}</span><div class="opt-text">${text}</div></div>`;
+      bodyHtml += `<div class="${cls}" data-opt="${letter}" role="${optRole}" tabindex="0" aria-checked="${isPicked ? "true" : "false"}" aria-disabled="${state.revealed ? "true" : "false"}"><span class="exam-gutter" aria-hidden="true">${gutter}</span><span class="opt-badge">${badge}</span><span class="opt-letter-exam" aria-hidden="true">(${letter.toLowerCase()})</span><div class="opt-text">${text}</div></div>`;
     }
     bodyHtml += `</div>`;
   } else if (!state.revealed && c.hint) {
@@ -5271,11 +5784,14 @@ function renderCardStage(c, nowMs) {
         `;
       }
     } else {
+      const keyLabel = state.examStyle
+        ? c.corr.map(l => "(" + l.toLowerCase() + ")").join(", ")
+        : c.corr.join(", ");
       bodyHtml += `
         <div class="explanation-box">
           <div class="section-head">
             <span class="section-label">Explanation</span>
-            <span class="key-inline">Answer: ${escHtml(c.corr.join(", "))}</span>
+            <span class="key-inline">Answer: ${escHtml(keyLabel)}</span>
           </div>
           ${c.exp}
         </div>
@@ -5323,6 +5839,26 @@ function renderCardStage(c, nowMs) {
   bodyHtml += `</div></div>`;
   elStage.innerHTML = bodyHtml;
 
+  // Append inline "Answer: ____" blank on MCQ cards in Exam Style
+  if (state.examStyle && c.type === "mcq") {
+    const qBox = elStage.querySelector(".question-box");
+    if (qBox) {
+      const blankHtml = `Answer: ${formatExamAnswerBlank(c)}`;
+      const lastEl = qBox.lastElementChild;
+      if (lastEl && lastEl.tagName === "P") {
+        const span = document.createElement("span");
+        span.className = "exam-answer-blank";
+        span.innerHTML = blankHtml;
+        lastEl.appendChild(span);
+      } else {
+        const p = document.createElement("p");
+        p.className = "exam-answer-row";
+        p.innerHTML = blankHtml;
+        qBox.appendChild(p);
+      }
+    }
+  }
+
   // Wrap tables so wide layouts scroll cleanly on mobile
   elStage.querySelectorAll("table").forEach(tbl => {
     if (tbl.parentElement && tbl.parentElement.classList && tbl.parentElement.classList.contains("table-wrap")) return;
@@ -5369,6 +5905,7 @@ function renderCardStage(c, nowMs) {
 function render() {
   const now = Date.now();
   applyTheme();
+  applyExamStyle();
   elModeSrs.classList.toggle("active", state.mode === "srs");
   elModeSrs.setAttribute("aria-pressed", String(state.mode === "srs"));
   elModeCram.classList.toggle("active", state.mode === "cram");
@@ -5613,7 +6150,7 @@ elHiddenBtn.onclick = e => {
     render();
   }
 };
-const menuItems = Array.from(elMoreMenu.querySelectorAll('[role="menuitem"]'));
+const menuItems = Array.from(elMoreMenu.querySelectorAll('[role="menuitem"], [role="menuitemcheckbox"]'));
 
 function isMenuOpen() {
   return !elMoreMenu.hidden;
@@ -5916,6 +6453,12 @@ document.addEventListener("pointerdown", e => {
   if (isMenuOpen() && !elMoreWrap.contains(e.target)) closeMenu(false);
 });
 
+if (elExamStyleBtn) {
+  elExamStyleBtn.onclick = e => {
+    closeMenu(!e || e.detail === 0);
+    toggleExamStyle();
+  };
+}
 elSrsSettingsBtn.onclick = e => {
   closeMenu(false);
   state.resetOpen = false;
@@ -6072,6 +6615,7 @@ setInterval(caughtUpTick, 30000);
 // Initialize
 const loaded = loadState();
 applyTheme();
+applyExamStyle();
 if (!storageAvailable) {
   state.storageNoticeVisible = true;
 }
